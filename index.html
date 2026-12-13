@@ -1,0 +1,1919 @@
+import React, { useState, useEffect, useRef } from 'react';
+
+/**
+ * ============================================================================
+ * CENTRALIZED SALON CONFIGURATION (SALON_CONFIG)
+ * ============================================================================
+ * Single configuration block enabling complete white-label customization
+ * for any luxury salon client without modifying component code.
+ */
+const SALON_CONFIG = {
+  brand: {
+    name: 'SORAIA ATELIER',
+    tagline: 'Hair, Skin & Bridal Sanctuary',
+    monogram: 'SA',
+    subtitle: 'HAIR · SKIN · BRIDAL SANCTUARY',
+    description:
+      'An intimate architectural sanctuary uniting bespoke hair design with clinical skin rituals—crafted unhurriedly around your natural beauty.',
+    locationTag: 'JUBILEE HILLS · HYDERABAD',
+  },
+  colors: {
+    primaryBg: '#F7F4EE',
+    secondaryBg: '#EAE4D9',
+    primaryText: '#292923',
+    secondaryText: '#77736B',
+    accent: '#777B60',
+    primaryBtn: '#33362D',
+    btnText: '#FFFFFF',
+    hairline: '#D8D1C4',
+  },
+  contact: {
+    countryCode: '91',
+    whatsappNumber: '9849012345',
+    phoneDisplay: '+91 98490 12345',
+    phoneHref: 'tel:+919849012345',
+    email: 'concierge@soraiaatelier.in',
+    address: 'Plot 42, Road No. 36, Jubilee Hills, Hyderabad, Telangana 500033',
+    addressShort: 'Plot 42, Road No. 36, Jubilee Hills, Hyderabad',
+    googleMapsUrl: 'https://maps.google.com/?q=Plot+42+Road+No.+36+Jubilee+Hills+Hyderabad+500033',
+    googleMapsEmbedUrl:
+      'https://maps.google.com/maps?q=Road%20No.%2036%2C%20Jubilee%20Hills%2C%20Hyderabad%20500033&t=&z=15&ie=UTF8&iwloc=&output=embed',
+    openingHours: [
+      { days: 'Tuesday – Sunday', hours: '10:00 AM – 8:00 PM' },
+      { days: 'Monday', hours: 'Closed' },
+    ],
+    socials: [
+      { name: 'Instagram', handle: '@soraia.atelier', url: 'https://instagram.com' },
+      { name: 'Facebook', handle: 'Soraia Atelier', url: 'https://facebook.com' },
+      { name: 'YouTube', handle: 'Soraia Editorial', url: 'https://youtube.com' },
+    ],
+  },
+  navigation: [
+    { label: 'Home', href: '#home' },
+    { label: 'About', href: '#about' },
+    { label: 'Services', href: '#services' },
+    { label: 'Gallery', href: '#gallery' },
+    { label: 'Contact', href: '#contact' },
+  ],
+  hero: {
+    eyebrow: 'JUBILEE HILLS · HYDERABAD',
+    headline: 'Unhurried Luxury in Bespoke Hair & Clinical Skin.',
+    description:
+      'Soraia Atelier is a serene, appointment-led beauty sanctuary dedicated to architectural hair artistry, dermal restoration, and luminous bridal craft.',
+    ctaPrimary: 'Book Appointment',
+    ctaSecondary: 'Explore Services',
+    image:
+      'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1400&q=85',
+    imageAlt: 'Sunlit minimalist styling interior at Soraia Atelier',
+    caption: 'The Main Styling Sanctuary · Plot 42, Road No. 36',
+  },
+  about: {
+    eyebrow: 'ABOUT THE SANCTUARY',
+    headline: 'Architectural Calm Meets Restorative Beauty Craft.',
+    paragraphs: [
+      'Designed as a quiet retreat from crowded commercial salons, Soraia Atelier pairs warm travertine textures and natural daylight with thoughtful, unhurried beauty artistry.',
+      'Every visit begins with an attentive one-on-one consultation. Whether tailoring a cut to your natural hair movement, restoring skin barrier balance, or preparing for a wedding celebration, our specialists work exclusively with clean botanical and dermatologist-vetted formulations.',
+    ],
+    commitments: [
+      { title: 'Tailored Consultations', detail: 'Individualized hair & skin assessment before every session' },
+      { title: 'Clean Formulations', detail: 'Ammonia-free colour & barrier-respecting dermal actives' },
+      { title: 'Private Sanctuary Suites', detail: 'Acoustic calm & unhurried appointment pacing' },
+    ],
+    image:
+      'https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?auto=format&fit=crop&w=1200&q=85',
+    imageAlt: 'Minimalist warm stone mirrors and styling stations inside Soraia Atelier',
+    caption: 'Editorial Styling Wing · Jubilee Hills',
+  },
+  serviceCategories: [
+    'All',
+    'Haircuts & Styling',
+    'Hair Treatments',
+    'Hair Colouring',
+    'Skin & Facials',
+    'Bridal & Occasion',
+  ],
+  services: [
+    {
+      id: 'architectural-cut-blowout',
+      category: 'Haircuts & Styling',
+      name: 'Architectural Cut & Silk Blowout',
+      duration: '75 Mins',
+      price: '₹2,500',
+      description:
+        'Precision wet-and-dry tailoring sculpted around facial structure and natural growth patterns, finished with a weightless botanical silk blowout.',
+      image:
+        'https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=700&q=80',
+      alt: 'Senior stylist crafting soft movement during a luxury hairstyling session',
+    },
+    {
+      id: 'couture-waves-chignon',
+      category: 'Haircuts & Styling',
+      name: 'Couture Waves & Editorial Chignon',
+      duration: '60 Mins',
+      price: '₹3,200',
+      description:
+        'Effortless, touchable occasion styling—from luminous brushed waves to sculpted minimalist knots—shielded against humidity.',
+      image:
+        'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=700&q=80',
+      alt: 'Luminous editorial waves with natural shine',
+    },
+    {
+      id: 'cashmere-keratin-infusion',
+      category: 'Hair Treatments',
+      name: 'Cashmere Keratin & Frizz Discipline',
+      duration: '150 Mins',
+      price: '₹6,800',
+      description:
+        'Formaldehyde-free amino acid and hydrolyzed silk infusion that restores elasticity, tames humidity frizz, and preserves fluid volume.',
+      image:
+        'https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=700&q=80',
+      alt: 'Smooth glossy hair finish following restorative keratin infusion',
+    },
+    {
+      id: 'trichology-scalp-ritual',
+      category: 'Hair Treatments',
+      name: 'Micro-Mist Botanical Scalp Therapy',
+      duration: '60 Mins',
+      price: '₹3,400',
+      description:
+        'Gentle enzymatic scalp exfoliation paired with warm botanical mist, peptide follicle nourishment, and restorative acupressure.',
+      image:
+        'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=700&q=80',
+      alt: 'Serene botanical scalp spa ritual in private treatment room',
+    },
+    {
+      id: 'dimensional-balayage-gloss',
+      category: 'Hair Colouring',
+      name: 'Dimensional Balayage & Silk Gloss',
+      duration: '180 Mins',
+      price: '₹8,200',
+      description:
+        'Hand-painted sunlit ribbons formulated with bond-building protection and ammonia-free demi-permanent gloss for soft, natural grow-out.',
+      image:
+        'https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=700&q=80',
+      alt: 'Dimensional lived-in hair colouring with luminous waves',
+    },
+    {
+      id: 'botanical-root-blending',
+      category: 'Hair Colouring',
+      name: 'Ammonia-Free Botanical Root & Gloss',
+      duration: '90 Mins',
+      price: '₹3,800',
+      description:
+        'Scalp-gentle organic pigment formulation enriched with camellia and argan lipids for rich tonal depth and mirror-like lustre.',
+      image:
+        'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=700&q=80',
+      alt: 'Rich glossy brunette finish after botanical colour service',
+    },
+    {
+      id: 'cellular-hydra-facial',
+      category: 'Skin & Facials',
+      name: 'Cellular Hydra-Radiance Facial',
+      duration: '75 Mins',
+      price: '₹4,600',
+      description:
+        'Gentle hydro-infusion paired with multi-molecular hyaluronic acid, niacinamide, and soothing LED light therapy to restore dewy barrier resilience.',
+      image:
+        'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=700&q=80',
+      alt: 'Calm clinical facial treatment in a minimalist private sanctuary',
+    },
+    {
+      id: 'myofascial-sculpt-ritual',
+      category: 'Skin & Facials',
+      name: 'Myofascial Sculpt & Peptide Renewal',
+      duration: '90 Mins',
+      price: '₹5,500',
+      description:
+        'Deep sculptural facial massage combined with bio-fermented peptides and cryo-globe lymphatic drainage for lifted contours and quiet luminosity.',
+      image:
+        'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=700&q=80',
+      alt: 'Luxury skincare application and sculptural facial ritual',
+    },
+    {
+      id: 'bridal-skin-first-couture',
+      category: 'Bridal & Occasion',
+      name: 'Bridal Skin-First Makeup & Styling',
+      duration: '180 Mins',
+      price: '₹19,500',
+      description:
+        'Breathable, luminous second-skin bridal artistry tailored for natural daylight and high-definition photography, including couture hairstyling and draping.',
+      image:
+        'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=700&q=80',
+      alt: 'Editorial bridal beauty portrait with luminous natural makeup',
+    },
+    {
+      id: 'occasion-luminous-makeup',
+      category: 'Bridal & Occasion',
+      name: 'Evening & Sangeet Luminous Makeup',
+      duration: '120 Mins',
+      price: '₹7,500',
+      description:
+        'Refined soft-focus complexion artistry and custom hairstyling crafted for wedding guests, receptions, and milestone celebrations.',
+      image:
+        'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=700&q=80',
+      alt: 'Refined editorial makeup brushes and warm neutral palette',
+    },
+  ],
+  whyChooseUs: [
+    {
+      number: '01',
+      title: 'Experienced Stylists & Aestheticians',
+      description:
+        'Thoughtful, attentive specialists dedicated to precision cutting, bespoke colour formulation, and barrier-first dermal care.',
+      iconType: 'stylist',
+    },
+    {
+      number: '02',
+      title: 'Curated Clean Formulations',
+      description:
+        'Carefully selected botanical, ammonia-free, and dermatologist-vetted preparations chosen for long-term hair and skin health.',
+      iconType: 'botanical',
+    },
+    {
+      number: '03',
+      title: 'Medical-Grade Hygiene & Sanitation',
+      description:
+        'Autoclave sterilization for metallic instruments, fresh single-use organic linens, and thoroughly sanitized suites between every guest.',
+      iconType: 'hygiene',
+    },
+    {
+      number: '04',
+      title: 'Unhurried One-on-One Consultations',
+      description:
+        'Every appointment begins with an honest diagnostic conversation, transparent pricing, and a tailored maintenance ritual.',
+      iconType: 'consultation',
+    },
+  ],
+  gallery: {
+    placeholderNotice:
+      'Editorial Visual Archive — Illustrative placeholder photography displayed until studio photography is uploaded.',
+    items: [
+      {
+        id: 'gal-1',
+        category: 'Salon Interior',
+        title: 'The Main Styling Sanctuary',
+        caption: 'Editorial placeholder · Warm travertine styling stations and natural daylight.',
+        image:
+          'https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Minimalist luxury salon interior with warm limestone walls and mirrors',
+      },
+      {
+        id: 'gal-2',
+        category: 'Hairstyling',
+        title: 'Soft Architectural Movement',
+        caption: 'Editorial placeholder · Precision cut and weightless silk blowout finish.',
+        image:
+          'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Editorial hairstyling with natural movement in warm light',
+      },
+      {
+        id: 'gal-3',
+        category: 'Skincare',
+        title: 'Cellular Hydration Suite',
+        caption: 'Editorial placeholder · Private dermal therapy room for restorative facials.',
+        image:
+          'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Private facial sanctuary for clinical skincare treatments',
+      },
+      {
+        id: 'gal-4',
+        category: 'Hair Colouring',
+        title: 'Sunlit Dimensional Balayage',
+        caption: 'Editorial placeholder · Hand-painted ammonia-free ribbons and silk gloss.',
+        image:
+          'https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Natural dimensional hair colour with luminous waves',
+      },
+      {
+        id: 'gal-5',
+        category: 'Bridal Artistry',
+        title: 'Skin-First Bridal Couture',
+        caption: 'Editorial placeholder · Breathable, luminous second-skin bridal makeup.',
+        image:
+          'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Refined bridal portrait with luminous natural makeup',
+      },
+      {
+        id: 'gal-6',
+        category: 'Salon Interior',
+        title: 'Botanical Apothecary & Wash Lounge',
+        caption: 'Editorial placeholder · Quiet wash sanctuary and clean formulation bar.',
+        image:
+          'https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=1000&q=80',
+        alt: 'Minimalist salon wash sanctuary and apothecary display',
+      },
+    ],
+  },
+  testimonials: {
+    heading: 'Client Impressions',
+    notice: 'Illustrative Placeholders Until Verified Salon Reviews Are Published',
+    items: [
+      {
+        id: 'placeholder-1',
+        tag: 'Illustrative Placeholder · Hair Colouring',
+        quote:
+          '“An unhurried, deeply thoughtful experience from the initial scalp and colour consultation to the final silk finish. The space feels like a quiet architectural sanctuary.”',
+        guest: 'Illustrative Guest Reflection — Dimensional Balayage',
+      },
+      {
+        id: 'placeholder-2',
+        tag: 'Illustrative Placeholder · Skin & Facials',
+        quote:
+          '“Calm clinical care without feeling cold. Every active formulation was explained clearly for sensitive skin, leaving a rested luminosity that lasted for days.”',
+        guest: 'Illustrative Guest Reflection — Cellular Hydra-Radiance Facial',
+      },
+      {
+        id: 'placeholder-3',
+        tag: 'Illustrative Placeholder · Bridal Sanctuary',
+        quote:
+          '“Breathable, timeless bridal artistry that felt effortless throughout the ceremony. Skin looked naturally radiant in both daylight and evening portraits.”',
+        guest: 'Illustrative Guest Reflection — Bridal Skin-First Makeup',
+      },
+    ],
+  },
+  timeSlots: [
+    '10:00 AM',
+    '11:00 AM',
+    '12:00 PM',
+    '01:30 PM',
+    '03:00 PM',
+    '04:30 PM',
+    '06:00 PM',
+    '07:00 PM',
+  ],
+};
+
+/**
+ * Custom ultra-thin 1.25px architectural SVG line icons.
+ */
+function ThinLineIcon({ type, className = 'w-5 h-5' }) {
+  const props = {
+    className,
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.25,
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+    'aria-hidden': 'true',
+  };
+
+  switch (type) {
+    case 'stylist':
+      return (
+        <svg {...props}>
+          <circle cx="6" cy="6" r="2.5" />
+          <circle cx="6" cy="18" r="2.5" />
+          <line x1="20" y1="4" x2="8.12" y2="15.88" />
+          <line x1="14.47" y1="14.48" x2="20" y2="20" />
+          <line x1="8.12" y1="8.12" x2="12" y2="12" />
+        </svg>
+      );
+    case 'botanical':
+      return (
+        <svg {...props}>
+          <path d="M12 21V11" />
+          <path d="M12 11C12 6.5 16 4 20 4C20 8.5 17.5 11 12 11Z" />
+          <path d="M12 14C12 10 8.5 8 4 8C4 12 6.5 14 12 14Z" />
+        </svg>
+      );
+    case 'hygiene':
+      return (
+        <svg {...props}>
+          <path d="M12 3L19 6V11.5C19 16.2 16 20.1 12 21.5C8 20.1 5 16.2 5 11.5V6L12 3Z" />
+          <path d="M9.5 12L11.2 13.7L14.8 10.1" />
+        </svg>
+      );
+    case 'consultation':
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M12 7.5V12L15 13.8" />
+        </svg>
+      );
+    case 'menu':
+      return (
+        <svg {...props}>
+          <line x1="3" y1="7" x2="21" y2="7" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="8" y1="17" x2="21" y2="17" />
+        </svg>
+      );
+    case 'close':
+      return (
+        <svg {...props}>
+          <line x1="5" y1="5" x2="19" y2="19" />
+          <line x1="19" y1="5" x2="5" y2="19" />
+        </svg>
+      );
+    case 'arrow-up-right':
+      return (
+        <svg {...props}>
+          <line x1="7" y1="17" x2="17" y2="7" />
+          <polyline points="8 7 17 7 17 16" />
+        </svg>
+      );
+    case 'chevron-left':
+      return (
+        <svg {...props}>
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      );
+    case 'chevron-right':
+      return (
+        <svg {...props}>
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      );
+    case 'whatsapp':
+      return (
+        <svg {...props}>
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+        </svg>
+      );
+    case 'pin':
+      return (
+        <svg {...props}>
+          <path d="M12 21s-6-5.3-6-10.2A6 6 0 1 1 18 10.8C18 15.7 12 21 12 21Z" />
+          <circle cx="12" cy="10.5" r="2" />
+        </svg>
+      );
+    case 'phone':
+      return (
+        <svg {...props}>
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+      );
+    case 'check':
+      return (
+        <svg {...props}>
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      );
+    default:
+      return null;
+  }
+}
+
+/**
+ * Scroll-triggered subtle editorial reveal respecting prefers-reduced-motion.
+ * Uses GPU-composited opacity and translate3d with immediate above/near-fold visibility
+ * and a scroll fallback so large sections never remain stuck invisible.
+ */
+function EditorialReveal({ children, className = '' }) {
+  const [visible, setVisible] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mq.matches) {
+      setReducedMotion(true);
+      setVisible(true);
+      return;
+    }
+
+    const el = ref.current;
+    if (!el) {
+      setVisible(true);
+      return;
+    }
+
+    const revealIfNearViewport = () => {
+      const rect = el.getBoundingClientRect();
+      const viewHeight = window.innerHeight || document.documentElement.clientHeight;
+      if (rect.top <= viewHeight + 40) {
+        setVisible(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (revealIfNearViewport()) {
+      return;
+    }
+
+    let observer = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight + 40) {
+            setVisible(true);
+            observer.disconnect();
+          }
+        },
+        { threshold: 0.05, rootMargin: '0px 0px -24px 0px' }
+      );
+      observer.observe(el);
+    }
+
+    const handleScrollOrResize = () => {
+      if (revealIfNearViewport() && observer) {
+        observer.disconnect();
+      }
+    };
+
+    window.addEventListener('scroll', handleScrollOrResize, { passive: true });
+    window.addEventListener('resize', handleScrollOrResize, { passive: true });
+
+    return () => {
+      if (observer) observer.disconnect();
+      window.removeEventListener('scroll', handleScrollOrResize);
+      window.removeEventListener('resize', handleScrollOrResize);
+    };
+  }, []);
+
+  if (reducedMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <div
+      ref={ref}
+      style={{
+        opacity: visible ? 1 : 0,
+        transform: visible ? 'translate3d(0, 0, 0)' : 'translate3d(0, 8px, 0)',
+        transition: 'opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.22, 1, 0.36, 1)',
+        willChange: visible ? 'auto' : 'opacity, transform',
+      }}
+      className={className}
+    >
+      {children}
+    </div>
+  );
+}
+
+export default function App() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeServiceCategory, setActiveServiceCategory] = useState('All');
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+  const [activeTestimonialIdx, setActiveTestimonialIdx] = useState(0);
+
+  // Date helpers
+  const getTodayISO = () => {
+    const now = new Date();
+    const local = new Date(now.getTime() - now.getTimezoneOffset() * 60 * 1000);
+    return local.toISOString().split('T')[0];
+  };
+
+  const getTomorrowISO = () => {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const local = new Date(tomorrow.getTime() - tomorrow.getTimezoneOffset() * 60 * 1000);
+    return local.toISOString().split('T')[0];
+  };
+
+  // Appointment Booking Form State
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    service: SALON_CONFIG.services[0].name,
+    date: getTomorrowISO(),
+    time: SALON_CONFIG.timeSlots[1],
+    message: '',
+  });
+  const [errors, setErrors] = useState({});
+  const [preparedEnquiry, setPreparedEnquiry] = useState(null);
+
+  const bookingSectionRef = useRef(null);
+  const nameInputRef = useRef(null);
+
+  // Full WhatsApp business number constructed from SALON_CONFIG
+  const fullWhatsappBusinessNumber = `${SALON_CONFIG.contact.countryCode}${SALON_CONFIG.contact.whatsappNumber}`;
+
+  // Dynamic SEO, Open Graph & LocalBusiness JSON-LD injection from SALON_CONFIG
+  useEffect(() => {
+    const pageTitle = `${SALON_CONFIG.brand.name} — ${SALON_CONFIG.brand.tagline}`;
+    document.title = pageTitle;
+
+    const ensureMeta = (attrName, attrValue, content) => {
+      let tag = document.querySelector(`meta[${attrName}="${attrValue}"]`);
+      if (!tag) {
+        tag = document.createElement('meta');
+        tag.setAttribute(attrName, attrValue);
+        document.head.appendChild(tag);
+      }
+      tag.setAttribute('content', content);
+    };
+
+    ensureMeta('name', 'description', SALON_CONFIG.brand.description);
+    ensureMeta('property', 'og:title', pageTitle);
+    ensureMeta('property', 'og:description', SALON_CONFIG.brand.description);
+    ensureMeta('property', 'og:type', 'website');
+    ensureMeta('property', 'og:image', SALON_CONFIG.hero.image);
+
+    // LocalBusiness Structured Data JSON-LD
+    const scriptId = 'soraia-local-business-schema';
+    let schemaScript = document.getElementById(scriptId);
+    if (!schemaScript) {
+      schemaScript = document.createElement('script');
+      schemaScript.id = scriptId;
+      schemaScript.type = 'application/ld+json';
+      document.head.appendChild(schemaScript);
+    }
+    schemaScript.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BeautySalon',
+      name: SALON_CONFIG.brand.name,
+      description: SALON_CONFIG.brand.description,
+      image: SALON_CONFIG.hero.image,
+      telephone: SALON_CONFIG.contact.phoneDisplay,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Plot 42, Road No. 36, Jubilee Hills',
+        addressLocality: 'Hyderabad',
+        addressRegion: 'Telangana',
+        postalCode: '500033',
+        addressCountry: 'IN',
+      },
+      openingHours: 'Tu-Su 10:00-20:00',
+      priceRange: '₹₹₹',
+    });
+  }, []);
+
+  // Body scroll lock & keyboard accessibility for mobile menu and gallery lightbox
+  useEffect(() => {
+    const isOverlayOpen = mobileMenuOpen || lightboxIndex !== null;
+    document.body.style.overflow = isOverlayOpen ? 'hidden' : '';
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+        setLightboxIndex(null);
+      }
+      if (lightboxIndex !== null) {
+        if (e.key === 'ArrowRight') {
+          setLightboxIndex((prev) => (prev + 1) % SALON_CONFIG.gallery.items.length);
+        } else if (e.key === 'ArrowLeft') {
+          setLightboxIndex(
+            (prev) =>
+              (prev - 1 + SALON_CONFIG.gallery.items.length) % SALON_CONFIG.gallery.items.length
+          );
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [mobileMenuOpen, lightboxIndex]);
+
+  // Unified handler for all "Book Appointment" and "Book Now" buttons
+  const handleOpenBooking = (serviceName = null) => {
+    setMobileMenuOpen(false);
+    setPreparedEnquiry(null);
+
+    if (serviceName) {
+      setFormData((prev) => ({ ...prev, service: serviceName }));
+    }
+
+    if (bookingSectionRef.current) {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      bookingSectionRef.current.scrollIntoView({
+        behavior: prefersReduced ? 'auto' : 'smooth',
+        block: 'start',
+      });
+      setTimeout(() => {
+        if (nameInputRef.current) {
+          nameInputRef.current.focus({ preventScroll: true });
+        }
+      }, prefersReduced ? 0 : 280);
+    }
+  };
+
+  // Filtered services
+  const filteredServices =
+    activeServiceCategory === 'All'
+      ? SALON_CONFIG.services
+      : SALON_CONFIG.services.filter((srv) => srv.category === activeServiceCategory);
+
+  // Form field change handler
+  const handleFieldChange = (field, value) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+    if (errors[field]) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next[field];
+        return next;
+      });
+    }
+  };
+
+  // Validate required fields + valid 10-digit Indian mobile number
+  const validateBookingForm = () => {
+    const nextErrors = {};
+    const cleanName = formData.name.trim();
+    const digitsOnly = formData.phone.replace(/\D/g, '');
+
+    if (!cleanName || cleanName.length < 2) {
+      nextErrors.name = 'Please enter your full name.';
+    }
+
+    const isValidIndianMobile =
+      digitsOnly.length === 10 || (digitsOnly.length === 12 && digitsOnly.startsWith('91'));
+
+    if (!isValidIndianMobile) {
+      nextErrors.phone = 'Please enter a valid 10-digit mobile number.';
+    }
+
+    if (!formData.service) {
+      nextErrors.service = 'Please select a service.';
+    }
+
+    if (!formData.date) {
+      nextErrors.date = 'Please select your preferred date.';
+    } else if (formData.date < getTodayISO()) {
+      nextErrors.date = 'Please select today or an upcoming date.';
+    }
+
+    if (!formData.time) {
+      nextErrors.time = 'Please select a preferred time.';
+    }
+
+    setErrors(nextErrors);
+    return Object.keys(nextErrors).length === 0;
+  };
+
+  // Format date nicely for WhatsApp message
+  const formatReadableDate = (isoDate) => {
+    if (!isoDate) return '';
+    const [year, month, day] = isoDate.split('-').map(Number);
+    const dateObj = new Date(year, month - 1, day);
+    return dateObj.toLocaleDateString('en-IN', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    });
+  };
+
+  // Confirm Booking -> format exact WhatsApp message -> encodeURIComponent -> open wa.me
+  const handleConfirmBooking = (e) => {
+    e.preventDefault();
+    if (!validateBookingForm()) return;
+
+    const cleanMessage = formData.message.trim() || 'None';
+    const readableDate = formatReadableDate(formData.date);
+
+    const whatsappMessage = [
+      'Hello! I would like to request an appointment.',
+      `Name: ${formData.name.trim()}`,
+      `Phone: ${formData.phone.trim()}`,
+      `Service: ${formData.service}`,
+      `Preferred Date: ${readableDate}`,
+      `Preferred Time: ${formData.time}`,
+      `Additional Message: ${cleanMessage}`,
+      'Please confirm the availability. Thank you!',
+    ].join('\n');
+
+    const encodedMessage = encodeURIComponent(whatsappMessage);
+    const waUrl = `https://wa.me/${fullWhatsappBusinessNumber}?text=${encodedMessage}`;
+
+    setPreparedEnquiry({
+      url: waUrl,
+      previewText: whatsappMessage,
+    });
+
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+  };
+
+  const activeLightboxItem =
+    lightboxIndex !== null ? SALON_CONFIG.gallery.items[lightboxIndex] : null;
+
+  const currentTestimonial = SALON_CONFIG.testimonials.items[activeTestimonialIdx];
+
+  return (
+    <div className="min-h-screen bg-[#F7F4EE] text-[#292923] antialiased selection:bg-[#777B60] selection:text-white overflow-x-hidden">
+      {/* Google Fonts & Reduced-Motion Safe Editorial Styling */}
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap');
+
+        html {
+          scroll-behavior: smooth;
+          font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+          background-color: #F7F4EE;
+          color: #292923;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          html {
+            scroll-behavior: auto;
+          }
+          *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+          }
+        }
+
+        .font-editorial-serif {
+          font-family: 'DM Serif Display', Georgia, serif;
+        }
+
+        .editorial-reveal-transition {
+          transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .editorial-img-hover {
+          transform: scale3d(1, 1, 1);
+          transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+          backface-visibility: hidden;
+        }
+
+        .group:hover .editorial-img-hover,
+        .editorial-img-hover:hover {
+          transform: scale3d(1.015, 1.015, 1);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+          display: none;
+        }
+        .no-scrollbar {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+        }
+      `}</style>
+
+      {/* =====================================================================
+          A. NAVIGATION BAR (Sticky Architectural Header + Full-Screen Mobile Drawer)
+      ===================================================================== */}
+      <header className="sticky top-0 z-40 bg-[#F7F4EE] border-b border-[#D8D1C4]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between">
+          {/* SA Monogram + SORAIA ATELIER Wordmark */}
+          <a
+            href="#home"
+            className="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#777B60]"
+            aria-label={`${SALON_CONFIG.brand.name} — Home`}
+          >
+            <span className="w-9 h-9 border border-[#D8D1C4] bg-[#EAE4D9]/50 flex items-center justify-center font-editorial-serif text-sm tracking-widest text-[#292923] rounded-[1px]">
+              {SALON_CONFIG.brand.monogram}
+            </span>
+            <span className="flex flex-col">
+              <span className="font-editorial-serif text-lg sm:text-xl tracking-[0.14em] text-[#292923] leading-none">
+                {SALON_CONFIG.brand.name}
+              </span>
+              <span className="text-[9px] tracking-[0.22em] text-[#77736B] uppercase mt-1">
+                {SALON_CONFIG.brand.subtitle}
+              </span>
+            </span>
+          </a>
+
+          {/* Desktop Navigation Links */}
+          <nav className="hidden lg:flex items-center gap-9" aria-label="Primary Navigation">
+            {SALON_CONFIG.navigation.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                className="text-xs uppercase tracking-[0.18em] text-[#292923] hover:text-[#777B60] transition-[color] duration-200 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#777B60]"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          {/* Desktop Book Appointment CTA + Mobile Hamburger Button */}
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => handleOpenBooking()}
+              className="hidden sm:inline-flex items-center justify-center min-h-[48px] px-6 bg-[#33362D] hover:bg-[#777B60] text-white text-xs uppercase tracking-[0.18em] font-medium rounded-[2px] transition-[color,background-color] duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#777B60]"
+            >
+              Book Appointment
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav-drawer"
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              className="lg:hidden w-12 h-12 flex items-center justify-center border border-[#D8D1C4] text-[#292923] hover:bg-[#EAE4D9] rounded-[2px] transition-[color,background-color,border-color] duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#777B60]"
+            >
+              <ThinLineIcon type={mobileMenuOpen ? 'close' : 'menu'} className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+
+        {/* Full-Screen Accessible Mobile Drawer Menu */}
+        {mobileMenuOpen && (
+          <div
+            id="mobile-nav-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile Navigation"
+            className="lg:hidden fixed inset-x-0 top-16 sm:top-20 bottom-0 bg-[#F7F4EE] z-50 border-t border-[#D8D1C4] flex flex-col justify-between px-6 py-8 overflow-y-auto"
+          >
+            <nav className="flex flex-col" aria-label="Mobile Section Links">
+              {SALON_CONFIG.navigation.map((item, idx) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-between py-4 border-b border-[#D8D1C4] font-editorial-serif text-2xl text-[#292923] hover:text-[#777B60] transition-[color] duration-200"
+                >
+                  <span>{item.label}</span>
+                  <span className="text-xs tracking-[0.2em] text-[#77736B]">0{idx + 1}</span>
+                </a>
+              ))}
+            </nav>
+
+            <div className="pt-8 space-y-5">
+              <button
+                type="button"
+                onClick={() => handleOpenBooking()}
+                className="w-full min-h-[52px] bg-[#33362D] hover:bg-[#777B60] text-white text-xs uppercase tracking-[0.2em] font-medium rounded-[2px] transition-[color,background-color] duration-200"
+              >
+                Book Appointment
+              </button>
+
+              <div className="text-xs text-[#77736B] space-y-1.5 pt-3 border-t border-[#D8D1C4]">
+                <p className="uppercase tracking-[0.14em] text-[#292923] font-medium">
+                  {SALON_CONFIG.contact.addressShort}
+                </p>
+                <p>
+                  {SALON_CONFIG.contact.phoneDisplay} · Tue–Sun 10:00 AM – 8:00 PM
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+      </header>
+
+      <main>
+        {/* =====================================================================
+            B. HERO SECTION (Strict Single-Column Vertical Editorial Flow)
+        ===================================================================== */}
+        <section id="home" className="pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-[#D8D1C4]">
+          <div className="max-w-3xl mx-auto px-5 sm:px-8">
+            <div className="flex flex-col space-y-8">
+              {/* Vertical Flow Text Stack */}
+              <div className="space-y-6">
+                <div className="inline-flex items-center gap-3">
+                  <span className="w-7 h-[1px] bg-[#777B60]" aria-hidden="true" />
+                  <p className="text-[11px] uppercase tracking-[0.24em] text-[#777B60] font-medium">
+                    {SALON_CONFIG.hero.eyebrow}
+                  </p>
+                </div>
+
+                <h1 className="font-editorial-serif text-[36px] sm:text-5xl lg:text-[56px] text-[#292923] leading-[1.08] tracking-[-0.01em]">
+                  {SALON_CONFIG.hero.headline}
+                </h1>
+
+                <p className="text-base sm:text-lg text-[#77736B] leading-relaxed font-light">
+                  {SALON_CONFIG.hero.description}
+                </p>
+
+                {/* Stacked Full-Width Editorial CTAs */}
+                <div className="flex flex-col gap-3.5 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => handleOpenBooking()}
+                    className="w-full min-h-[52px] px-8 bg-[#33362D] hover:bg-[#777B60] text-white text-xs uppercase tracking-[0.2em] font-medium rounded-[2px] transition-[color,background-color] duration-200 flex items-center justify-center gap-2.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#777B60]"
+                  >
+                    <span>{SALON_CONFIG.hero.ctaPrimary}</span>
+                    <ThinLineIcon type="arrow-up-right" className="w-4 h-4" />
+                  </button>
+
+                  <a
+                    href="#services"
+                    className="w-full min-h-[52px] px-7 border border-[#D8D1C4] hover:border-[#292923] text-[#292923] text-xs uppercase tracking-[0.2em] font-medium rounded-[2px] transition-[color,border-color] duration-200 flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#777B60]"
+                  >
+                    {SALON_CONFIG.hero.ctaSecondary}
+                  </a>
+                </div>
+
+                <div className="pt-5 border-t border-[#D8D1C4] flex flex-col gap-1.5 text-xs text-[#77736B]">
+                  <span>{SALON_CONFIG.brand.tagline}</span>
+                  <span className="uppercase tracking-[0.16em] text-[#292923]">
+                    Tue–Sun · 10 AM – 8 PM
+                  </span>
+                </div>
+              </div>
+
+              {/* Full-Width Vertical Editorial Hero Photograph */}
+              <div>
+                <figure className="bg-[#EAE4D9] p-3.5 sm:p-5 border border-[#D8D1C4]">
+                  <div className="aspect-[4/5] w-full overflow-hidden bg-[#EAE4D9]">
+                    <img
+                      src={SALON_CONFIG.hero.image}
+                      alt={SALON_CONFIG.hero.imageAlt}
+                      className="w-full h-full object-cover object-center editorial-img-hover"
+                    />
+                  </div>
+                  <figcaption className="mt-3.5 flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-[#77736B]">
+                    <span>{SALON_CONFIG.hero.caption}</span>
+                    <span>{SALON_CONFIG.brand.monogram}</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* =====================================================================
+            C. ABOUT THE SALON (Strict Single-Column Vertical Stack)
+        ===================================================================== */}
+        <section id="about" className="py-16 sm:py-24 bg-[#EAE4D9] border-b border-[#D8D1C4]">
+          <div className="max-w-3xl mx-auto px-5 sm:px-8">
+            <EditorialReveal>
+              <div className="flex flex-col space-y-10">
+                {/* Editorial Narrative & Philosophy */}
+                <div className="space-y-6">
+                  <div className="inline-flex items-center gap-3">
+                    <span className="w-7 h-[1px] bg-[#777B60]" aria-hidden="true" />
+                    <p className="text-[11px] uppercase tracking-[0.24em] text-[#777B60] font-medium">
+                      {SALON_CONFIG.about.eyebrow}
+                    </p>
+                  </div>
+
+                  <h2 className="font-editorial-serif text-3xl sm:text-4xl lg:text-[44px] text-[#292923] leading-[1.14]">
+                    {SALON_CONFIG.about.headline}
+                  </h2>
+
+                  <div className="space-y-4 text-base text-[#77736B] leading-relaxed font-light">
+                    {SALON_CONFIG.about.paragraphs.map((text, index) => (
+                      <p key={index}>{text}</p>
+                    ))}
+                  </div>
+
+                  {/* Single-Column Vertical Commitments */}
+                  <div className="flex flex-col divide-y divide-[#D8D1C4] pt-4 border-t border-b border-[#D8D1C4]">
+                    {SALON_CONFIG.about.commitments.map((item) => (
+                      <div key={item.title} className="py-4 space-y-1">
+                        <p className="font-editorial-serif text-lg text-[#292923]">
+                          {item.title}
+                        </p>
+                        <p className="text-sm text-[#77736B] leading-relaxed">{item.detail}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Full-Width Salon Interior Photograph */}
+                <div>
+                  <figure className="bg-[#F7F4EE] p-3.5 sm:p-5 border border-[#D8D1C4]">
+                    <div className="aspect-[4/3] w-full overflow-hidden bg-[#EAE4D9]">
+                      <img
+                        src={SALON_CONFIG.about.image}
+                        alt={SALON_CONFIG.about.imageAlt}
+                        loading="lazy"
+                        className="w-full h-full object-cover object-center editorial-img-hover"
+                      />
+                    </div>
+                    <figcaption className="mt-3.5 text-[11px] uppercase tracking-[0.18em] text-[#77736B]">
+                      {SALON_CONFIG.about.caption}
+                    </figcaption>
+                  </figure>
+                </div>
+              </div>
+            </EditorialReveal>
+          </div>
+        </section>
+
+        {/* =====================================================================
+            D. SERVICES & PRICING (Single-Column Vertical Editorial Menu List)
+        ===================================================================== */}
+        <section id="services" className="py-16 sm:py-24 border-b border-[#D8D1C4]">
+          <div className="max-w-3xl mx-auto px-5 sm:px-8">
+            <EditorialReveal>
+              <div className="space-y-4 mb-10">
+                <div className="inline-flex items-center gap-3">
+                  <span className="w-7 h-[1px] bg-[#777B60]" aria-hidden="true" />
+                  <p className="text-[11px] uppercase tracking-[0.24em] text-[#777B60] font-medium">
+                    SERVICES & TARIFFS
+                  </p>
+                </div>
+
+                <h2 className="font-editorial-serif text-3xl sm:text-4xl lg:text-[44px] text-[#292923] leading-[1.14]">
+                  Bespoke Hair, Skin & Bridal Rituals
+                </h2>
+
+                <p className="text-sm sm:text-base text-[#77736B] leading-relaxed font-light">
+                  Every service begins with an individualized consultation. Select any ritual
+                  below to pre-fill your WhatsApp appointment enquiry.
+                </p>
+              </div>
+
+              {/* Horizontal Scrollable Category Filter Tabs */}
+              <div
+                className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-10 border-b border-[#D8D1C4]"
+                role="tablist"
+                aria-label="Filter services by category"
+              >
+                {SALON_CONFIG.serviceCategories.map((category) => {
+                  const isActive = activeServiceCategory === category;
+                  return (
+                    <button
+                      key={category}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveServiceCategory(category)}
+                      className={`whitespace-nowrap min-h-[48px] px-4 text-xs uppercase tracking-[0.16em] rounded-[2px] transition-[color,background-color,border-color] duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#777B60] ${
+                        isActive
+                          ? 'bg-[#777B60] text-white'
+                          : 'bg-[#EAE4D9] text-[#292923] border border-[#D8D1C4] hover:border-[#777B60]'
+                      }`}
+                    >
+                      {category}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Strict Single-Column Vertical Service Stack */}
+              <div className="flex flex-col space-y-8">
+                {filteredServices.map((service) => (
+                  <article
+                    key={service.id}
+                    className="bg-[#EAE4D9]/65 border border-[#D8D1C4] flex flex-col overflow-hidden transition-[border-color] duration-200 hover:border-[#777B60]"
+                  >
+                    {/* Full-Width Vertical Service Image */}
+                    <div className="w-full aspect-[16/10] overflow-hidden bg-[#EAE4D9] border-b border-[#D8D1C4]">
+                      <img
+                        src={service.image}
+                        alt={service.alt}
+                        loading="lazy"
+                        className="w-full h-full object-cover object-center editorial-img-hover"
+                      />
+                    </div>
+
+                    {/* Stacked Service Details, Tariff & Full-Width Book Now Button */}
+                    <div className="p-6 sm:p-8 flex flex-col space-y-4">
+                      <div className="flex items-center justify-between gap-2 text-[11px] uppercase tracking-[0.16em]">
+                        <span className="text-[#777B60] font-medium">{service.category}</span>
+                        <span className="text-[#77736B]">{service.duration}</span>
+                      </div>
+
+                      <div className="space-y-1">
+                        <h3 className="font-editorial-serif text-2xl text-[#292923] leading-snug">
+                          {service.name}
+                        </h3>
+                        <p className="text-lg font-medium text-[#292923]">{service.price}</p>
+                      </div>
+
+                      <p className="text-sm sm:text-base text-[#77736B] leading-relaxed font-light">
+                        {service.description}
+                      </p>
+
+                      <div className="pt-2">
+                        <button
+                          type="button"
+                          onClick={() => handleOpenBooking(service.name)}
+                          className="w-full min-h-[50px] px-6 bg-[#33362D] hover:bg-[#777B60] text-white text-xs uppercase tracking-[0.18em] font-medium rounded-[2px] transition-[color,background-color] duration-200 flex items-center justify-center gap-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#777B60]"
+                        >
+                          <span>Book Now</span>
+                          <ThinLineIcon type="arrow-up-right" className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </EditorialReveal>
+          </div>
+        </section>
+
+        {/* =====================================================================
+            E. WHY CHOOSE US (Strict Single-Column Vertical List with #D8D1C4 Dividers)
+        ===================================================================== */}
+        <section className="py-16 sm:py-24 bg-[#EAE4D9]/55 border-b border-[#D8D1C4]">
+          <div className="max-w-3xl mx-auto px-5 sm:px-8">
+            <EditorialReveal>
+              <div className="space-y-4 mb-10">
+                <div className="inline-flex items-center gap-3">
+                  <span className="w-7 h-[1px] bg-[#777B60]" aria-hidden="true" />
+                  <p className="text-[11px] uppercase tracking-[0.24em] text-[#777B60] font-medium">
+                    WHY CHOOSE US
+                  </p>
+                </div>
+                <h2 className="font-editorial-serif text-3xl sm:text-4xl text-[#292923] leading-tight">
+                  Quiet Standards of Care
+                </h2>
+                <p className="text-sm sm:text-base text-[#77736B] leading-relaxed font-light">
+                  A disciplined commitment to clean formulations, clinical sanitation, and
+                  unhurried individual attention.
+                </p>
+              </div>
+
+              {/* Strict Single-Column Vertical List */}
+              <div className="flex flex-col border-t border-[#D8D1C4]">
+                {SALON_CONFIG.whyChooseUs.map((pillar) => (
+                  <div
+                    key={pillar.number}
+                    className="py-8 px-6 bg-[#F7F4EE] border-x border-b border-[#D8D1C4] flex flex-col space-y-5"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-editorial-serif text-lg text-[#77736B]">
+                        {pillar.number}
+                      </span>
+                      <div className="w-10 h-10 border border-[#D8D1C4] text-[#777B60] flex items-center justify-center rounded-[1px]">
+                        <ThinLineIcon type={pillar.iconType} className="w-5 h-5" />
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <h3 className="font-editorial-serif text-xl sm:text-2xl text-[#292923] leading-snug">
+                        {pillar.title}
+                      </h3>
+                      <p className="text-sm sm:text-base text-[#77736B] leading-relaxed font-light">
+                        {pillar.description}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </EditorialReveal>
+          </div>
+        </section>
+
+        {/* =====================================================================
+            F. GALLERY (Strict Single-Column Vertical Editorial Lookbook + Lightbox)
+        ===================================================================== */}
+        <section id="gallery" className="py-16 sm:py-24 border-b border-[#D8D1C4]">
+          <div className="max-w-3xl mx-auto px-5 sm:px-8">
+            <EditorialReveal>
+              <div className="space-y-4 mb-10">
+                <div className="inline-flex items-center gap-3">
+                  <span className="w-7 h-[1px] bg-[#777B60]" aria-hidden="true" />
+                  <p className="text-[11px] uppercase tracking-[0.24em] text-[#777B60] font-medium">
+                    GALLERY ARCHIVE
+                  </p>
+                </div>
+                <h2 className="font-editorial-serif text-3xl sm:text-4xl text-[#292923]">
+                  Sanctuary & Artistry
+                </h2>
+                <p className="text-xs text-[#77736B] bg-[#EAE4D9] border border-[#D8D1C4] px-4 py-2.5">
+                  {SALON_CONFIG.gallery.placeholderNotice}
+                </p>
+              </div>
+
+              {/* Strict Single-Column Vertical Editorial Lookbook */}
+              <div className="flex flex-col space-y-10">
+                {SALON_CONFIG.gallery.items.map((item, idx) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setLightboxIndex(idx)}
+                    aria-label={`Open ${item.title} in full-screen viewer`}
+                    className="group w-full text-left bg-[#EAE4D9]/60 border border-[#D8D1C4] overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#777B60] cursor-pointer"
+                  >
+                    <div className="aspect-[4/5] w-full overflow-hidden bg-[#EAE4D9]">
+                      <img
+                        src={item.image}
+                        alt={item.alt}
+                        loading="lazy"
+                        className="w-full h-full object-cover object-center editorial-img-hover"
+                      />
+                    </div>
+                    <div className="p-5 sm:p-6 flex items-center justify-between gap-4">
+                      <div className="space-y-1">
+                        <p className="text-[11px] uppercase tracking-[0.18em] text-[#777B60]">
+                          {item.category}
+                        </p>
+                        <p className="font-editorial-serif text-xl sm:text-2xl text-[#292923]">
+                          {item.title}
+                        </p>
+                        <p className="text-xs sm:text-sm text-[#77736B] font-light">
+                          {item.caption}
+                        </p>
+                      </div>
+                      <ThinLineIcon
+                        type="arrow-up-right"
+                        className="w-5 h-5 text-[#77736B] group-hover:text-[#292923] transition-[color] duration-200 shrink-0"
+                      />
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </EditorialReveal>
+          </div>
+        </section>
+
+        {/* =====================================================================
+            G. TESTIMONIALS (Strict Single-Column Vertical Stack of Guest Reflections)
+        ===================================================================== */}
+        <section className="py-16 sm:py-24 bg-[#EAE4D9] border-b border-[#D8D1C4]">
+          <div className="max-w-3xl mx-auto px-5 sm:px-8">
+            <EditorialReveal>
+              <div className="space-y-4 mb-10">
+                <div className="inline-flex items-center gap-3">
+                  <span className="w-7 h-[1px] bg-[#777B60]" aria-hidden="true" />
+                  <p className="text-[11px] uppercase tracking-[0.24em] text-[#777B60] font-medium">
+                    CLIENT REFLECTIONS
+                  </p>
+                </div>
+                <h2 className="font-editorial-serif text-3xl sm:text-4xl text-[#292923]">
+                  {SALON_CONFIG.testimonials.heading}
+                </h2>
+                <p className="inline-block text-[11px] uppercase tracking-[0.14em] text-[#292923] bg-[#F7F4EE] border border-[#D8D1C4] px-3.5 py-2">
+                  {SALON_CONFIG.testimonials.notice}
+                </p>
+              </div>
+
+              {/* Strict Single-Column Vertical Stack */}
+              <div className="flex flex-col space-y-6">
+                {SALON_CONFIG.testimonials.items.map((item) => (
+                  <blockquote
+                    key={item.id}
+                    className="bg-[#F7F4EE] border border-[#D8D1C4] p-6 sm:p-8 flex flex-col space-y-6"
+                  >
+                    <div className="space-y-3">
+                      <span className="inline-block text-[10px] uppercase tracking-[0.18em] text-[#777B60]">
+                        {item.tag}
+                      </span>
+                      <p className="font-editorial-serif text-xl sm:text-2xl text-[#292923] leading-relaxed">
+                        {item.quote}
+                      </p>
+                    </div>
+
+                    <footer className="pt-4 border-t border-[#D8D1C4]">
+                      <p className="text-xs uppercase tracking-[0.14em] text-[#77736B]">
+                        {item.guest}
+                      </p>
+                    </footer>
+                  </blockquote>
+                ))}
+              </div>
+            </EditorialReveal>
+          </div>
+        </section>
+
+        {/* =====================================================================
+            H. APPOINTMENT BOOKING (Strict Single-Column Vertical Layout & Form)
+        ===================================================================== */}
+        <section
+          id="book"
+          ref={bookingSectionRef}
+          className="py-16 sm:py-24 border-b border-[#D8D1C4] scroll-mt-16"
+        >
+          <div className="max-w-3xl mx-auto px-5 sm:px-8">
+            <EditorialReveal>
+              <div className="flex flex-col space-y-10">
+                {/* Stacked Editorial Booking Guide */}
+                <div className="space-y-5">
+                  <div className="inline-flex items-center gap-3">
+                    <span className="w-7 h-[1px] bg-[#777B60]" aria-hidden="true" />
+                    <p className="text-[11px] uppercase tracking-[0.24em] text-[#777B60] font-medium">
+                      PRIVATE CONCIERGE
+                    </p>
+                  </div>
+
+                  <h2 className="font-editorial-serif text-3xl sm:text-4xl lg:text-[44px] text-[#292923] leading-[1.12]">
+                    Request an Appointment
+                  </h2>
+
+                  <p className="text-sm sm:text-base text-[#77736B] leading-relaxed font-light">
+                    Complete your preferred service, date, and time below. Pressing{' '}
+                    <strong className="text-[#292923] font-medium">Confirm Booking</strong>{' '}
+                    prepares your structured enquiry in WhatsApp so you can send it directly to
+                    our salon concierge.
+                  </p>
+
+                  <div className="bg-[#EAE4D9] border border-[#D8D1C4] p-5 space-y-2.5 text-xs text-[#77736B] leading-relaxed">
+                    <div className="flex items-center gap-2 text-[#292923] uppercase tracking-[0.16em] font-medium">
+                      <ThinLineIcon type="whatsapp" className="w-4 h-4 text-[#777B60]" />
+                      <span>WhatsApp Concierge Desk</span>
+                    </div>
+                    <p>
+                      Direct Concierge Number:{' '}
+                      <strong className="text-[#292923]">
+                        {SALON_CONFIG.contact.phoneDisplay}
+                      </strong>
+                    </p>
+                    <p className="text-[#292923] font-medium">
+                      Your appointment request will be confirmed by our team through WhatsApp.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Single-Column Vertical Form (Every Field Stacked 1 Per Row) */}
+                <div className="bg-[#EAE4D9]/65 border border-[#D8D1C4] p-6 sm:p-10">
+                  <form onSubmit={handleConfirmBooking} noValidate className="flex flex-col space-y-5">
+                    {/* 1. Customer Name (Required) */}
+                    <div>
+                      <label
+                        htmlFor="booking-name"
+                        className="block text-xs uppercase tracking-[0.16em] text-[#292923] font-medium mb-2"
+                      >
+                        Customer Name <span className="text-[#777B60]">*</span>
+                      </label>
+                      <input
+                        ref={nameInputRef}
+                        id="booking-name"
+                        type="text"
+                        required
+                        autoComplete="name"
+                        placeholder="Enter your full name"
+                        value={formData.name}
+                        onChange={(e) => handleFieldChange('name', e.target.value)}
+                        className={`w-full min-h-[50px] px-4 bg-[#F7F4EE] border text-sm text-[#292923] placeholder:text-[#77736B]/60 rounded-[2px] focus:outline-none focus:border-[#777B60] ${
+                          errors.name ? 'border-[#292923] ring-1 ring-[#292923]' : 'border-[#D8D1C4]'
+                        }`}
+                      />
+                      {errors.name && (
+                        <p role="alert" className="mt-1.5 text-xs text-[#292923] font-medium">
+                          {errors.name}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* 2. Phone Number (Required) */}
+                    <div>
+                      <label
+                        htmlFor="booking-phone"
+                        className="block text-xs uppercase tracking-[0.16em] text-[#292923] font-medium mb-2"
+                      >
+                        Phone Number <span className="text-[#777B60]">*</span>
+                      </label>
+                      <input
+                        id="booking-phone"
+                        type="tel"
+                        inputMode="numeric"
+                        required
+                        autoComplete="tel"
+                        placeholder="10-digit Indian mobile number (e.g., 9849012345)"
+                        value={formData.phone}
+                        onChange={(e) => handleFieldChange('phone', e.target.value)}
+                        className={`w-full min-h-[50px] px-4 bg-[#F7F4EE] border text-sm text-[#292923] placeholder:text-[#77736B]/60 rounded-[2px] focus:outline-none focus:border-[#777B60] ${
+                          errors.phone ? 'border-[#292923] ring-1 ring-[#292923]' : 'border-[#D8D1C4]'
+                        }`}
+                      />
+                      {errors.phone && (
+                        <p role="alert" className="mt-1.5 text-xs text-[#292923] font-medium">
+                          {errors.phone}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* 3. Select Service (Required Dropdown) */}
+                    <div>
+                      <label
+                        htmlFor="booking-service"
+                        className="block text-xs uppercase tracking-[0.16em] text-[#292923] font-medium mb-2"
+                      >
+                        Select Service <span className="text-[#777B60]">*</span>
+                      </label>
+                      <select
+                        id="booking-service"
+                        required
+                        value={formData.service}
+                        onChange={(e) => handleFieldChange('service', e.target.value)}
+                        className={`w-full min-h-[50px] px-4 bg-[#F7F4EE] border text-sm text-[#292923] rounded-[2px] focus:outline-none focus:border-[#777B60] ${
+                          errors.service ? 'border-[#292923] ring-1 ring-[#292923]' : 'border-[#D8D1C4]'
+                        }`}
+                      >
+                        {SALON_CONFIG.services.map((srv) => (
+                          <option key={srv.id} value={srv.name}>
+                            {srv.name} ({srv.price})
+                          </option>
+                        ))}
+                      </select>
+                      {errors.service && (
+                        <p role="alert" className="mt-1.5 text-xs text-[#292923] font-medium">
+                          {errors.service}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* 4. Preferred Date (Strictly Vertical Row) */}
+                    <div>
+                      <label
+                        htmlFor="booking-date"
+                        className="block text-xs uppercase tracking-[0.16em] text-[#292923] font-medium mb-2"
+                      >
+                        Preferred Date <span className="text-[#777B60]">*</span>
+                      </label>
+                      <input
+                        id="booking-date"
+                        type="date"
+                        required
+                        min={getTodayISO()}
+                        value={formData.date}
+                        onChange={(e) => handleFieldChange('date', e.target.value)}
+                        className={`w-full min-h-[50px] px-4 bg-[#F7F4EE] border text-sm text-[#292923] rounded-[2px] focus:outline-none focus:border-[#777B60] ${
+                          errors.date ? 'border-[#292923] ring-1 ring-[#292923]' : 'border-[#D8D1C4]'
+                        }`}
+                      />
+                      {errors.date && (
+                        <p role="alert" className="mt-1.5 text-xs text-[#292923] font-medium">
+                          {errors.date}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* 5. Preferred Time (Strictly Vertical Row) */}
+                    <div>
+                      <label
+                        htmlFor="booking-time"
+                        className="block text-xs uppercase tracking-[0.16em] text-[#292923] font-medium mb-2"
+                      >
+                        Preferred Time <span className="text-[#777B60]">*</span>
+                      </label>
+                      <select
+                        id="booking-time"
+                        required
+                        value={formData.time}
+                        onChange={(e) => handleFieldChange('time', e.target.value)}
+                        className={`w-full min-h-[50px] px-4 bg-[#F7F4EE] border text-sm text-[#292923] rounded-[2px] focus:outline-none focus:border-[#777B60] ${
+                          errors.time ? 'border-[#292923] ring-1 ring-[#292923]' : 'border-[#D8D1C4]'
+                        }`}
+                      >
+                        {SALON_CONFIG.timeSlots.map((slot) => (
+                          <option key={slot} value={slot}>
+                            {slot}
+                          </option>
+                        ))}
+                      </select>
+                      {errors.time && (
+                        <p role="alert" className="mt-1.5 text-xs text-[#292923] font-medium">
+                          {errors.time}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* 6. Additional Message (Optional) */}
+                    <div>
+                      <label
+                        htmlFor="booking-message"
+                        className="block text-xs uppercase tracking-[0.16em] text-[#292923] font-medium mb-2"
+                      >
+                        Additional Message <span className="text-[#77736B]">(Optional)</span>
+                      </label>
+                      <textarea
+                        id="booking-message"
+                        rows={3}
+                        placeholder="Share hair length, skin sensitivity, or special occasion notes..."
+                        value={formData.message}
+                        onChange={(e) => handleFieldChange('message', e.target.value)}
+                        className="w-full p-4 bg-[#F7F4EE] border border-[#D8D1C4] text-sm text-[#292923] placeholder:text-[#77736B]/60 rounded-[2px] focus:outline-none focus:border-[#777B60]"
+                      />
+                    </div>
+
+                    {/* Confirm Booking Button + Confirmation Note */}
+                    <div className="pt-2 space-y-3">
+                      <button
+                        type="submit"
+                        className="w-full min-h-[52px] bg-[#33362D] hover:bg-[#777B60] text-white text-xs uppercase tracking-[0.2em] font-medium rounded-[2px] transition-[color,background-color] duration-200 flex items-center justify-center gap-2.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#777B60]"
+                      >
+                        <ThinLineIcon type="whatsapp" className="w-4 h-4" />
+                        <span>Confirm Booking</span>
+                      </button>
+
+                      <p className="text-xs text-[#77736B] text-center leading-relaxed">
+                        Your appointment request will be confirmed by our team through WhatsApp.
+                      </p>
+                    </div>
+
+                    {/* Inline Prepared Enquiry Preview Banner + Fallback Link */}
+                    {preparedEnquiry && (
+                      <div
+                        role="status"
+                        className="p-4 sm:p-5 bg-[#F7F4EE] border border-[#777B60] space-y-3"
+                      >
+                        <div className="flex items-start justify-between gap-3">
+                          <p className="text-xs font-medium text-[#292923] flex items-center gap-2">
+                            <ThinLineIcon type="check" className="w-4 h-4 text-[#777B60] shrink-0" />
+                            <span>
+                              WhatsApp enquiry prepared. Please press <strong>Send</strong> inside
+                              WhatsApp to complete your request.
+                            </span>
+                          </p>
+                        </div>
+
+                        <pre className="text-xs text-[#77736B] whitespace-pre-wrap font-sans bg-[#EAE4D9]/60 p-3 border border-[#D8D1C4]">
+                          {preparedEnquiry.previewText}
+                        </pre>
+
+                        <a
+                          href={preparedEnquiry.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-full inline-flex items-center justify-center min-h-[48px] px-5 bg-[#33362D] hover:bg-[#777B60] text-white text-xs uppercase tracking-[0.16em] font-medium rounded-[2px] transition-[color,background-color] duration-200"
+                        >
+                          Open WhatsApp Again
+                        </a>
+                      </div>
+                    )}
+                  </form>
+                </div>
+              </div>
+            </EditorialReveal>
+          </div>
+        </section>
+
+        {/* =====================================================================
+            I. CONTACT SECTION (Strict Single-Column Vertical Stack + Full-Width Map)
+        ===================================================================== */}
+        <section id="contact" className="py-16 sm:py-24 bg-[#EAE4D9]/60">
+          <div className="max-w-3xl mx-auto px-5 sm:px-8">
+            <EditorialReveal>
+              <div className="flex flex-col space-y-10">
+                {/* Stacked Contact Information */}
+                <div className="space-y-8">
+                  <div className="space-y-3">
+                    <div className="inline-flex items-center gap-3">
+                      <span className="w-7 h-[1px] bg-[#777B60]" aria-hidden="true" />
+                      <p className="text-[11px] uppercase tracking-[0.24em] text-[#777B60] font-medium">
+                        CONTACT & LOCATION
+                      </p>
+                    </div>
+                    <h2 className="font-editorial-serif text-3xl sm:text-4xl text-[#292923]">
+                      Visit {SALON_CONFIG.brand.name}
+                    </h2>
+                  </div>
+
+                  <div className="flex flex-col space-y-6 text-sm">
+                    {/* Address */}
+                    <div className="flex items-start gap-3.5">
+                      <ThinLineIcon
+                        type="pin"
+                        className="w-5 h-5 text-[#777B60] shrink-0 mt-0.5"
+                      />
+                      <div className="space-y-1.5">
+                        <p className="text-xs uppercase tracking-[0.16em] text-[#292923] font-medium">
+                          Address
+                        </p>
+                        <p className="text-[#77736B] leading-relaxed">
+                          {SALON_CONFIG.contact.address}
+                        </p>
+                        <a
+                          href={SALON_CONFIG.contact.googleMapsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-[#292923] underline pt-1 hover:text-[#777B60]"
+                        >
+                          <span>Open in Google Maps</span>
+                          <ThinLineIcon type="arrow-up-right" className="w-3.5 h-3.5" />
+                        </a>
+                      </div>
+                    </div>
+
+                    {/* Click-to-call Phone & Direct WhatsApp Chat */}
+                    <div className="flex items-start gap-3.5">
+                      <ThinLineIcon
+                        type="phone"
+                        className="w-5 h-5 text-[#777B60] shrink-0 mt-0.5"
+                      />
+                      <div className="space-y-2">
+                        <p className="text-xs uppercase tracking-[0.16em] text-[#292923] font-medium">
+                          Phone & Direct WhatsApp
+                        </p>
+                        <p className="text-[#77736B]">
+                          Phone:{' '}
+                          <a
+                            href={SALON_CONFIG.contact.phoneHref}
+                            className="text-[#292923] hover:underline"
+                          >
+                            {SALON_CONFIG.contact.phoneDisplay}
+                          </a>
+                        </p>
+                        <p className="text-[#77736B]">
+                          WhatsApp:{' '}
+                          <a
+                            href={`https://wa.me/${fullWhatsappBusinessNumber}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[#292923] hover:underline"
+                          >
+                            Chat with Concierge ({SALON_CONFIG.contact.phoneDisplay})
+                          </a>
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Opening Hours */}
+                    <div className="flex items-start gap-3.5">
+                      <ThinLineIcon
+                        type="consultation"
+                        className="w-5 h-5 text-[#777B60] shrink-0 mt-0.5"
+                      />
+                      <div className="w-full space-y-2">
+                        <p className="text-xs uppercase tracking-[0.16em] text-[#292923] font-medium">
+                          Opening Hours
+                        </p>
+                        <div className="divide-y divide-[#D8D1C4] border-t border-b border-[#D8D1C4]">
+                          {SALON_CONFIG.contact.openingHours.map((item) => (
+                            <div
+                              key={item.days}
+                              className="py-2.5 flex items-center justify-between gap-2 text-xs sm:text-sm"
+                            >
+                              <span className="text-[#292923]">{item.days}</span>
+                              <span className="text-[#77736B] text-right">{item.hours}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Social Media Links */}
+                    <div className="pt-2 flex flex-wrap items-center gap-5">
+                      {SALON_CONFIG.contact.socials.map((social) => (
+                        <a
+                          key={social.name}
+                          href={social.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="min-h-[48px] inline-flex items-center text-xs uppercase tracking-[0.16em] text-[#292923] hover:text-[#777B60] border-b border-[#D8D1C4] transition-[color] duration-200"
+                        >
+                          {social.name}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Full-Width Embedded Google Maps Iframe */}
+                <div>
+                  <div className="w-full h-[340px] sm:h-[420px] bg-[#EAE4D9] border border-[#D8D1C4] overflow-hidden">
+                    <iframe
+                      title={`${SALON_CONFIG.brand.name} Location Map`}
+                      src={SALON_CONFIG.contact.googleMapsEmbedUrl}
+                      className="w-full h-full border-0 filter grayscale sepia-[0.16] contrast-[0.96]"
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                    />
+                  </div>
+                </div>
+              </div>
+            </EditorialReveal>
+          </div>
+        </section>
+      </main>
+
+      {/* =====================================================================
+          J. FOOTER (#33362D Dark Forest Charcoal, Strict Single-Column Vertical Stack)
+      ===================================================================== */}
+      <footer className="bg-[#33362D] text-white pt-16 pb-12">
+        <div className="max-w-3xl mx-auto px-5 sm:px-8">
+          <div className="flex flex-col space-y-10 pb-12 border-b border-white/15">
+            {/* Brand Wordmark & Short Description */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <span className="w-9 h-9 border border-white/35 flex items-center justify-center font-editorial-serif text-sm tracking-widest text-white rounded-[1px]">
+                  {SALON_CONFIG.brand.monogram}
+                </span>
+                <div>
+                  <p className="font-editorial-serif text-xl tracking-[0.14em] text-white leading-none">
+                    {SALON_CONFIG.brand.name}
+                  </p>
+                  <p className="text-[9px] tracking-[0.22em] text-white/75 uppercase mt-1">
+                    {SALON_CONFIG.brand.subtitle}
+                  </p>
+                </div>
+              </div>
+
+              <p className="text-sm text-white/80 leading-relaxed font-light">
+                {SALON_CONFIG.brand.description}
+              </p>
+
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={() => handleOpenBooking()}
+                  className="w-full min-h-[50px] px-7 bg-[#777B60] hover:bg-white hover:text-[#292923] text-white text-xs uppercase tracking-[0.18em] font-medium rounded-[2px] transition-[color,background-color] duration-200 cursor-pointer"
+                >
+                  Book Appointment
+                </button>
+              </div>
+            </div>
+
+            {/* Quick Navigation Links */}
+            <div className="space-y-3 pt-6 border-t border-white/15">
+              <p className="text-xs uppercase tracking-[0.2em] text-white/65">Navigation</p>
+              <ul className="flex flex-col space-y-2.5 text-sm">
+                {SALON_CONFIG.navigation.map((item) => (
+                  <li key={item.label}>
+                    <a
+                      href={item.href}
+                      className="text-white/85 hover:text-white transition-[color] duration-200"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Contact Summary & Social Links */}
+            <div className="space-y-3 pt-6 border-t border-white/15">
+              <p className="text-xs uppercase tracking-[0.2em] text-white/65">Contact</p>
+              <div className="space-y-2 text-sm text-white/85 font-light">
+                <p>{SALON_CONFIG.contact.address}</p>
+                <p>
+                  <a href={SALON_CONFIG.contact.phoneHref} className="hover:underline">
+                    {SALON_CONFIG.contact.phoneDisplay}
+                  </a>
+                </p>
+                <p>Tue – Sun: 10:00 AM – 8:00 PM · Mon: Closed</p>
+              </div>
+              <div className="pt-2 flex flex-wrap gap-4">
+                {SALON_CONFIG.contact.socials.map((social) => (
+                  <a
+                    key={social.name}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs uppercase tracking-[0.16em] text-white/85 hover:text-white border-b border-white/30 pb-0.5"
+                  >
+                    {social.name}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-8 flex flex-col space-y-2 text-xs text-white/75">
+            <p>
+              © {new Date().getFullYear()} {SALON_CONFIG.brand.name}. All rights reserved.
+            </p>
+            <p>{SALON_CONFIG.brand.tagline}</p>
+          </div>
+        </div>
+      </footer>
+
+      {/* =====================================================================
+          FULL-SCREEN KEYBOARD-ACCESSIBLE GALLERY LIGHTBOX VIEWER
+      ===================================================================== */}
+      {activeLightboxItem && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeLightboxItem.title}
+          onClick={() => setLightboxIndex(null)}
+          className="fixed inset-0 z-50 bg-[#292923]/92 p-4 sm:p-8 flex items-center justify-center"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="max-w-3xl w-full bg-[#F7F4EE] border border-[#D8D1C4] overflow-hidden"
+          >
+            {/* Top Bar */}
+            <div className="flex items-center justify-between px-4 py-3 border-b border-[#D8D1C4]">
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.18em] text-[#777B60]">
+                  {activeLightboxItem.category} · {lightboxIndex + 1} /{' '}
+                  {SALON_CONFIG.gallery.items.length}
+                </p>
+                <p className="font-editorial-serif text-lg text-[#292923]">
+                  {activeLightboxItem.title}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setLightboxIndex(null)}
+                aria-label="Close lightbox viewer"
+                className="w-12 h-12 flex items-center justify-center text-[#292923] hover:bg-[#EAE4D9] rounded-[2px]"
+              >
+                <ThinLineIcon type="close" className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Image Container */}
+            <div className="relative bg-[#EAE4D9] flex items-center justify-center">
+              <img
+                src={activeLightboxItem.image}
+                alt={activeLightboxItem.alt}
+                className="w-full max-h-[66vh] object-contain"
+              />
+            </div>
+
+            {/* Bottom Caption + Prev/Next Navigation */}
+            <div className="px-4 py-3 border-t border-[#D8D1C4] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p className="text-xs text-[#77736B]">{activeLightboxItem.caption}</p>
+
+              <div className="flex items-center gap-2 self-end sm:self-auto">
+                <button
+                  type="button"
+                  aria-label="Previous gallery image"
+                  onClick={() =>
+                    setLightboxIndex(
+                      (prev) =>
+                        (prev - 1 + SALON_CONFIG.gallery.items.length) %
+                        SALON_CONFIG.gallery.items.length
+                    )
+                  }
+                  className="min-h-[48px] px-4 border border-[#D8D1C4] hover:bg-[#EAE4D9] text-xs uppercase tracking-[0.14em] text-[#292923] flex items-center gap-1.5 rounded-[2px]"
+                >
+                  <ThinLineIcon type="chevron-left" className="w-4 h-4" />
+                  <span>Prev</span>
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next gallery image"
+                  onClick={() =>
+                    setLightboxIndex((prev) => (prev + 1) % SALON_CONFIG.gallery.items.length)
+                  }
+                  className="min-h-[48px] px-4 border border-[#D8D1C4] hover:bg-[#EAE4D9] text-xs uppercase tracking-[0.14em] text-[#292923] flex items-center gap-1.5 rounded-[2px]"
+                >
+                  <span>Next</span>
+                  <ThinLineIcon type="chevron-right" className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
