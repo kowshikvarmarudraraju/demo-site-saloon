@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aurelia Atelier — Luxury Hair, Skin &amp; Bridal Sanctuary</title>
+  <title>Aurelia Atelier — Bespoke Hair, Skin &amp; Bridal Artistry</title>
   <meta name="description" content="A serene, appointment-led luxury beauty and hair sanctuary offering bespoke hair styling, restorative scalp and skin rituals, bridal artistry, and nail care." />
   <meta name="theme-color" content="#F7F4EE" />
 
@@ -13,18 +13,18 @@
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80" />
 
-  <!-- Google Fonts: Cormorant Garamond & DM Sans -->
+  <!-- Google Fonts: Cormorant Garamond (400, 500, 600, regular & italic) & DM Sans (400, 500, 700) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
 
-  <!-- Local Business Structured Data (Update placeholders with verified salon details) -->
+  <!-- Local Business Structured Data (Dynamically synced with SALON_CONFIG) -->
   <script type="application/ld+json" id="salon-schema">
   {
     "@context": "https://schema.org",
     "@type": "BeautySalon",
-    "name": "Aurelia Atelier",
-    "description": "Luxury hair styling, skin care, restorative facials, nail artistry, and bridal makeup sanctuary.",
+    "name": "AURELIA ATELIER",
+    "description": "Bespoke Hair, Skin & Bridal Artistry sanctuary.",
     "image": "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80",
     "priceRange": "$$$",
     "openingHours": "Tu-Su 10:00-20:00"
@@ -33,26 +33,24 @@
 
   <style>
     /* ==========================================================================
-       1. DESIGN TOKENS & PALETTE FOUNDATION
+       1. DESIGN TOKENS & COLOUR PALETTE
        ========================================================================== */
     :root {
       --bg-primary: #F7F4EE;       /* Warm Alabaster */
       --bg-secondary: #EAE4D9;     /* Soft Stone */
-      --bg-elevated: #FCFBF8;      /* Subtle warm ivory card surface */
-      --text-primary: #1F1D1A;     /* Deep warm charcoal */
-      --text-secondary: #6B645C;   /* Muted warm grey */
-      --accent: #A68A64;           /* Muted champagne / bronze / taupe */
-      --accent-dark: #8C714D;      /* Deeper bronze for hover/active */
-      --border-hairline: #DCD4C8;  /* Refined warm divider */
-      --error-color: #9E473B;      /* Muted terracotta error tone */
+      --bg-elevated: #FCFBF8;      /* Warm Ivory Card Surface */
+      --text-primary: #1C1917;     /* Deep Warm Charcoal */
+      --text-secondary: #57534E;   /* Muted Warm Grey */
+      --accent: #A38A6C;           /* Muted Champagne / Taupe */
+      --accent-dark: #8C7355;      /* Warm Bronze */
+      --border-subtle: #DCD4C6;    /* Hairline Warm Border */
+      --error-color: #9E473B;      /* Muted Terracotta */
 
       --font-serif: 'Cormorant Garamond', Georgia, serif;
       --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
       --radius-sm: 4px;
-      --radius-md: 8px;
       --radius-pill: 999px;
-
       --container-max: 1180px;
       --header-height: 74px;
       --transition-smooth: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
@@ -109,14 +107,13 @@
       background: none;
     }
 
-    /* Accessibility Focus Outline */
     :focus-visible {
-      outline: 2px solid var(--accent);
+      outline: 2px solid var(--accent-dark);
       outline-offset: 3px;
     }
 
-    /* Typography Hierarchy */
-    h1, h2, h3, h4, .editorial-serif {
+    /* Editorial Typography Hierarchy */
+    h1, h2, h3, h4 {
       font-family: var(--font-serif);
       font-weight: 500;
       line-height: 1.15;
@@ -134,7 +131,7 @@
       display: inline-block;
       font-family: var(--font-sans);
       font-size: 0.72rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--accent-dark);
@@ -153,7 +150,7 @@
       line-height: 1.7;
     }
 
-    /* Layout Container — Strict Single Column on Mobile */
+    /* Strict Single-Column Container on Mobile */
     .container {
       width: 100%;
       max-width: var(--container-max);
@@ -171,27 +168,23 @@
     }
 
     /* ==========================================================================
-       3. BUTTONS & INTERACTIVE CONTROLS (MIN 48PX TAPPABLE TARGETS)
+       3. BUTTONS & INTERACTIVE LINKS (MIN 48px TOUCH TARGETS)
        ========================================================================== */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.55rem;
+      gap: 0.5rem;
       min-height: 48px;
       padding: 0.85rem 1.75rem;
       border-radius: var(--radius-sm);
       font-family: var(--font-sans);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 500;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
-      transition: background-color var(--transition-smooth), color var(--transition-smooth), border-color var(--transition-smooth), transform 0.2s ease;
+      transition: background-color var(--transition-smooth), color var(--transition-smooth), border-color var(--transition-smooth);
       text-align: center;
-    }
-
-    .btn:active {
-      transform: translateY(1px);
     }
 
     .btn-primary {
@@ -204,17 +197,6 @@
       background-color: var(--accent-dark);
       border-color: var(--accent-dark);
       color: #FFFFFF;
-    }
-
-    .btn-accent {
-      background-color: var(--accent);
-      color: #FFFFFF;
-      border: 1px solid var(--accent);
-    }
-
-    .btn-accent:hover {
-      background-color: var(--accent-dark);
-      border-color: var(--accent-dark);
     }
 
     .btn-outline {
@@ -235,14 +217,14 @@
     .text-link {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
       min-height: 44px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 500;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
       color: var(--text-primary);
-      border-bottom: 1px solid var(--accent);
+      border-bottom: 1px solid var(--accent-dark);
       padding-bottom: 0.2rem;
       transition: color var(--transition-smooth), border-color var(--transition-smooth);
     }
@@ -260,10 +242,10 @@
       top: 0;
       z-index: 1000;
       height: var(--header-height);
-      background-color: rgba(247, 244, 238, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-hairline);
+      background-color: rgba(247, 244, 238, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .header-inner {
@@ -282,7 +264,7 @@
 
     .brand-logo-main {
       font-family: var(--font-serif);
-      font-size: 1.45rem;
+      font-size: 1.42rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -291,14 +273,13 @@
 
     .brand-logo-sub {
       font-family: var(--font-sans);
-      font-size: 0.6rem;
-      letter-spacing: 0.24em;
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--text-secondary);
       margin-top: 3px;
     }
 
-    /* Desktop Nav hidden on mobile */
     .desktop-nav {
       display: none;
     }
@@ -311,8 +292,8 @@
 
     .header-cta {
       min-height: 40px;
-      padding: 0.5rem 0.9rem;
-      font-size: 0.72rem;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.7rem;
       letter-spacing: 0.08em;
     }
 
@@ -323,11 +304,11 @@
       width: 44px;
       height: 44px;
       color: var(--text-primary);
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
     }
 
-    /* Mobile Full-Height Drawer */
+    /* Mobile Drawer */
     .mobile-drawer {
       position: fixed;
       inset: 0;
@@ -352,24 +333,23 @@
       align-items: center;
       justify-content: space-between;
       padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .drawer-links {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
       margin-block: 1.5rem;
     }
 
     .drawer-links a {
       display: block;
-      padding-block: 0.75rem;
+      padding-block: 0.8rem;
       font-family: var(--font-serif);
       font-size: 1.85rem;
       color: var(--text-primary);
-      border-bottom: 1px solid rgba(220, 212, 200, 0.5);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .drawer-links a:hover {
@@ -388,7 +368,7 @@
     }
 
     /* ==========================================================================
-       5. HERO SECTION (VERTICAL MOBILE COMPOSITION)
+       5. HERO SECTION (VERTICAL SINGLE-COLUMN ON MOBILE)
        ========================================================================== */
     .hero {
       padding-top: 2rem;
@@ -435,7 +415,6 @@
 
     .hero-media {
       width: 100%;
-      position: relative;
     }
 
     .hero-image-frame {
@@ -443,7 +422,7 @@
       aspect-ratio: 4 / 5;
       border-radius: var(--radius-sm);
       overflow: hidden;
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-subtle);
     }
 
     .hero-image-frame img {
@@ -458,7 +437,7 @@
       color: var(--text-secondary);
       display: flex;
       justify-content: space-between;
-      border-bottom: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-subtle);
       padding-bottom: 0.65rem;
     }
 
@@ -476,7 +455,7 @@
       aspect-ratio: 4 / 4.5;
       border-radius: var(--radius-sm);
       overflow: hidden;
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-subtle);
     }
 
     .about-image-wrap img {
@@ -494,7 +473,7 @@
     .about-principles {
       margin-top: 2rem;
       padding-top: 1.5rem;
-      border-top: 1px solid var(--border-hairline);
+      border-top: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
       gap: 1.25rem;
@@ -511,10 +490,10 @@
     }
 
     /* ==========================================================================
-       7. SERVICES MENU (SINGLE-COLUMN CARDS ON MOBILE)
+       7. SERVICES SECTION (STRICT SINGLE-COLUMN STACK ON MOBILE)
        ========================================================================== */
     .section-header {
-      margin-bottom: 2.25rem;
+      margin-bottom: 2rem;
     }
 
     .filter-bar {
@@ -528,7 +507,7 @@
       min-height: 42px;
       padding: 0.5rem 1.05rem;
       border-radius: var(--radius-pill);
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-subtle);
       background-color: transparent;
       color: var(--text-secondary);
       font-size: 0.8rem;
@@ -538,7 +517,7 @@
     }
 
     .filter-btn:hover {
-      border-color: var(--accent);
+      border-color: var(--accent-dark);
       color: var(--text-primary);
     }
 
@@ -548,7 +527,6 @@
       color: var(--bg-primary);
     }
 
-    /* Strict single-column stack on mobile */
     .services-list {
       display: flex;
       flex-direction: column;
@@ -559,7 +537,7 @@
       display: flex;
       flex-direction: column;
       background-color: var(--bg-elevated);
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       overflow: hidden;
     }
@@ -589,7 +567,7 @@
 
     .service-category-tag {
       font-size: 0.7rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent-dark);
@@ -617,12 +595,12 @@
       padding-top: 1rem;
       margin-top: auto;
       margin-bottom: 1.25rem;
-      border-top: 1px solid var(--border-hairline);
+      border-top: 1px solid var(--border-subtle);
       font-size: 0.88rem;
     }
 
     .service-price {
-      font-weight: 600;
+      font-weight: 500;
       color: var(--text-primary);
     }
 
@@ -650,21 +628,21 @@
     }
 
     /* ==========================================================================
-       8. WHY CHOOSE US (EDITORIAL NUMBERED PILLARS)
+       8. WHY CHOOSE US (6 REFINED EDITORIAL PILLARS)
        ========================================================================== */
     .pillars-list {
       display: flex;
       flex-direction: column;
-      border-top: 1px solid var(--border-hairline);
+      border-top: 1px solid var(--border-subtle);
       margin-top: 2rem;
     }
 
     .pillar-row {
       padding-block: 1.75rem;
-      border-bottom: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
 
     .pillar-num {
@@ -685,7 +663,7 @@
     }
 
     /* ==========================================================================
-       9. SIGNATURE EXPERIENCE
+       9. SIGNATURE EXPERIENCE (4 CURATED SHOWCASE CARDS)
        ========================================================================== */
     .experience-stack {
       display: flex;
@@ -697,7 +675,7 @@
     .experience-item {
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 0.95rem;
     }
 
     .experience-media {
@@ -705,7 +683,7 @@
       aspect-ratio: 4 / 3;
       border-radius: var(--radius-sm);
       overflow: hidden;
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-subtle);
     }
 
     .experience-media img {
@@ -723,13 +701,12 @@
     }
 
     /* ==========================================================================
-       10. PORTFOLIO GALLERY (STRICT 1-COLUMN STACK ON MOBILE)
+       10. PORTFOLIO GALLERY (FILTER TABS + LIGHTBOX)
        ========================================================================== */
     .gallery-list {
       display: flex;
       flex-direction: column;
       gap: 1.75rem;
-      margin-top: 2rem;
     }
 
     .gallery-item {
@@ -743,9 +720,8 @@
       aspect-ratio: 4 / 4.5;
       border-radius: var(--radius-sm);
       overflow: hidden;
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-subtle);
       cursor: zoom-in;
-      position: relative;
     }
 
     .gallery-thumb img {
@@ -773,12 +749,12 @@
       color: var(--text-primary);
     }
 
-    /* Minimal Lightbox */
+    /* Full-Screen Lightbox Modal */
     .lightbox {
       position: fixed;
       inset: 0;
       z-index: 1300;
-      background-color: rgba(31, 29, 26, 0.94);
+      background-color: rgba(28, 25, 23, 0.94);
       display: none;
       flex-direction: column;
       align-items: center;
@@ -797,10 +773,10 @@
       min-width: 48px;
       min-height: 48px;
       color: #F7F4EE;
-      border: 1px solid rgba(247, 244, 238, 0.3);
+      border: 1px solid rgba(247, 244, 238, 0.35);
       border-radius: var(--radius-sm);
-      font-size: 0.8rem;
-      letter-spacing: 0.1em;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       padding-inline: 1rem;
     }
@@ -822,7 +798,7 @@
     }
 
     /* ==========================================================================
-       11. TESTIMONIALS (CLIENT WORDS)
+       11. TESTIMONIALS (MINIMALIST EDITORIAL QUOTES)
        ========================================================================== */
     .testimonials-list {
       display: flex;
@@ -833,7 +809,7 @@
 
     .quote-card {
       background-color: var(--bg-elevated);
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       padding: 1.75rem 1.5rem;
       display: flex;
@@ -843,9 +819,9 @@
 
     .quote-mark {
       font-family: var(--font-serif);
-      font-size: 2.5rem;
+      font-size: 2.6rem;
       line-height: 0.8;
-      color: var(--accent);
+      color: var(--accent-dark);
     }
 
     .quote-text {
@@ -856,16 +832,16 @@
     }
 
     .quote-author {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--text-secondary);
       padding-top: 0.75rem;
-      border-top: 1px solid var(--border-hairline);
+      border-top: 1px solid var(--border-subtle);
     }
 
     /* ==========================================================================
-       12. APPOINTMENT BOOKING (WHATSAPP CLICK-TO-CHAT)
+       12. APPOINTMENT BOOKING (WHATSAPP CLICK-TO-CHAT + LIVE PREVIEW)
        ========================================================================== */
     .booking-wrapper {
       display: flex;
@@ -874,8 +850,9 @@
     }
 
     .booking-notice {
-      background-color: var(--bg-secondary);
-      border-left: 3px solid var(--accent);
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent-dark);
       padding: 1rem 1.25rem;
       font-size: 0.9rem;
       color: var(--text-primary);
@@ -883,17 +860,42 @@
       border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
     }
 
+    .live-preview-box {
+      margin-top: 1.5rem;
+      padding: 1.15rem;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    .live-preview-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin-bottom: 0.55rem;
+    }
+
+    .live-preview-text {
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      white-space: pre-line;
+    }
+
     .booking-form-card {
       background-color: var(--bg-elevated);
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       padding: 1.75rem 1.35rem;
-      transition: box-shadow 0.4s ease, border-color 0.4s ease;
+      transition: border-color 0.4s ease;
     }
 
     .booking-form-card.is-highlighted {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(166, 138, 100, 0.22);
+      border-color: var(--accent-dark);
     }
 
     .form-stack {
@@ -909,9 +911,9 @@
     }
 
     .form-label {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 500;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--text-primary);
     }
@@ -925,7 +927,7 @@
       min-height: 48px;
       padding: 0.75rem 0.95rem;
       background-color: var(--bg-primary);
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       font-size: 1rem;
       color: var(--text-primary);
@@ -939,7 +941,7 @@
     }
 
     textarea.form-control {
-      min-height: 104px;
+      min-height: 100px;
       resize: vertical;
     }
 
@@ -965,10 +967,10 @@
 
     .wa-fallback-box {
       display: none;
-      margin-top: 1rem;
+      margin-top: 0.5rem;
       padding: 1rem;
       background-color: var(--bg-secondary);
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       font-size: 0.88rem;
     }
@@ -979,8 +981,8 @@
 
     .wa-fallback-box a {
       display: inline-block;
-      margin-top: 0.5rem;
-      font-weight: 600;
+      margin-top: 0.45rem;
+      font-weight: 500;
       color: var(--accent-dark);
       text-decoration: underline;
     }
@@ -1029,7 +1031,7 @@
       display: flex;
       justify-content: space-between;
       padding-bottom: 0.4rem;
-      border-bottom: 1px dashed var(--border-hairline);
+      border-bottom: 1px dashed var(--border-subtle);
     }
 
     .contact-actions {
@@ -1079,7 +1081,7 @@
     .footer-col h4 {
       font-family: var(--font-sans);
       font-size: 0.75rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--accent);
@@ -1110,7 +1112,7 @@
       gap: 0.5rem;
     }
 
-    /* Subtle Floating WhatsApp Button */
+    /* Subtle Floating WhatsApp Button (No heavy shadows) */
     .floating-wa {
       position: fixed;
       right: 1.15rem;
@@ -1125,17 +1127,15 @@
       color: var(--bg-primary);
       border: 1px solid var(--accent);
       border-radius: var(--radius-pill);
-      box-shadow: 0 8px 24px rgba(31, 29, 26, 0.18);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 500;
       letter-spacing: 0.06em;
-      transition: transform 0.25s ease, background-color 0.25s ease;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .floating-wa:hover {
       background-color: var(--accent-dark);
       color: #FFFFFF;
-      transform: translateY(-2px);
     }
 
     .floating-wa svg {
@@ -1148,8 +1148,8 @@
     /* Subtle Scroll Reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
+      transform: translateY(14px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
     }
 
     .reveal.is-visible {
@@ -1196,7 +1196,7 @@
       }
 
       .desktop-nav a {
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         font-weight: 500;
         letter-spacing: 0.1em;
         text-transform: uppercase;
@@ -1210,10 +1210,10 @@
 
       .header-cta {
         padding: 0.65rem 1.35rem;
-        font-size: 0.78rem;
+        font-size: 0.76rem;
       }
 
-      /* Hero Desktop Composition */
+      /* Hero Desktop */
       .hero {
         padding-top: 3.5rem;
         padding-bottom: 6.5rem;
@@ -1257,11 +1257,11 @@
         padding-block: 2rem;
       }
 
-      /* Signature Experience Desktop */
+      /* Signature Experience Desktop (2x2 editorial grid for 4 items) */
       .experience-stack {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 2rem;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.5rem;
       }
 
       /* Gallery Desktop Grid */
@@ -1319,13 +1319,13 @@
 <body>
 
   <!-- ========================================================================
-       STICKY MINIMAL NAVIGATION
+       A. STICKY HEADER NAVIGATION
        ======================================================================== -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#home" class="brand-logo" aria-label="Salon Home">
         <span class="brand-logo-main" data-config="salonName">AURELIA ATELIER</span>
-        <span class="brand-logo-sub" data-config="tagline">Hair &bull; Skin &bull; Bridal Sanctuary</span>
+        <span class="brand-logo-sub" data-config="tagline">Bespoke Hair, Skin &amp; Bridal Artistry</span>
       </a>
 
       <nav class="desktop-nav" aria-label="Primary Navigation">
@@ -1338,7 +1338,7 @@
 
       <div class="header-actions">
         <a href="#booking" class="btn btn-primary header-cta">Book Appointment</a>
-        <button type="button" class="menu-toggle" id="openMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <button type="button" class="menu-toggle" id="openMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
             <line x1="3" y1="7" x2="21" y2="7"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -1349,14 +1349,14 @@
     </div>
   </header>
 
-  <!-- Mobile Full-Height Navigation Drawer -->
+  <!-- Mobile Full-Height Drawer -->
   <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
     <div class="drawer-top">
       <span class="brand-logo">
         <span class="brand-logo-main" data-config="salonName">AURELIA ATELIER</span>
-        <span class="brand-logo-sub">Menu</span>
+        <span class="brand-logo-sub">Navigation</span>
       </span>
-      <button type="button" class="menu-toggle" id="closeMenuBtn" aria-label="Close menu">
+      <button type="button" class="menu-toggle" id="closeMenuBtn" aria-label="Close navigation menu">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -1374,13 +1374,13 @@
 
     <div class="drawer-footer">
       <a href="#booking" class="btn btn-primary btn-full-mobile drawer-link">Book Appointment</a>
-      <p class="drawer-meta" data-config="address">Update salon address in SALON_CONFIG</p>
+      <p class="drawer-meta" data-config="address">Level 2, Heritage Courtyard, Jubilee Hills, Hyderabad</p>
     </div>
   </div>
 
   <main>
     <!-- ======================================================================
-         HERO SECTION
+         B. HERO SECTION
          ====================================================================== -->
     <section id="home" class="hero">
       <div class="container hero-stack">
@@ -1398,7 +1398,7 @@
 
         <div class="hero-media">
           <div class="hero-image-frame">
-            <img id="heroImg" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=85" alt="Serene luxury salon interior with warm natural light" />
+            <img id="heroImg" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=85" alt="Warm sunlit luxury salon interior with minimalist styling stations" />
           </div>
           <div class="hero-caption">
             <span>By Prior Appointment</span>
@@ -1409,19 +1409,19 @@
     </section>
 
     <!-- ======================================================================
-         ABOUT SECTION
+         C. ABOUT SECTION
          ====================================================================== -->
     <section id="about" class="surface-stone">
       <div class="container about-stack reveal">
         <div class="about-image-wrap">
-          <img id="aboutImg" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80" alt="Editorial beauty care and refined salon ritual" loading="lazy" />
+          <img id="aboutImg" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80" alt="Serene editorial beauty care and salon consultation" loading="lazy" />
         </div>
 
         <div class="about-body">
           <span class="eyebrow">Our Philosophy</span>
           <h2 class="section-title">A Quiet Retreat for <em>Intentional Self-Care</em></h2>
           <p>
-            Created as an antidote to rushed, noisy salons, our space invites you to slow down. Every appointment begins with a thoughtful one-on-one consultation to understand your hair texture, skin barrier, and personal aesthetic.
+            Created as an antidote to rushed, noisy salons, our atelier invites you to slow down. Every appointment begins with a thoughtful one-on-one consultation to understand your hair texture, skin barrier, and personal aesthetic.
           </p>
           <p>
             We pair refined technique with gentle, high-performance formulations—honouring natural beauty, healthy hair integrity, and luminous skin without unnecessary excess.
@@ -1442,7 +1442,7 @@
     </section>
 
     <!-- ======================================================================
-         SERVICES MENU
+         D. SERVICES SECTION
          ====================================================================== -->
     <section id="services">
       <div class="container">
@@ -1450,26 +1450,26 @@
           <span class="eyebrow">Curated Menu</span>
           <h2 class="section-title">Bespoke Hair, Skin &amp; <em>Bridal Services</em></h2>
           <p class="section-lead">
-            Select a category below to explore our services. Tap <strong>Book Now</strong> on any ritual to pre-fill your appointment request.
+            Filter by category below. Tap <strong>Book Now</strong> on any ritual to pre-select it in our booking form, or enquire directly via WhatsApp.
           </p>
         </div>
 
-        <!-- Category Filter Tabs -->
+        <!-- Category Filter Pills -->
         <div class="filter-bar" role="tablist" aria-label="Service Categories" id="serviceFilters">
           <button type="button" class="filter-btn is-active" data-filter="All" role="tab" aria-selected="true">All Services</button>
           <button type="button" class="filter-btn" data-filter="Hair" role="tab" aria-selected="false">Hair</button>
           <button type="button" class="filter-btn" data-filter="Skin & Facials" role="tab" aria-selected="false">Skin &amp; Facials</button>
           <button type="button" class="filter-btn" data-filter="Bridal & Makeup" role="tab" aria-selected="false">Bridal &amp; Makeup</button>
-          <button type="button" class="filter-btn" data-filter="Nails & Care" role="tab" aria-selected="false">Nails &amp; Care</button>
+          <button type="button" class="filter-btn" data-filter="Manicure & Pedicure" role="tab" aria-selected="false">Manicure &amp; Pedicure</button>
         </div>
 
-        <!-- Vertically Stacked Service Cards on Mobile -->
+        <!-- Strictly single-column stack on mobile -->
         <div class="services-list" id="servicesGrid"></div>
       </div>
     </section>
 
     <!-- ======================================================================
-         WHY CHOOSE US
+         E. WHY CHOOSE US (6 REFINED PILLARS)
          ====================================================================== -->
     <section id="why-us" class="surface-stone">
       <div class="container reveal">
@@ -1479,39 +1479,45 @@
         <div class="pillars-list">
           <div class="pillar-row">
             <span class="pillar-num">01</span>
-            <h3 class="pillar-title">Personalised Consultations</h3>
-            <p class="pillar-text">Every visit starts with listening—evaluating hair structure, skin sensitivity, and your desired upkeep before recommending a tailored plan.</p>
+            <h3 class="pillar-title">Master Stylists &amp; Specialists</h3>
+            <p class="pillar-text">Experienced hair, skin, and bridal artists dedicated to refined technique, continuous education, and understated elegance.</p>
           </div>
 
           <div class="pillar-row">
             <span class="pillar-num">02</span>
-            <h3 class="pillar-title">Strict Hygiene &amp; Sanitation</h3>
-            <p class="pillar-text">Hospital-grade sterilisation protocols, single-use disposables where appropriate, and freshly laundered linens for every single guest.</p>
+            <h3 class="pillar-title">Tailored Consultations</h3>
+            <p class="pillar-text">Every visit starts with listening—evaluating hair structure, skin sensitivity, and your desired upkeep before recommending a bespoke plan.</p>
           </div>
 
           <div class="pillar-row">
             <span class="pillar-num">03</span>
-            <h3 class="pillar-title">Curated Professional Products</h3>
-            <p class="pillar-text">We work exclusively with gentle, dermatologically mindful, and colour-safe formulations chosen for long-term hair and skin vitality.</p>
+            <h3 class="pillar-title">Clinical &amp; Botanical Formulations</h3>
+            <p class="pillar-text">We pair gentle, dermatologically mindful actives with botanical extracts chosen for long-term hair and skin vitality.</p>
           </div>
 
           <div class="pillar-row">
             <span class="pillar-num">04</span>
-            <h3 class="pillar-title">Serene, Comfortable Atmosphere</h3>
-            <p class="pillar-text">Warm natural lighting, acoustic calm, and private treatment rooms designed to restore your sense of ease.</p>
+            <h3 class="pillar-title">Hospital-Grade Hygiene</h3>
+            <p class="pillar-text">Rigorous sterilisation protocols, single-use disposables where appropriate, and freshly laundered linens for every guest.</p>
           </div>
 
           <div class="pillar-row">
             <span class="pillar-num">05</span>
-            <h3 class="pillar-title">Meticulous Attention to Detail</h3>
-            <p class="pillar-text">From seamless dimensional colour blends to soft, skin-like bridal finishes, precision defines every step of our craft.</p>
+            <h3 class="pillar-title">Tranquil Private Suites</h3>
+            <p class="pillar-text">Warm natural lighting, acoustic calm, and private treatment suites designed to restore your sense of ease.</p>
+          </div>
+
+          <div class="pillar-row">
+            <span class="pillar-num">06</span>
+            <h3 class="pillar-title">Unhurried Attention to Detail</h3>
+            <p class="pillar-text">From seamless dimensional colour blends to breathable, skin-like bridal finishes, precision defines every step of our craft.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         SIGNATURE EXPERIENCE
+         F. SIGNATURE EXPERIENCE (4 CURATED SHOWCASE CARDS)
          ====================================================================== -->
     <section id="experience">
       <div class="container reveal">
@@ -1526,23 +1532,32 @@
     </section>
 
     <!-- ======================================================================
-         PORTFOLIO GALLERY
+         G. PORTFOLIO GALLERY (FILTER TABS + LIGHTBOX)
          ====================================================================== -->
     <section id="gallery" class="surface-stone">
       <div class="container reveal">
         <div class="section-header">
           <span class="eyebrow">Visual Journal</span>
           <h2 class="section-title">Selected <em>Works &amp; Spaces</em></h2>
-          <p class="section-lead">A glimpse into our hair artistry, luminous bridal finishes, botanical facial rituals, and tranquil interiors.</p>
+          <p class="section-lead">Explore our hair artistry, luminous bridal finishes, restorative spa rituals, and tranquil interiors.</p>
         </div>
 
-        <!-- Single-column vertical stack on mobile -->
+        <!-- Gallery Category Filter Tabs -->
+        <div class="filter-bar" role="tablist" aria-label="Gallery Categories" id="galleryFilters">
+          <button type="button" class="filter-btn is-active" data-gallery-filter="All" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-btn" data-gallery-filter="Hair" role="tab" aria-selected="false">Hair</button>
+          <button type="button" class="filter-btn" data-gallery-filter="Skin & Spa" role="tab" aria-selected="false">Skin &amp; Spa</button>
+          <button type="button" class="filter-btn" data-gallery-filter="Bridal" role="tab" aria-selected="false">Bridal</button>
+          <button type="button" class="filter-btn" data-gallery-filter="Interiors" role="tab" aria-selected="false">Interiors</button>
+        </div>
+
+        <!-- Single-column stack on mobile -->
         <div class="gallery-list" id="galleryGrid"></div>
       </div>
     </section>
 
     <!-- ======================================================================
-         TESTIMONIALS (CLIENT WORDS)
+         H. TESTIMONIALS
          ====================================================================== -->
     <section id="testimonials">
       <div class="container reveal">
@@ -1557,7 +1572,7 @@
     </section>
 
     <!-- ======================================================================
-         APPOINTMENT BOOKING (WHATSAPP CLICK-TO-CHAT)
+         I. APPOINTMENT BOOKING (WHATSAPP CLICK-TO-CHAT)
          ====================================================================== -->
     <section id="booking" class="surface-stone">
       <div class="container booking-wrapper reveal">
@@ -1565,10 +1580,16 @@
           <span class="eyebrow">Reservations</span>
           <h2 class="section-title">Request Your <em>Appointment</em></h2>
           <p class="section-lead">
-            Complete the details below to compose your appointment request. Pressing submit will open WhatsApp with your details pre-filled so you can send them directly to our concierge.
+            Complete the details to compose your WhatsApp appointment request. Pressing submit opens WhatsApp with your message pre-filled so you can review and send it directly to our concierge.
           </p>
           <div class="booking-notice">
-            <strong>Please note:</strong> Submitting this form initiates a WhatsApp enquiry—it is not an instant automated booking. Our team will reply promptly on WhatsApp to confirm your preferred slot.
+            Submitting opens WhatsApp with your pre-filled enquiry. Our concierge will confirm slot availability directly on WhatsApp.
+          </div>
+
+          <!-- Live Formatted WhatsApp Message Preview -->
+          <div class="live-preview-box" aria-live="polite">
+            <span class="live-preview-label">Live WhatsApp Enquiry Preview</span>
+            <div class="live-preview-text" id="liveMessagePreview"></div>
           </div>
         </div>
 
@@ -1603,7 +1624,7 @@
             <div class="form-group" id="groupTime">
               <label for="custTime" class="form-label">Preferred Time <span>*</span></label>
               <select id="custTime" name="custTime" class="form-control" required>
-                <option value="">Select a preferred time window...</option>
+                <option value="">Select a preferred time slot...</option>
                 <option value="Morning (10:00 AM – 12:30 PM)">Morning (10:00 AM – 12:30 PM)</option>
                 <option value="Afternoon (12:30 PM – 4:00 PM)">Afternoon (12:30 PM – 4:00 PM)</option>
                 <option value="Evening (4:00 PM – 7:30 PM)">Evening (4:00 PM – 7:30 PM)</option>
@@ -1617,16 +1638,15 @@
             </div>
 
             <button type="submit" class="btn btn-primary btn-full-mobile">
-              <span>Book Appointment via WhatsApp</span>
+              <span>Send Enquiry via WhatsApp</span>
             </button>
 
             <p class="booking-disclaimer">
-              You will be redirected to WhatsApp to review and send your pre-filled message. No payment is required online.
+              No payment is charged online. You will review your message inside WhatsApp before pressing Send.
             </p>
 
-            <!-- Fallback link if browser blocks popup window -->
             <div class="wa-fallback-box" id="waFallbackBox" role="status">
-              Your WhatsApp enquiry is ready. If WhatsApp did not open automatically, tap below:
+              Your WhatsApp enquiry is formatted. If WhatsApp did not open automatically, tap below:
               <br />
               <a href="#" id="waFallbackLink" target="_blank" rel="noopener noreferrer">Open WhatsApp Message &rarr;</a>
             </div>
@@ -1636,7 +1656,7 @@
     </section>
 
     <!-- ======================================================================
-         CONTACT & LOCATION
+         J. CONTACT & LOCATION
          ====================================================================== -->
     <section id="contact">
       <div class="container contact-stack reveal">
@@ -1649,7 +1669,7 @@
         <div class="contact-blocks">
           <div class="contact-block">
             <h3>Salon Address</h3>
-            <p data-config="address">Update salon address in SALON_CONFIG</p>
+            <p data-config="address">Level 2, Heritage Courtyard, Jubilee Hills, Hyderabad</p>
             <div class="social-row">
               <a href="#" id="mapsTextLink" target="_blank" rel="noopener noreferrer" class="text-link">Get Directions</a>
             </div>
@@ -1657,7 +1677,7 @@
 
           <div class="contact-block">
             <h3>Direct Contact</h3>
-            <p>Phone: <a href="#" id="phoneLink" data-config="displayPhone">+91 00000 00000</a></p>
+            <p>Phone: <a href="#" id="phoneLink" data-config="phoneDisplay">+91 00000 00000</a></p>
             <p>WhatsApp: <a href="#" id="whatsappTextLink" target="_blank" rel="noopener noreferrer">Chat with Concierge</a></p>
             <div class="social-row">
               <a href="#" id="instagramLink" target="_blank" rel="noopener noreferrer" class="text-link">Instagram</a>
@@ -1673,14 +1693,14 @@
 
         <div class="contact-actions">
           <a href="#" id="directWaBtn" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full-mobile">Message on WhatsApp</a>
-          <a href="#" id="mapsBtn" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full-mobile">Open Google Maps</a>
+          <a href="#" id="mapsBtn" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full-mobile">Google Maps Directions</a>
         </div>
       </div>
     </section>
   </main>
 
   <!-- ========================================================================
-       MINIMAL LUXURY FOOTER
+       K. FOOTER & FLOATING WHATSAPP CONCIERGE
        ======================================================================== -->
   <footer class="site-footer">
     <div class="container">
@@ -1688,7 +1708,7 @@
         <div class="footer-brand">
           <a href="#home" class="brand-logo">
             <span class="brand-logo-main" data-config="salonName">AURELIA ATELIER</span>
-            <span class="brand-logo-sub" data-config="tagline">Hair &bull; Skin &bull; Bridal Sanctuary</span>
+            <span class="brand-logo-sub" data-config="tagline">Bespoke Hair, Skin &amp; Bridal Artistry</span>
           </a>
           <p>
             A calm, appointment-led beauty sanctuary dedicated to refined hair artistry, restorative skin rituals, and timeless bridal elegance.
@@ -1712,7 +1732,7 @@
           <ul class="footer-links">
             <li><a href="#services">Hair Styling &amp; Colour</a></li>
             <li><a href="#services">Restorative Hair Treatments</a></li>
-            <li><a href="#services">Botanical Skin &amp; Facials</a></li>
+            <li><a href="#services">Skin Care &amp; Facials</a></li>
             <li><a href="#services">Bridal &amp; Party Makeup</a></li>
             <li><a href="#services">Manicure &amp; Pedicure</a></li>
           </ul>
@@ -1721,8 +1741,8 @@
         <div class="footer-col">
           <h4>Contact</h4>
           <ul class="footer-links">
-            <li data-config="address">Update salon address in SALON_CONFIG</li>
-            <li><a href="#" id="footerPhoneLink" data-config="displayPhone">+91 00000 00000</a></li>
+            <li data-config="address">Level 2, Heritage Courtyard, Jubilee Hills, Hyderabad</li>
+            <li><a href="#" id="footerPhoneLink" data-config="phoneDisplay">+91 00000 00000</a></li>
             <li><a href="#" id="footerWaLink" target="_blank" rel="noopener noreferrer">WhatsApp Concierge</a></li>
             <li><a href="#" id="footerIgLink" target="_blank" rel="noopener noreferrer">Instagram</a></li>
           </ul>
@@ -1744,37 +1764,37 @@
     <span>WhatsApp Concierge</span>
   </a>
 
-  <!-- Minimal Lightbox for Gallery -->
-  <div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Image Preview">
+  <!-- Full-Screen Lightbox Modal -->
+  <div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Full-Screen Gallery Image">
     <button type="button" class="lightbox-close" id="closeLightboxBtn">Close</button>
     <img src="" alt="" class="lightbox-img" id="lightboxImg" />
     <p class="lightbox-caption" id="lightboxCaption"></p>
   </div>
 
   <!-- ========================================================================
-       CENTRALIZED CONFIGURATION & APPLICATION SCRIPT
+       CENTRALIZED CONFIGURATION & VANILLA JAVASCRIPT ENGINE
        ======================================================================== -->
   <script>
     /**
      * =========================================================================
-     * CENTRAL SALON CONFIGURATION (EDIT ALL SALON DETAILS HERE)
+     * CENTRAL SALON CONFIGURATION (SALON_CONFIG)
      * =========================================================================
-     * Replace the placeholder values below with your actual salon information.
-     * - whatsappNumber: Include country code WITHOUT '+' or spaces (e.g., "919876543210").
-     * - price: Leave as "" (empty string) if you prefer not to display prices publicly.
+     * Edit all salon-specific branding, contact details, services, prices,
+     * photography, and client reviews directly inside this single object.
      */
     const SALON_CONFIG = {
       salonName: "AURELIA ATELIER",
-      tagline: "Hair • Skin • Bridal Sanctuary",
+      tagline: "Bespoke Hair, Skin & Bridal Artistry",
 
-      // IMPORTANT: Replace with your real WhatsApp number (country code + number, no '+' or spaces)
+      // IMPORTANT: Replace with your salon's actual WhatsApp number.
+      // Format: Country code + phone number WITHOUT '+' or spaces (e.g., "919876543210").
       whatsappNumber: "910000000000",
 
-      displayPhone: "+91 00000 00000",
-      address: "Suite 204, Alabaster House, Jubilee Hills, Hyderabad (Update Address)",
-      googleMapsUrl: "https://maps.google.com/?q=Jubilee+Hills+Hyderabad",
-      instagramUrl: "https://instagram.com/",
-      facebookUrl: "https://facebook.com/",
+      phoneDisplay: "+91 00000 00000",
+      address: "Level 2, Heritage Courtyard, Jubilee Hills, Hyderabad",
+      googleMapsUrl: "https://maps.google.com",
+      instagramUrl: "https://instagram.com",
+      facebookUrl: "https://facebook.com",
 
       openingHours: [
         { days: "Tuesday – Friday", hours: "10:00 AM – 8:00 PM" },
@@ -1785,7 +1805,7 @@
       heroImage: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1100&q=85",
       aboutImage: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80",
 
-      // Services Menu (Categories map to filter tabs: "Hair", "Skin & Facials", "Bridal & Makeup", "Nails & Care")
+      // Services Menu (set price to "" if you prefer not to display prices publicly)
       services: [
         {
           id: "hair-styling",
@@ -1828,7 +1848,7 @@
           image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80"
         },
         {
-          id: "signature-facials",
+          id: "facials",
           filterGroup: "Skin & Facials",
           category: "Facials",
           name: "Luminous Sculpting Facial",
@@ -1838,14 +1858,14 @@
           image: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80"
         },
         {
-          id: "beauty-treatments",
-          filterGroup: "Skin & Facials",
-          category: "Beauty Treatments",
-          name: "Architectural Brow & Lash Ritual",
-          duration: "45 mins",
+          id: "manicure-pedicure",
+          filterGroup: "Manicure & Pedicure",
+          category: "Manicure & Pedicure",
+          name: "Botanical Spa Manicure & Pedicure",
+          duration: "90 mins",
           price: "On Consultation",
-          description: "Bespoke brow mapping, gentle shaping, and keratin lash enhancement designed to frame the eyes effortlessly.",
-          image: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=80"
+          description: "Detailed cuticle care, warm aromatherapy soak, exfoliating scrub, and sheer neutral or gel polish finish.",
+          image: "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80"
         },
         {
           id: "bridal-makeup",
@@ -1866,92 +1886,87 @@
           price: "On Consultation",
           description: "Luminous complexion work, refined eye definition, and effortless hair styling for intimate celebrations and gala evenings.",
           image: "https://images.unsplash.com/photo-1526045478516-99145907023c?auto=format&fit=crop&w=800&q=80"
-        },
-        {
-          id: "manicure-pedicure",
-          filterGroup: "Nails & Care",
-          category: "Manicure & Pedicure",
-          name: "Botanical Spa Manicure & Pedicure",
-          duration: "90 mins",
-          price: "On Consultation",
-          description: "Detailed cuticle care, warm aromatherapy soak, exfoliating scrub, and sheer neutral or gel polish finish.",
-          image: "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80"
         }
       ],
 
-      // Signature Experience Showcase
-      signatureExperience: [
+      // 4 Curated Signature Experience Cards
+      signatureItems: [
         {
           title: "Private Treatment Suites",
-          description: "Soft acoustic dampening and warm alabaster tones create an intimate cocoon for facials and scalp rituals.",
+          description: "Soft acoustic dampening and warm alabaster tones create an intimate cocoon for facials and restorative rituals.",
           image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80"
         },
         {
-          title: "Daylight Styling Lounge",
-          description: "Balanced natural-spectrum lighting allows true-to-life colour matching and unhurried styling consultations.",
+          title: "Bespoke Hair Spa Sanctuary",
+          description: "Ergonomic lie-flat wash basins, warm herbal steam, and targeted scalp therapies designed for deep relaxation.",
+          image: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          title: "Editorial Styling Lounge",
+          description: "Balanced natural-spectrum daylight allows true-to-life colour matching and unhurried styling consultations.",
           image: "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=800&q=80"
         },
         {
-          title: "Botanical Apothecary Bar",
-          description: "Freshly blended masks, cold-pressed oils, and gentle cleansers selected to honour sensitive skin and hair.",
+          title: "Dermatological Skin Studio",
+          description: "Calm, clinically clean rooms equipped for barrier-respecting facial therapies and bespoke skin analysis.",
           image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=80"
         }
       ],
 
-      // Portfolio Gallery
-      galleryImages: [
+      // 6 Curated Gallery Items (Filter tabs: "All", "Hair", "Skin & Spa", "Bridal", "Interiors")
+      galleryItems: [
         {
           title: "Soft Dimensional Waves",
-          category: "Hair Styling",
+          category: "Hair",
           image: "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "Luminous Bridal Radiance",
-          category: "Bridal Artistry",
+          category: "Bridal",
           image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "Sculpting Facial Ritual",
-          category: "Skin Sanctuary",
+          category: "Skin & Spa",
           image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80"
         },
         {
-          title: "Minimalist Neutral Nails",
-          category: "Nail Care",
+          title: "Botanical Nail & Hand Care",
+          category: "Skin & Spa",
           image: "https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=80"
         },
         {
-          title: "The Alabaster Lounge",
-          category: "Salon Interior",
+          title: "The Alabaster Styling Lounge",
+          category: "Interiors",
           image: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80"
         },
         {
-          title: "Silk Gloss & Nourishment",
-          category: "Hair Care",
+          title: "Silk Gloss & Precision Cut",
+          category: "Hair",
           image: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=80"
         }
       ],
 
-      // Client Reviews (Replace these template slots with verified reviews supplied by your salon)
+      // NOTE: Replace these template placeholders with genuine reviews supplied by your salon clients.
       testimonials: [
         {
-          quote: "Replace this slot with a verified review from a salon guest describing their hair, facial, or bridal appointment experience.",
-          author: "Verified Guest Review — Hair & Scalp Ritual"
+          quote: "[Replace with verified client review] — Share authentic feedback from a guest who experienced your hair styling or scalp therapy.",
+          author: "Verified Client Review • Hair Artistry"
         },
         {
-          quote: "Replace this slot with genuine client feedback regarding the calm atmosphere, hygiene standards, and personalised care.",
-          author: "Verified Guest Review — Signature Facial"
+          quote: "[Replace with verified client review] — Share genuine guest feedback regarding your facial rituals, hygiene, and serene atmosphere.",
+          author: "Verified Client Review • Skin & Facials"
         },
         {
-          quote: "Replace this slot with an authentic testimonial from a bridal or occasion client.",
-          author: "Verified Guest Review — Bridal Artistry"
+          quote: "[Replace with verified client review] — Share an authentic reflection from a bridal or occasion makeup client.",
+          author: "Verified Client Review • Bridal Studio"
         }
       ]
     };
 
     /**
      * =========================================================================
-     * APPLICATION INITIALIZATION & RENDERING
+     * INITIALIZATION & RENDERING LOGIC
      * =========================================================================
      */
     document.addEventListener("DOMContentLoaded", () => {
@@ -1959,16 +1974,17 @@
       renderServices("All");
       populateServiceDropdown();
       renderSignatureExperience();
-      renderGallery();
+      renderGallery("All");
       renderTestimonials();
       setupNavigation();
       setupServiceFilters();
+      setupGalleryFilters();
       setupBookingForm();
       setupLightbox();
       setupScrollReveal();
     });
 
-    /* Populate static text, links, and metadata from SALON_CONFIG */
+    /* Sync SALON_CONFIG values across the DOM */
     function applySalonConfig() {
       document.querySelectorAll('[data-config="salonName"]').forEach(el => {
         el.textContent = SALON_CONFIG.salonName;
@@ -1979,18 +1995,18 @@
       document.querySelectorAll('[data-config="address"]').forEach(el => {
         el.textContent = SALON_CONFIG.address;
       });
-      document.querySelectorAll('[data-config="displayPhone"]').forEach(el => {
-        el.textContent = SALON_CONFIG.displayPhone;
+      document.querySelectorAll('[data-config="phoneDisplay"]').forEach(el => {
+        el.textContent = SALON_CONFIG.phoneDisplay;
       });
 
-      const cleanTel = SALON_CONFIG.displayPhone.replace(/[^+\d]/g, "");
+      const cleanTel = SALON_CONFIG.phoneDisplay.replace(/[^+\d]/g, "");
       const telHref = `tel:${cleanTel}`;
       ["phoneLink", "footerPhoneLink"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.href = telHref;
       });
 
-      // General WhatsApp concierge links
+      // Concierge WhatsApp click-to-chat links
       const generalMsg = encodeURIComponent(`Hello ${SALON_CONFIG.salonName}! I would like to enquire about an appointment.`);
       const waBaseUrl = `https://wa.me/${SALON_CONFIG.whatsappNumber}?text=${generalMsg}`;
 
@@ -1999,21 +2015,19 @@
         if (el) el.href = waBaseUrl;
       });
 
-      // Maps & Socials
+      // Maps & Social links
       ["mapsTextLink", "mapsBtn"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.href = SALON_CONFIG.googleMapsUrl;
       });
-
       ["instagramLink", "footerIgLink"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.href = SALON_CONFIG.instagramUrl;
       });
-
       const fbEl = document.getElementById("facebookLink");
       if (fbEl) fbEl.href = SALON_CONFIG.facebookUrl;
 
-      // Hero & About Images
+      // Hero & About imagery
       const heroImg = document.getElementById("heroImg");
       if (heroImg && SALON_CONFIG.heroImage) heroImg.src = SALON_CONFIG.heroImage;
 
@@ -2031,38 +2045,39 @@
         `).join("");
       }
 
-      // Current Year
+      // Copyright Year
       const yearEl = document.getElementById("currentYear");
       if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-      // Update JSON-LD Schema dynamically
+      // Update JSON-LD Structured Data
       const schemaEl = document.getElementById("salon-schema");
       if (schemaEl) {
         try {
           const schemaData = JSON.parse(schemaEl.textContent);
           schemaData.name = SALON_CONFIG.salonName;
-          schemaData.telephone = SALON_CONFIG.displayPhone;
+          schemaData.description = SALON_CONFIG.tagline;
+          schemaData.telephone = SALON_CONFIG.phoneDisplay;
           schemaData.address = {
             "@type": "PostalAddress",
             "streetAddress": SALON_CONFIG.address
           };
           schemaEl.textContent = JSON.stringify(schemaData, null, 2);
-        } catch (e) {
-          // Keep default schema if parsing fails
+        } catch (err) {
+          // Retain fallback schema
         }
       }
     }
 
-    /* Render Services Cards */
+    /* Render Service Cards */
     function renderServices(filterCategory) {
       const grid = document.getElementById("servicesGrid");
       if (!grid) return;
 
-      const filtered = filterCategory === "All"
+      const items = filterCategory === "All"
         ? SALON_CONFIG.services
         : SALON_CONFIG.services.filter(s => s.filterGroup === filterCategory);
 
-      grid.innerHTML = filtered.map(service => {
+      grid.innerHTML = items.map(service => {
         const directWaText = encodeURIComponent(
           `Hello ${SALON_CONFIG.salonName}! I would like to book an appointment for ${service.name} (${service.category}). Please share available slots.`
         );
@@ -2094,16 +2109,14 @@
         `;
       }).join("");
 
-      // Attach click handlers to "Book Now" buttons
       grid.querySelectorAll(".book-service-btn").forEach(btn => {
         btn.addEventListener("click", () => {
-          const selectedService = btn.getAttribute("data-service-name");
-          selectServiceAndScroll(selectedService);
+          selectServiceAndScroll(btn.getAttribute("data-service-name"));
         });
       });
     }
 
-    /* Populate Dropdown in Booking Form */
+    /* Populate Desired Service Select Dropdown */
     function populateServiceDropdown() {
       const select = document.getElementById("custService");
       if (!select) return;
@@ -2116,7 +2129,7 @@
       });
     }
 
-    /* Pre-select service & smoothly scroll to Booking Form */
+    /* Pre-select Service in Form & Smooth Scroll */
     function selectServiceAndScroll(serviceName) {
       const select = document.getElementById("custService");
       const bookingSection = document.getElementById("booking");
@@ -2127,12 +2140,11 @@
         if (match) {
           select.value = match.value;
           document.getElementById("groupService")?.classList.remove("has-error");
+          updateLiveMessagePreview();
         }
       }
 
-      if (bookingSection) {
-        bookingSection.scrollIntoView({ behavior: "smooth" });
-      }
+      bookingSection?.scrollIntoView({ behavior: "smooth" });
 
       if (bookingCard) {
         bookingCard.classList.add("is-highlighted");
@@ -2140,12 +2152,12 @@
       }
     }
 
-    /* Service Filter Tabs */
+    /* Service Filter Pills */
     function setupServiceFilters() {
-      const filterBtns = document.querySelectorAll(".filter-btn");
-      filterBtns.forEach(btn => {
+      const buttons = document.querySelectorAll("#serviceFilters .filter-btn");
+      buttons.forEach(btn => {
         btn.addEventListener("click", () => {
-          filterBtns.forEach(b => {
+          buttons.forEach(b => {
             b.classList.remove("is-active");
             b.setAttribute("aria-selected", "false");
           });
@@ -2156,28 +2168,32 @@
       });
     }
 
-    /* Render Signature Experience */
+    /* Render 4 Signature Experience Cards */
     function renderSignatureExperience() {
       const grid = document.getElementById("experienceGrid");
       if (!grid) return;
 
-      grid.innerHTML = SALON_CONFIG.signatureExperience.map(item => `
-        <div class="experience-item">
+      grid.innerHTML = SALON_CONFIG.signatureItems.map(item => `
+        <article class="experience-item">
           <div class="experience-media">
             <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />
           </div>
           <h3>${escapeHtml(item.title)}</h3>
           <p>${escapeHtml(item.description)}</p>
-        </div>
+        </article>
       `).join("");
     }
 
-    /* Render Portfolio Gallery */
-    function renderGallery() {
+    /* Render Filtered Gallery */
+    function renderGallery(filterCategory) {
       const grid = document.getElementById("galleryGrid");
       if (!grid) return;
 
-      grid.innerHTML = SALON_CONFIG.galleryImages.map(item => `
+      const items = filterCategory === "All"
+        ? SALON_CONFIG.galleryItems
+        : SALON_CONFIG.galleryItems.filter(g => g.category === filterCategory);
+
+      grid.innerHTML = items.map(item => `
         <figure class="gallery-item">
           <div class="gallery-thumb" tabindex="0" role="button" aria-label="View ${escapeHtml(item.title)}" data-full="${escapeHtml(item.image)}" data-caption="${escapeHtml(item.title)} — ${escapeHtml(item.category)}">
             <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />
@@ -2188,6 +2204,22 @@
           </figcaption>
         </figure>
       `).join("");
+    }
+
+    /* Gallery Filter Tabs */
+    function setupGalleryFilters() {
+      const buttons = document.querySelectorAll("#galleryFilters .filter-btn");
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          buttons.forEach(b => {
+            b.classList.remove("is-active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("is-active");
+          btn.setAttribute("aria-selected", "true");
+          renderGallery(btn.getAttribute("data-gallery-filter"));
+        });
+      });
     }
 
     /* Render Testimonials */
@@ -2204,7 +2236,7 @@
       `).join("");
     }
 
-    /* Mobile Drawer Navigation */
+    /* Mobile Hamburger Drawer */
     function setupNavigation() {
       const drawer = document.getElementById("mobileDrawer");
       const openBtn = document.getElementById("openMenuBtn");
@@ -2225,10 +2257,7 @@
 
       openBtn?.addEventListener("click", openDrawer);
       closeBtn?.addEventListener("click", closeDrawer);
-
-      drawerLinks.forEach(link => {
-        link.addEventListener("click", closeDrawer);
-      });
+      drawerLinks.forEach(link => link.addEventListener("click", closeDrawer));
 
       document.addEventListener("keydown", e => {
         if (e.key === "Escape" && drawer.classList.contains("is-open")) {
@@ -2237,25 +2266,65 @@
       });
     }
 
-    /* WhatsApp Appointment Booking Form & Validation */
+    /* Build Formatted WhatsApp Enquiry Message */
+    function buildWhatsAppMessage() {
+      const name = document.getElementById("custName")?.value.trim() || "[Customer Name]";
+      const phone = document.getElementById("custPhone")?.value.trim() || "[Mobile Number]";
+      const service = document.getElementById("custService")?.value.trim() || "[Selected Service]";
+      const rawDate = document.getElementById("custDate")?.value.trim() || "";
+      const formattedDate = rawDate ? formatReadableDate(rawDate) : "[Preferred Date]";
+      const time = document.getElementById("custTime")?.value.trim() || "[Preferred Time]";
+      const message = document.getElementById("custMessage")?.value.trim() || "";
+
+      const lines = [
+        `Hello ${SALON_CONFIG.salonName}! I would like to book an appointment.`,
+        "",
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+        `Service: ${service}`,
+        `Preferred Date: ${formattedDate}`,
+        `Preferred Time: ${time}`
+      ];
+
+      if (message) {
+        lines.push(`Additional Message: ${message}`);
+      }
+
+      lines.push("", "Please let me know if this appointment is available.", "Thank you!");
+      return lines.join("\n");
+    }
+
+    function updateLiveMessagePreview() {
+      const previewEl = document.getElementById("liveMessagePreview");
+      if (previewEl) {
+        previewEl.textContent = buildWhatsAppMessage();
+      }
+    }
+
+    /* WhatsApp Booking Form Validation & Launch */
     function setupBookingForm() {
       const form = document.getElementById("bookingForm");
       const dateInput = document.getElementById("custDate");
       const fallbackBox = document.getElementById("waFallbackBox");
       const fallbackLink = document.getElementById("waFallbackLink");
 
-      // Prevent selecting past dates
       if (dateInput) {
         const today = new Date().toISOString().split("T")[0];
         dateInput.setAttribute("min", today);
       }
 
+      updateLiveMessagePreview();
+
       if (!form) return;
 
-      // Clear inline error as user types/selects
       form.querySelectorAll(".form-control").forEach(input => {
         input.addEventListener("input", () => {
           input.closest(".form-group")?.classList.remove("has-error");
+          updateLiveMessagePreview();
+        });
+        input.addEventListener("change", () => {
+          input.closest(".form-group")?.classList.remove("has-error");
+          updateLiveMessagePreview();
         });
       });
 
@@ -2267,82 +2336,54 @@
         const service = document.getElementById("custService").value.trim();
         const date = document.getElementById("custDate").value.trim();
         const time = document.getElementById("custTime").value.trim();
-        const message = document.getElementById("custMessage").value.trim();
 
         let isValid = true;
 
-        // Validate Name
         if (!name || name.length < 2) {
           document.getElementById("groupName").classList.add("has-error");
           isValid = false;
         }
 
-        // Validate Phone (at least 7 digits)
         const digitsOnly = phone.replace(/\D/g, "");
         if (!phone || digitsOnly.length < 7) {
           document.getElementById("groupPhone").classList.add("has-error");
           isValid = false;
         }
 
-        // Validate Service
         if (!service) {
           document.getElementById("groupService").classList.add("has-error");
           isValid = false;
         }
 
-        // Validate Date
         if (!date) {
           document.getElementById("groupDate").classList.add("has-error");
           isValid = false;
         }
 
-        // Validate Time
         if (!time) {
           document.getElementById("groupTime").classList.add("has-error");
           isValid = false;
         }
 
         if (!isValid) {
-          const firstError = form.querySelector(".has-error .form-control");
-          firstError?.focus();
+          form.querySelector(".has-error .form-control")?.focus();
           return;
         }
 
-        // Format readable date (YYYY-MM-DD -> DD MMM YYYY)
-        const formattedDate = formatReadableDate(date);
-
-        // Construct clean WhatsApp message
-        const lines = [
-          "Hello! I would like to book an appointment.",
-          "",
-          `Name: ${name}`,
-          `Phone: ${phone}`,
-          `Service: ${service}`,
-          `Preferred Date: ${formattedDate}`,
-          `Preferred Time: ${time}`
-        ];
-
-        if (message) {
-          lines.push(`Additional Message: ${message}`);
-        }
-
-        lines.push("", "Please let me know if this appointment is available.", "Thank you!");
-
-        const encodedText = encodeURIComponent(lines.join("\n"));
+        const fullMessage = buildWhatsAppMessage();
+        const encodedText = encodeURIComponent(fullMessage);
         const whatsappUrl = `https://wa.me/${SALON_CONFIG.whatsappNumber}?text=${encodedText}`;
 
-        // Display direct link fallback for browsers that block window.open
         if (fallbackLink && fallbackBox) {
           fallbackLink.href = whatsappUrl;
           fallbackBox.classList.add("is-visible");
         }
 
-        // Open WhatsApp Click-to-Chat
         window.open(whatsappUrl, "_blank", "noopener,noreferrer");
       });
     }
 
-    /* Gallery Lightbox */
+    /* Full-Screen Lightbox */
     function setupLightbox() {
       const lightbox = document.getElementById("galleryLightbox");
       const lightboxImg = document.getElementById("lightboxImg");
@@ -2413,7 +2454,7 @@
       reveals.forEach(el => observer.observe(el));
     }
 
-    /* Helper: Format YYYY-MM-DD into e.g. 24 Dec 2026 */
+    /* Format YYYY-MM-DD into e.g. 24 Dec 2026 */
     function formatReadableDate(isoDate) {
       const parts = isoDate.split("-");
       if (parts.length !== 3) return isoDate;
@@ -2425,7 +2466,7 @@
       });
     }
 
-    /* Helper: Basic HTML Escaping */
+    /* Basic HTML Escaping */
     function escapeHtml(str) {
       if (typeof str !== "string") return "";
       return str
