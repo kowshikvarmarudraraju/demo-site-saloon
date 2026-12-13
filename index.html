@@ -1,1919 +1,2440 @@
-import React, { useState, useEffect, useRef } from 'react';
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelia Atelier — Luxury Hair, Skin &amp; Bridal Sanctuary</title>
+  <meta name="description" content="A serene, appointment-led luxury beauty and hair sanctuary offering bespoke hair styling, restorative scalp and skin rituals, bridal artistry, and nail care." />
+  <meta name="theme-color" content="#F7F4EE" />
 
-/**
- * ============================================================================
- * CENTRALIZED SALON CONFIGURATION (SALON_CONFIG)
- * ============================================================================
- * Single configuration block enabling complete white-label customization
- * for any luxury salon client without modifying component code.
- */
-const SALON_CONFIG = {
-  brand: {
-    name: 'SORAIA ATELIER',
-    tagline: 'Hair, Skin & Bridal Sanctuary',
-    monogram: 'SA',
-    subtitle: 'HAIR · SKIN · BRIDAL SANCTUARY',
-    description:
-      'An intimate architectural sanctuary uniting bespoke hair design with clinical skin rituals—crafted unhurriedly around your natural beauty.',
-    locationTag: 'JUBILEE HILLS · HYDERABAD',
-  },
-  colors: {
-    primaryBg: '#F7F4EE',
-    secondaryBg: '#EAE4D9',
-    primaryText: '#292923',
-    secondaryText: '#77736B',
-    accent: '#777B60',
-    primaryBtn: '#33362D',
-    btnText: '#FFFFFF',
-    hairline: '#D8D1C4',
-  },
-  contact: {
-    countryCode: '91',
-    whatsappNumber: '9849012345',
-    phoneDisplay: '+91 98490 12345',
-    phoneHref: 'tel:+919849012345',
-    email: 'concierge@soraiaatelier.in',
-    address: 'Plot 42, Road No. 36, Jubilee Hills, Hyderabad, Telangana 500033',
-    addressShort: 'Plot 42, Road No. 36, Jubilee Hills, Hyderabad',
-    googleMapsUrl: 'https://maps.google.com/?q=Plot+42+Road+No.+36+Jubilee+Hills+Hyderabad+500033',
-    googleMapsEmbedUrl:
-      'https://maps.google.com/maps?q=Road%20No.%2036%2C%20Jubilee%20Hills%2C%20Hyderabad%20500033&t=&z=15&ie=UTF8&iwloc=&output=embed',
-    openingHours: [
-      { days: 'Tuesday – Sunday', hours: '10:00 AM – 8:00 PM' },
-      { days: 'Monday', hours: 'Closed' },
-    ],
-    socials: [
-      { name: 'Instagram', handle: '@soraia.atelier', url: 'https://instagram.com' },
-      { name: 'Facebook', handle: 'Soraia Atelier', url: 'https://facebook.com' },
-      { name: 'YouTube', handle: 'Soraia Editorial', url: 'https://youtube.com' },
-    ],
-  },
-  navigation: [
-    { label: 'Home', href: '#home' },
-    { label: 'About', href: '#about' },
-    { label: 'Services', href: '#services' },
-    { label: 'Gallery', href: '#gallery' },
-    { label: 'Contact', href: '#contact' },
-  ],
-  hero: {
-    eyebrow: 'JUBILEE HILLS · HYDERABAD',
-    headline: 'Unhurried Luxury in Bespoke Hair & Clinical Skin.',
-    description:
-      'Soraia Atelier is a serene, appointment-led beauty sanctuary dedicated to architectural hair artistry, dermal restoration, and luminous bridal craft.',
-    ctaPrimary: 'Book Appointment',
-    ctaSecondary: 'Explore Services',
-    image:
-      'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1400&q=85',
-    imageAlt: 'Sunlit minimalist styling interior at Soraia Atelier',
-    caption: 'The Main Styling Sanctuary · Plot 42, Road No. 36',
-  },
-  about: {
-    eyebrow: 'ABOUT THE SANCTUARY',
-    headline: 'Architectural Calm Meets Restorative Beauty Craft.',
-    paragraphs: [
-      'Designed as a quiet retreat from crowded commercial salons, Soraia Atelier pairs warm travertine textures and natural daylight with thoughtful, unhurried beauty artistry.',
-      'Every visit begins with an attentive one-on-one consultation. Whether tailoring a cut to your natural hair movement, restoring skin barrier balance, or preparing for a wedding celebration, our specialists work exclusively with clean botanical and dermatologist-vetted formulations.',
-    ],
-    commitments: [
-      { title: 'Tailored Consultations', detail: 'Individualized hair & skin assessment before every session' },
-      { title: 'Clean Formulations', detail: 'Ammonia-free colour & barrier-respecting dermal actives' },
-      { title: 'Private Sanctuary Suites', detail: 'Acoustic calm & unhurried appointment pacing' },
-    ],
-    image:
-      'https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?auto=format&fit=crop&w=1200&q=85',
-    imageAlt: 'Minimalist warm stone mirrors and styling stations inside Soraia Atelier',
-    caption: 'Editorial Styling Wing · Jubilee Hills',
-  },
-  serviceCategories: [
-    'All',
-    'Haircuts & Styling',
-    'Hair Treatments',
-    'Hair Colouring',
-    'Skin & Facials',
-    'Bridal & Occasion',
-  ],
-  services: [
-    {
-      id: 'architectural-cut-blowout',
-      category: 'Haircuts & Styling',
-      name: 'Architectural Cut & Silk Blowout',
-      duration: '75 Mins',
-      price: '₹2,500',
-      description:
-        'Precision wet-and-dry tailoring sculpted around facial structure and natural growth patterns, finished with a weightless botanical silk blowout.',
-      image:
-        'https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=700&q=80',
-      alt: 'Senior stylist crafting soft movement during a luxury hairstyling session',
-    },
-    {
-      id: 'couture-waves-chignon',
-      category: 'Haircuts & Styling',
-      name: 'Couture Waves & Editorial Chignon',
-      duration: '60 Mins',
-      price: '₹3,200',
-      description:
-        'Effortless, touchable occasion styling—from luminous brushed waves to sculpted minimalist knots—shielded against humidity.',
-      image:
-        'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=700&q=80',
-      alt: 'Luminous editorial waves with natural shine',
-    },
-    {
-      id: 'cashmere-keratin-infusion',
-      category: 'Hair Treatments',
-      name: 'Cashmere Keratin & Frizz Discipline',
-      duration: '150 Mins',
-      price: '₹6,800',
-      description:
-        'Formaldehyde-free amino acid and hydrolyzed silk infusion that restores elasticity, tames humidity frizz, and preserves fluid volume.',
-      image:
-        'https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=700&q=80',
-      alt: 'Smooth glossy hair finish following restorative keratin infusion',
-    },
-    {
-      id: 'trichology-scalp-ritual',
-      category: 'Hair Treatments',
-      name: 'Micro-Mist Botanical Scalp Therapy',
-      duration: '60 Mins',
-      price: '₹3,400',
-      description:
-        'Gentle enzymatic scalp exfoliation paired with warm botanical mist, peptide follicle nourishment, and restorative acupressure.',
-      image:
-        'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=700&q=80',
-      alt: 'Serene botanical scalp spa ritual in private treatment room',
-    },
-    {
-      id: 'dimensional-balayage-gloss',
-      category: 'Hair Colouring',
-      name: 'Dimensional Balayage & Silk Gloss',
-      duration: '180 Mins',
-      price: '₹8,200',
-      description:
-        'Hand-painted sunlit ribbons formulated with bond-building protection and ammonia-free demi-permanent gloss for soft, natural grow-out.',
-      image:
-        'https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=700&q=80',
-      alt: 'Dimensional lived-in hair colouring with luminous waves',
-    },
-    {
-      id: 'botanical-root-blending',
-      category: 'Hair Colouring',
-      name: 'Ammonia-Free Botanical Root & Gloss',
-      duration: '90 Mins',
-      price: '₹3,800',
-      description:
-        'Scalp-gentle organic pigment formulation enriched with camellia and argan lipids for rich tonal depth and mirror-like lustre.',
-      image:
-        'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=700&q=80',
-      alt: 'Rich glossy brunette finish after botanical colour service',
-    },
-    {
-      id: 'cellular-hydra-facial',
-      category: 'Skin & Facials',
-      name: 'Cellular Hydra-Radiance Facial',
-      duration: '75 Mins',
-      price: '₹4,600',
-      description:
-        'Gentle hydro-infusion paired with multi-molecular hyaluronic acid, niacinamide, and soothing LED light therapy to restore dewy barrier resilience.',
-      image:
-        'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=700&q=80',
-      alt: 'Calm clinical facial treatment in a minimalist private sanctuary',
-    },
-    {
-      id: 'myofascial-sculpt-ritual',
-      category: 'Skin & Facials',
-      name: 'Myofascial Sculpt & Peptide Renewal',
-      duration: '90 Mins',
-      price: '₹5,500',
-      description:
-        'Deep sculptural facial massage combined with bio-fermented peptides and cryo-globe lymphatic drainage for lifted contours and quiet luminosity.',
-      image:
-        'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=700&q=80',
-      alt: 'Luxury skincare application and sculptural facial ritual',
-    },
-    {
-      id: 'bridal-skin-first-couture',
-      category: 'Bridal & Occasion',
-      name: 'Bridal Skin-First Makeup & Styling',
-      duration: '180 Mins',
-      price: '₹19,500',
-      description:
-        'Breathable, luminous second-skin bridal artistry tailored for natural daylight and high-definition photography, including couture hairstyling and draping.',
-      image:
-        'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=700&q=80',
-      alt: 'Editorial bridal beauty portrait with luminous natural makeup',
-    },
-    {
-      id: 'occasion-luminous-makeup',
-      category: 'Bridal & Occasion',
-      name: 'Evening & Sangeet Luminous Makeup',
-      duration: '120 Mins',
-      price: '₹7,500',
-      description:
-        'Refined soft-focus complexion artistry and custom hairstyling crafted for wedding guests, receptions, and milestone celebrations.',
-      image:
-        'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=700&q=80',
-      alt: 'Refined editorial makeup brushes and warm neutral palette',
-    },
-  ],
-  whyChooseUs: [
-    {
-      number: '01',
-      title: 'Experienced Stylists & Aestheticians',
-      description:
-        'Thoughtful, attentive specialists dedicated to precision cutting, bespoke colour formulation, and barrier-first dermal care.',
-      iconType: 'stylist',
-    },
-    {
-      number: '02',
-      title: 'Curated Clean Formulations',
-      description:
-        'Carefully selected botanical, ammonia-free, and dermatologist-vetted preparations chosen for long-term hair and skin health.',
-      iconType: 'botanical',
-    },
-    {
-      number: '03',
-      title: 'Medical-Grade Hygiene & Sanitation',
-      description:
-        'Autoclave sterilization for metallic instruments, fresh single-use organic linens, and thoroughly sanitized suites between every guest.',
-      iconType: 'hygiene',
-    },
-    {
-      number: '04',
-      title: 'Unhurried One-on-One Consultations',
-      description:
-        'Every appointment begins with an honest diagnostic conversation, transparent pricing, and a tailored maintenance ritual.',
-      iconType: 'consultation',
-    },
-  ],
-  gallery: {
-    placeholderNotice:
-      'Editorial Visual Archive — Illustrative placeholder photography displayed until studio photography is uploaded.',
-    items: [
-      {
-        id: 'gal-1',
-        category: 'Salon Interior',
-        title: 'The Main Styling Sanctuary',
-        caption: 'Editorial placeholder · Warm travertine styling stations and natural daylight.',
-        image:
-          'https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?auto=format&fit=crop&w=1000&q=80',
-        alt: 'Minimalist luxury salon interior with warm limestone walls and mirrors',
-      },
-      {
-        id: 'gal-2',
-        category: 'Hairstyling',
-        title: 'Soft Architectural Movement',
-        caption: 'Editorial placeholder · Precision cut and weightless silk blowout finish.',
-        image:
-          'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=80',
-        alt: 'Editorial hairstyling with natural movement in warm light',
-      },
-      {
-        id: 'gal-3',
-        category: 'Skincare',
-        title: 'Cellular Hydration Suite',
-        caption: 'Editorial placeholder · Private dermal therapy room for restorative facials.',
-        image:
-          'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1000&q=80',
-        alt: 'Private facial sanctuary for clinical skincare treatments',
-      },
-      {
-        id: 'gal-4',
-        category: 'Hair Colouring',
-        title: 'Sunlit Dimensional Balayage',
-        caption: 'Editorial placeholder · Hand-painted ammonia-free ribbons and silk gloss.',
-        image:
-          'https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=1000&q=80',
-        alt: 'Natural dimensional hair colour with luminous waves',
-      },
-      {
-        id: 'gal-5',
-        category: 'Bridal Artistry',
-        title: 'Skin-First Bridal Couture',
-        caption: 'Editorial placeholder · Breathable, luminous second-skin bridal makeup.',
-        image:
-          'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1000&q=80',
-        alt: 'Refined bridal portrait with luminous natural makeup',
-      },
-      {
-        id: 'gal-6',
-        category: 'Salon Interior',
-        title: 'Botanical Apothecary & Wash Lounge',
-        caption: 'Editorial placeholder · Quiet wash sanctuary and clean formulation bar.',
-        image:
-          'https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=1000&q=80',
-        alt: 'Minimalist salon wash sanctuary and apothecary display',
-      },
-    ],
-  },
-  testimonials: {
-    heading: 'Client Impressions',
-    notice: 'Illustrative Placeholders Until Verified Salon Reviews Are Published',
-    items: [
-      {
-        id: 'placeholder-1',
-        tag: 'Illustrative Placeholder · Hair Colouring',
-        quote:
-          '“An unhurried, deeply thoughtful experience from the initial scalp and colour consultation to the final silk finish. The space feels like a quiet architectural sanctuary.”',
-        guest: 'Illustrative Guest Reflection — Dimensional Balayage',
-      },
-      {
-        id: 'placeholder-2',
-        tag: 'Illustrative Placeholder · Skin & Facials',
-        quote:
-          '“Calm clinical care without feeling cold. Every active formulation was explained clearly for sensitive skin, leaving a rested luminosity that lasted for days.”',
-        guest: 'Illustrative Guest Reflection — Cellular Hydra-Radiance Facial',
-      },
-      {
-        id: 'placeholder-3',
-        tag: 'Illustrative Placeholder · Bridal Sanctuary',
-        quote:
-          '“Breathable, timeless bridal artistry that felt effortless throughout the ceremony. Skin looked naturally radiant in both daylight and evening portraits.”',
-        guest: 'Illustrative Guest Reflection — Bridal Skin-First Makeup',
-      },
-    ],
-  },
-  timeSlots: [
-    '10:00 AM',
-    '11:00 AM',
-    '12:00 PM',
-    '01:30 PM',
-    '03:00 PM',
-    '04:30 PM',
-    '06:00 PM',
-    '07:00 PM',
-  ],
-};
+  <!-- Open Graph Metadata -->
+  <meta property="og:title" content="Aurelia Atelier — Beauty, Refined. Confidence, Redefined." />
+  <meta property="og:description" content="Experience unhurried, personalised hair, skin, and bridal artistry in a tranquil luxury sanctuary." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80" />
 
-/**
- * Custom ultra-thin 1.25px architectural SVG line icons.
- */
-function ThinLineIcon({ type, className = 'w-5 h-5' }) {
-  const props = {
-    className,
-    viewBox: '0 0 24 24',
-    fill: 'none',
-    stroke: 'currentColor',
-    strokeWidth: 1.25,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
-    'aria-hidden': 'true',
-  };
+  <!-- Google Fonts: Cormorant Garamond & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
 
-  switch (type) {
-    case 'stylist':
-      return (
-        <svg {...props}>
-          <circle cx="6" cy="6" r="2.5" />
-          <circle cx="6" cy="18" r="2.5" />
-          <line x1="20" y1="4" x2="8.12" y2="15.88" />
-          <line x1="14.47" y1="14.48" x2="20" y2="20" />
-          <line x1="8.12" y1="8.12" x2="12" y2="12" />
-        </svg>
-      );
-    case 'botanical':
-      return (
-        <svg {...props}>
-          <path d="M12 21V11" />
-          <path d="M12 11C12 6.5 16 4 20 4C20 8.5 17.5 11 12 11Z" />
-          <path d="M12 14C12 10 8.5 8 4 8C4 12 6.5 14 12 14Z" />
-        </svg>
-      );
-    case 'hygiene':
-      return (
-        <svg {...props}>
-          <path d="M12 3L19 6V11.5C19 16.2 16 20.1 12 21.5C8 20.1 5 16.2 5 11.5V6L12 3Z" />
-          <path d="M9.5 12L11.2 13.7L14.8 10.1" />
-        </svg>
-      );
-    case 'consultation':
-      return (
-        <svg {...props}>
-          <circle cx="12" cy="12" r="8.5" />
-          <path d="M12 7.5V12L15 13.8" />
-        </svg>
-      );
-    case 'menu':
-      return (
-        <svg {...props}>
-          <line x1="3" y1="7" x2="21" y2="7" />
-          <line x1="3" y1="12" x2="21" y2="12" />
-          <line x1="8" y1="17" x2="21" y2="17" />
-        </svg>
-      );
-    case 'close':
-      return (
-        <svg {...props}>
-          <line x1="5" y1="5" x2="19" y2="19" />
-          <line x1="19" y1="5" x2="5" y2="19" />
-        </svg>
-      );
-    case 'arrow-up-right':
-      return (
-        <svg {...props}>
-          <line x1="7" y1="17" x2="17" y2="7" />
-          <polyline points="8 7 17 7 17 16" />
-        </svg>
-      );
-    case 'chevron-left':
-      return (
-        <svg {...props}>
-          <polyline points="15 18 9 12 15 6" />
-        </svg>
-      );
-    case 'chevron-right':
-      return (
-        <svg {...props}>
-          <polyline points="9 18 15 12 9 6" />
-        </svg>
-      );
-    case 'whatsapp':
-      return (
-        <svg {...props}>
-          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-        </svg>
-      );
-    case 'pin':
-      return (
-        <svg {...props}>
-          <path d="M12 21s-6-5.3-6-10.2A6 6 0 1 1 18 10.8C18 15.7 12 21 12 21Z" />
-          <circle cx="12" cy="10.5" r="2" />
-        </svg>
-      );
-    case 'phone':
-      return (
-        <svg {...props}>
-          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-        </svg>
-      );
-    case 'check':
-      return (
-        <svg {...props}>
-          <polyline points="20 6 9 17 4 12" />
-        </svg>
-      );
-    default:
-      return null;
+  <!-- Local Business Structured Data (Update placeholders with verified salon details) -->
+  <script type="application/ld+json" id="salon-schema">
+  {
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    "name": "Aurelia Atelier",
+    "description": "Luxury hair styling, skin care, restorative facials, nail artistry, and bridal makeup sanctuary.",
+    "image": "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80",
+    "priceRange": "$$$",
+    "openingHours": "Tu-Su 10:00-20:00"
   }
-}
+  </script>
 
-/**
- * Scroll-triggered subtle editorial reveal respecting prefers-reduced-motion.
- * Uses GPU-composited opacity and translate3d with immediate above/near-fold visibility
- * and a scroll fallback so large sections never remain stuck invisible.
- */
-function EditorialReveal({ children, className = '' }) {
-  const [visible, setVisible] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const ref = useRef(null);
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & PALETTE FOUNDATION
+       ========================================================================== */
+    :root {
+      --bg-primary: #F7F4EE;       /* Warm Alabaster */
+      --bg-secondary: #EAE4D9;     /* Soft Stone */
+      --bg-elevated: #FCFBF8;      /* Subtle warm ivory card surface */
+      --text-primary: #1F1D1A;     /* Deep warm charcoal */
+      --text-secondary: #6B645C;   /* Muted warm grey */
+      --accent: #A68A64;           /* Muted champagne / bronze / taupe */
+      --accent-dark: #8C714D;      /* Deeper bronze for hover/active */
+      --border-hairline: #DCD4C8;  /* Refined warm divider */
+      --error-color: #9E473B;      /* Muted terracotta error tone */
 
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (mq.matches) {
-      setReducedMotion(true);
-      setVisible(true);
-      return;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-pill: 999px;
+
+      --container-max: 1180px;
+      --header-height: 74px;
+      --transition-smooth: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    const el = ref.current;
-    if (!el) {
-      setVisible(true);
-      return;
+    /* ==========================================================================
+       2. RESET & BASE TYPOGRAPHY (MOBILE-FIRST 360px - 430px)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    const revealIfNearViewport = () => {
-      const rect = el.getBoundingClientRect();
-      const viewHeight = window.innerHeight || document.documentElement.clientHeight;
-      if (rect.top <= viewHeight + 40) {
-        setVisible(true);
-        return true;
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-weight: 400;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      object-fit: cover;
+      background-color: var(--bg-secondary);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 1rem;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Accessibility Focus Outline */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* Typography Hierarchy */
+    h1, h2, h3, h4, .editorial-serif {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    h1 em, h2 em, h3 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent-dark);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(2.1rem, 7vw, 3.25rem);
+      margin-bottom: 1rem;
+    }
+
+    .section-lead {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 60ch;
+      line-height: 1.7;
+    }
+
+    /* Layout Container — Strict Single Column on Mobile */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 1.25rem;
+    }
+
+    section {
+      padding-block: 4.5rem;
+      scroll-margin-top: var(--header-height);
+    }
+
+    .surface-stone {
+      background-color: var(--bg-secondary);
+    }
+
+    /* ==========================================================================
+       3. BUTTONS & INTERACTIVE CONTROLS (MIN 48PX TAPPABLE TARGETS)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: 48px;
+      padding: 0.85rem 1.75rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background-color var(--transition-smooth), color var(--transition-smooth), border-color var(--transition-smooth), transform 0.2s ease;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--text-primary);
+      color: var(--bg-primary);
+      border: 1px solid var(--text-primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border: 1px solid var(--accent);
+    }
+
+    .btn-accent:hover {
+      background-color: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--text-primary);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--text-primary);
+      color: var(--bg-primary);
+    }
+
+    .btn-full-mobile {
+      width: 100%;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 0.2rem;
+      transition: color var(--transition-smooth), border-color var(--transition-smooth);
+    }
+
+    .text-link:hover {
+      color: var(--accent-dark);
+      border-color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       4. STICKY NAVIGATION & MOBILE DRAWER
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--header-height);
+      background-color: rgba(247, 244, 238, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .brand-logo-main {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .brand-logo-sub {
+      font-family: var(--font-sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    /* Desktop Nav hidden on mobile */
+    .desktop-nav {
+      display: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .header-cta {
+      min-height: 40px;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      color: var(--text-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+    }
+
+    /* Mobile Full-Height Drawer */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      background-color: var(--bg-primary);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.25rem 1.5rem 2.25rem;
+      transform: translateX(100%);
+      visibility: hidden;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.4s;
+    }
+
+    .mobile-drawer.is-open {
+      transform: translateX(0);
+      visibility: visible;
+    }
+
+    .drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .drawer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-block: 1.5rem;
+    }
+
+    .drawer-links a {
+      display: block;
+      padding-block: 0.75rem;
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      color: var(--text-primary);
+      border-bottom: 1px solid rgba(220, 212, 200, 0.5);
+    }
+
+    .drawer-links a:hover {
+      color: var(--accent-dark);
+    }
+
+    .drawer-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .drawer-meta {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       5. HERO SECTION (VERTICAL MOBILE COMPOSITION)
+       ========================================================================== */
+    .hero {
+      padding-top: 2rem;
+      padding-bottom: 4.5rem;
+    }
+
+    .hero-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hero-title {
+      font-size: clamp(2.65rem, 10vw, 4.5rem);
+      line-height: 1.08;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-description {
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-bottom: 2rem;
+      max-width: 52ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1rem;
+      width: 100%;
+    }
+
+    .hero-actions .text-link {
+      align-self: center;
+    }
+
+    .hero-media {
+      width: 100%;
+      position: relative;
+    }
+
+    .hero-image-frame {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .hero-image-frame img {
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-caption {
+      margin-top: 0.75rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 0.65rem;
+    }
+
+    /* ==========================================================================
+       6. ABOUT SECTION
+       ========================================================================== */
+    .about-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .about-image-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 4.5;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .about-image-wrap img {
+      width: 100%;
+      height: 100%;
+    }
+
+    .about-body p {
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .about-principles {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .principle-item h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .principle-item p {
+      font-size: 0.92rem;
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       7. SERVICES MENU (SINGLE-COLUMN CARDS ON MOBILE)
+       ========================================================================== */
+    .section-header {
+      margin-bottom: 2.25rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .filter-btn {
+      min-height: 42px;
+      padding: 0.5rem 1.05rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background-color: transparent;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: all var(--transition-smooth);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.is-active {
+      background-color: var(--text-primary);
+      border-color: var(--text-primary);
+      color: var(--bg-primary);
+    }
+
+    /* Strict single-column stack on mobile */
+    .services-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .service-card {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .service-card-media {
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      overflow: hidden;
+    }
+
+    .service-card-media img {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s ease;
+    }
+
+    .service-card:hover .service-card-media img {
+      transform: scale(1.03);
+    }
+
+    .service-card-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .service-category-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin-bottom: 0.45rem;
+    }
+
+    .service-title {
+      font-size: 1.65rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .service-desc {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 1.25rem;
+    }
+
+    .service-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 1rem;
+      margin-top: auto;
+      margin-bottom: 1.25rem;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.88rem;
+    }
+
+    .service-price {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .service-duration {
+      color: var(--text-secondary);
+    }
+
+    .service-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .service-direct-wa {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      text-align: center;
+      padding-block: 0.35rem;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .service-direct-wa:hover {
+      color: var(--accent-dark);
+    }
+
+    /* ==========================================================================
+       8. WHY CHOOSE US (EDITORIAL NUMBERED PILLARS)
+       ========================================================================== */
+    .pillars-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border-hairline);
+      margin-top: 2rem;
+    }
+
+    .pillar-row {
+      padding-block: 1.75rem;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .pillar-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--accent-dark);
+    }
+
+    .pillar-title {
+      font-size: 1.55rem;
+    }
+
+    .pillar-text {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      max-width: 58ch;
+    }
+
+    /* ==========================================================================
+       9. SIGNATURE EXPERIENCE
+       ========================================================================== */
+    .experience-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+      margin-top: 2rem;
+    }
+
+    .experience-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .experience-media {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .experience-media img {
+      width: 100%;
+      height: 100%;
+    }
+
+    .experience-item h3 {
+      font-size: 1.5rem;
+    }
+
+    .experience-item p {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       10. PORTFOLIO GALLERY (STRICT 1-COLUMN STACK ON MOBILE)
+       ========================================================================== */
+    .gallery-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      margin-top: 2rem;
+    }
+
+    .gallery-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .gallery-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 4.5;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      cursor: zoom-in;
+      position: relative;
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-thumb:hover img {
+      transform: scale(1.03);
+    }
+
+    .gallery-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .gallery-caption strong {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    /* Minimal Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1300;
+      background-color: rgba(31, 29, 26, 0.94);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      min-width: 48px;
+      min-height: 48px;
+      color: #F7F4EE;
+      border: 1px solid rgba(247, 244, 238, 0.3);
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding-inline: 1rem;
+    }
+
+    .lightbox-img {
+      max-height: 76vh;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+    }
+
+    .lightbox-caption {
+      color: #EAE4D9;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      margin-top: 1rem;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       11. TESTIMONIALS (CLIENT WORDS)
+       ========================================================================== */
+    .testimonials-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      margin-top: 2rem;
+    }
+
+    .quote-card {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 1.75rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .quote-mark {
+      font-family: var(--font-serif);
+      font-size: 2.5rem;
+      line-height: 0.8;
+      color: var(--accent);
+    }
+
+    .quote-text {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
+
+    .quote-author {
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    /* ==========================================================================
+       12. APPOINTMENT BOOKING (WHATSAPP CLICK-TO-CHAT)
+       ========================================================================== */
+    .booking-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
+    .booking-notice {
+      background-color: var(--bg-secondary);
+      border-left: 3px solid var(--accent);
+      padding: 1rem 1.25rem;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      margin-top: 1.25rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .booking-form-card {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 1.75rem 1.35rem;
+      transition: box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+
+    .booking-form-card.is-highlighted {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(166, 138, 100, 0.22);
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .form-label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .form-label span {
+      color: var(--accent-dark);
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.75rem 0.95rem;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      color: var(--text-primary);
+      transition: border-color var(--transition-smooth), background-color var(--transition-smooth);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-dark);
+      background-color: #FFFFFF;
+    }
+
+    textarea.form-control {
+      min-height: 104px;
+      resize: vertical;
+    }
+
+    .form-error {
+      font-size: 0.8rem;
+      color: var(--error-color);
+      display: none;
+    }
+
+    .form-group.has-error .form-control {
+      border-color: var(--error-color);
+    }
+
+    .form-group.has-error .form-error {
+      display: block;
+    }
+
+    .booking-disclaimer {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .wa-fallback-box {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+    }
+
+    .wa-fallback-box.is-visible {
+      display: block;
+    }
+
+    .wa-fallback-box a {
+      display: inline-block;
+      margin-top: 0.5rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       13. CONTACT & LOCATION
+       ========================================================================== */
+    .contact-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
+    .contact-blocks {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .contact-block h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .contact-block p, .contact-block a {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .contact-block a:hover {
+      color: var(--accent-dark);
+      text-decoration: underline;
+    }
+
+    .hours-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px dashed var(--border-hairline);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-top: 0.5rem;
+    }
+
+    /* ==========================================================================
+       14. FOOTER & FLOATING WHATSAPP CONCIERGE
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--text-primary);
+      color: var(--bg-secondary);
+      padding-block: 4rem 5.5rem;
+    }
+
+    .footer-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .footer-brand .brand-logo-main {
+      color: var(--bg-primary);
+    }
+
+    .footer-brand .brand-logo-sub {
+      color: var(--accent);
+    }
+
+    .footer-brand p {
+      margin-top: 1rem;
+      font-size: 0.92rem;
+      color: #B8B0A4;
+      max-width: 42ch;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.92rem;
+      color: #D6CFC3;
+    }
+
+    .footer-links a:hover {
+      color: #FFFFFF;
+    }
+
+    .footer-bottom {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(234, 228, 217, 0.15);
+      font-size: 0.8rem;
+      color: #9E968A;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    /* Subtle Floating WhatsApp Button */
+    .floating-wa {
+      position: fixed;
+      right: 1.15rem;
+      bottom: 1.15rem;
+      z-index: 950;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 48px;
+      padding: 0.7rem 1.15rem;
+      background-color: var(--text-primary);
+      color: var(--bg-primary);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-pill);
+      box-shadow: 0 8px 24px rgba(31, 29, 26, 0.18);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .floating-wa:hover {
+      background-color: var(--accent-dark);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .floating-wa svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Subtle Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
       }
-      return false;
-    };
-
-    if (revealIfNearViewport()) {
-      return;
-    }
-
-    let observer = null;
-    if (typeof IntersectionObserver !== 'undefined') {
-      observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight + 40) {
-            setVisible(true);
-            observer.disconnect();
-          }
-        },
-        { threshold: 0.05, rootMargin: '0px 0px -24px 0px' }
-      );
-      observer.observe(el);
-    }
-
-    const handleScrollOrResize = () => {
-      if (revealIfNearViewport() && observer) {
-        observer.disconnect();
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
       }
-    };
+      .service-card-media img,
+      .gallery-thumb img,
+      .mobile-drawer {
+        transition: none;
+      }
+    }
 
-    window.addEventListener('scroll', handleScrollOrResize, { passive: true });
-    window.addEventListener('resize', handleScrollOrResize, { passive: true });
+    /* ==========================================================================
+       15. DESKTOP ENHANCEMENTS (>= 900px) — PRESERVING CALM LUXURY IDENTITY
+       ========================================================================== */
+    @media (min-width: 900px) {
+      .container {
+        padding-inline: 2.5rem;
+      }
 
-    return () => {
-      if (observer) observer.disconnect();
-      window.removeEventListener('scroll', handleScrollOrResize);
-      window.removeEventListener('resize', handleScrollOrResize);
-    };
-  }, []);
+      section {
+        padding-block: 6.5rem;
+      }
 
-  if (reducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
+      .menu-toggle {
+        display: none;
+      }
 
-  return (
-    <div
-      ref={ref}
-      style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? 'translate3d(0, 0, 0)' : 'translate3d(0, 8px, 0)',
-        transition: 'opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.22, 1, 0.36, 1)',
-        willChange: visible ? 'auto' : 'opacity, transform',
-      }}
-      className={className}
-    >
-      {children}
+      .desktop-nav {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+      }
+
+      .desktop-nav a {
+        font-size: 0.82rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        transition: color var(--transition-smooth);
+      }
+
+      .desktop-nav a:hover {
+        color: var(--text-primary);
+      }
+
+      .header-cta {
+        padding: 0.65rem 1.35rem;
+        font-size: 0.78rem;
+      }
+
+      /* Hero Desktop Composition */
+      .hero {
+        padding-top: 3.5rem;
+        padding-bottom: 6.5rem;
+      }
+
+      .hero-stack {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: center;
+        gap: 4.5rem;
+      }
+
+      .hero-actions {
+        flex-direction: row;
+        align-items: center;
+        width: auto;
+        gap: 1.75rem;
+      }
+
+      /* About Desktop */
+      .about-stack {
+        display: grid;
+        grid-template-columns: 0.95fr 1.05fr;
+        align-items: center;
+        gap: 4.5rem;
+      }
+
+      /* Services Desktop Grid */
+      .services-list {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+      }
+
+      /* Pillars Desktop */
+      .pillar-row {
+        display: grid;
+        grid-template-columns: 70px 1fr 1.3fr;
+        align-items: baseline;
+        gap: 1.5rem;
+        padding-block: 2rem;
+      }
+
+      /* Signature Experience Desktop */
+      .experience-stack {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+      }
+
+      /* Gallery Desktop Grid */
+      .gallery-list {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+      }
+
+      /* Testimonials Desktop */
+      .testimonials-list {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+      }
+
+      /* Booking Desktop */
+      .booking-wrapper {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        align-items: start;
+        gap: 4.5rem;
+      }
+
+      .booking-form-card {
+        padding: 2.5rem;
+      }
+
+      /* Contact Desktop */
+      .contact-blocks {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.5rem;
+      }
+
+      .contact-actions {
+        flex-direction: row;
+        max-width: 520px;
+      }
+
+      /* Footer Desktop */
+      .footer-stack {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr 1fr;
+        gap: 3rem;
+      }
+
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY MINIMAL NAVIGATION
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-logo" aria-label="Salon Home">
+        <span class="brand-logo-main" data-config="salonName">AURELIA ATELIER</span>
+        <span class="brand-logo-sub" data-config="tagline">Hair &bull; Skin &bull; Bridal Sanctuary</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#booking" class="btn btn-primary header-cta">Book Appointment</a>
+        <button type="button" class="menu-toggle" id="openMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
     </div>
-  );
-}
+  </header>
 
-export default function App() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeServiceCategory, setActiveServiceCategory] = useState('All');
-  const [lightboxIndex, setLightboxIndex] = useState(null);
-  const [activeTestimonialIdx, setActiveTestimonialIdx] = useState(0);
+  <!-- Mobile Full-Height Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div class="drawer-top">
+      <span class="brand-logo">
+        <span class="brand-logo-main" data-config="salonName">AURELIA ATELIER</span>
+        <span class="brand-logo-sub">Menu</span>
+      </span>
+      <button type="button" class="menu-toggle" id="closeMenuBtn" aria-label="Close menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
 
-  // Date helpers
-  const getTodayISO = () => {
-    const now = new Date();
-    const local = new Date(now.getTime() - now.getTimezoneOffset() * 60 * 1000);
-    return local.toISOString().split('T')[0];
-  };
+    <ul class="drawer-links">
+      <li><a href="#home" class="drawer-link">Home</a></li>
+      <li><a href="#about" class="drawer-link">About</a></li>
+      <li><a href="#services" class="drawer-link">Services</a></li>
+      <li><a href="#gallery" class="drawer-link">Gallery</a></li>
+      <li><a href="#contact" class="drawer-link">Contact</a></li>
+    </ul>
 
-  const getTomorrowISO = () => {
-    const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    const local = new Date(tomorrow.getTime() - tomorrow.getTimezoneOffset() * 60 * 1000);
-    return local.toISOString().split('T')[0];
-  };
+    <div class="drawer-footer">
+      <a href="#booking" class="btn btn-primary btn-full-mobile drawer-link">Book Appointment</a>
+      <p class="drawer-meta" data-config="address">Update salon address in SALON_CONFIG</p>
+    </div>
+  </div>
 
-  // Appointment Booking Form State
-  const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    service: SALON_CONFIG.services[0].name,
-    date: getTomorrowISO(),
-    time: SALON_CONFIG.timeSlots[1],
-    message: '',
-  });
-  const [errors, setErrors] = useState({});
-  const [preparedEnquiry, setPreparedEnquiry] = useState(null);
-
-  const bookingSectionRef = useRef(null);
-  const nameInputRef = useRef(null);
-
-  // Full WhatsApp business number constructed from SALON_CONFIG
-  const fullWhatsappBusinessNumber = `${SALON_CONFIG.contact.countryCode}${SALON_CONFIG.contact.whatsappNumber}`;
-
-  // Dynamic SEO, Open Graph & LocalBusiness JSON-LD injection from SALON_CONFIG
-  useEffect(() => {
-    const pageTitle = `${SALON_CONFIG.brand.name} — ${SALON_CONFIG.brand.tagline}`;
-    document.title = pageTitle;
-
-    const ensureMeta = (attrName, attrValue, content) => {
-      let tag = document.querySelector(`meta[${attrName}="${attrValue}"]`);
-      if (!tag) {
-        tag = document.createElement('meta');
-        tag.setAttribute(attrName, attrValue);
-        document.head.appendChild(tag);
-      }
-      tag.setAttribute('content', content);
-    };
-
-    ensureMeta('name', 'description', SALON_CONFIG.brand.description);
-    ensureMeta('property', 'og:title', pageTitle);
-    ensureMeta('property', 'og:description', SALON_CONFIG.brand.description);
-    ensureMeta('property', 'og:type', 'website');
-    ensureMeta('property', 'og:image', SALON_CONFIG.hero.image);
-
-    // LocalBusiness Structured Data JSON-LD
-    const scriptId = 'soraia-local-business-schema';
-    let schemaScript = document.getElementById(scriptId);
-    if (!schemaScript) {
-      schemaScript = document.createElement('script');
-      schemaScript.id = scriptId;
-      schemaScript.type = 'application/ld+json';
-      document.head.appendChild(schemaScript);
-    }
-    schemaScript.textContent = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'BeautySalon',
-      name: SALON_CONFIG.brand.name,
-      description: SALON_CONFIG.brand.description,
-      image: SALON_CONFIG.hero.image,
-      telephone: SALON_CONFIG.contact.phoneDisplay,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'Plot 42, Road No. 36, Jubilee Hills',
-        addressLocality: 'Hyderabad',
-        addressRegion: 'Telangana',
-        postalCode: '500033',
-        addressCountry: 'IN',
-      },
-      openingHours: 'Tu-Su 10:00-20:00',
-      priceRange: '₹₹₹',
-    });
-  }, []);
-
-  // Body scroll lock & keyboard accessibility for mobile menu and gallery lightbox
-  useEffect(() => {
-    const isOverlayOpen = mobileMenuOpen || lightboxIndex !== null;
-    document.body.style.overflow = isOverlayOpen ? 'hidden' : '';
-
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setMobileMenuOpen(false);
-        setLightboxIndex(null);
-      }
-      if (lightboxIndex !== null) {
-        if (e.key === 'ArrowRight') {
-          setLightboxIndex((prev) => (prev + 1) % SALON_CONFIG.gallery.items.length);
-        } else if (e.key === 'ArrowLeft') {
-          setLightboxIndex(
-            (prev) =>
-              (prev - 1 + SALON_CONFIG.gallery.items.length) % SALON_CONFIG.gallery.items.length
-          );
-        }
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [mobileMenuOpen, lightboxIndex]);
-
-  // Unified handler for all "Book Appointment" and "Book Now" buttons
-  const handleOpenBooking = (serviceName = null) => {
-    setMobileMenuOpen(false);
-    setPreparedEnquiry(null);
-
-    if (serviceName) {
-      setFormData((prev) => ({ ...prev, service: serviceName }));
-    }
-
-    if (bookingSectionRef.current) {
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      bookingSectionRef.current.scrollIntoView({
-        behavior: prefersReduced ? 'auto' : 'smooth',
-        block: 'start',
-      });
-      setTimeout(() => {
-        if (nameInputRef.current) {
-          nameInputRef.current.focus({ preventScroll: true });
-        }
-      }, prefersReduced ? 0 : 280);
-    }
-  };
-
-  // Filtered services
-  const filteredServices =
-    activeServiceCategory === 'All'
-      ? SALON_CONFIG.services
-      : SALON_CONFIG.services.filter((srv) => srv.category === activeServiceCategory);
-
-  // Form field change handler
-  const handleFieldChange = (field, value) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
-    if (errors[field]) {
-      setErrors((prev) => {
-        const next = { ...prev };
-        delete next[field];
-        return next;
-      });
-    }
-  };
-
-  // Validate required fields + valid 10-digit Indian mobile number
-  const validateBookingForm = () => {
-    const nextErrors = {};
-    const cleanName = formData.name.trim();
-    const digitsOnly = formData.phone.replace(/\D/g, '');
-
-    if (!cleanName || cleanName.length < 2) {
-      nextErrors.name = 'Please enter your full name.';
-    }
-
-    const isValidIndianMobile =
-      digitsOnly.length === 10 || (digitsOnly.length === 12 && digitsOnly.startsWith('91'));
-
-    if (!isValidIndianMobile) {
-      nextErrors.phone = 'Please enter a valid 10-digit mobile number.';
-    }
-
-    if (!formData.service) {
-      nextErrors.service = 'Please select a service.';
-    }
-
-    if (!formData.date) {
-      nextErrors.date = 'Please select your preferred date.';
-    } else if (formData.date < getTodayISO()) {
-      nextErrors.date = 'Please select today or an upcoming date.';
-    }
-
-    if (!formData.time) {
-      nextErrors.time = 'Please select a preferred time.';
-    }
-
-    setErrors(nextErrors);
-    return Object.keys(nextErrors).length === 0;
-  };
-
-  // Format date nicely for WhatsApp message
-  const formatReadableDate = (isoDate) => {
-    if (!isoDate) return '';
-    const [year, month, day] = isoDate.split('-').map(Number);
-    const dateObj = new Date(year, month - 1, day);
-    return dateObj.toLocaleDateString('en-IN', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-    });
-  };
-
-  // Confirm Booking -> format exact WhatsApp message -> encodeURIComponent -> open wa.me
-  const handleConfirmBooking = (e) => {
-    e.preventDefault();
-    if (!validateBookingForm()) return;
-
-    const cleanMessage = formData.message.trim() || 'None';
-    const readableDate = formatReadableDate(formData.date);
-
-    const whatsappMessage = [
-      'Hello! I would like to request an appointment.',
-      `Name: ${formData.name.trim()}`,
-      `Phone: ${formData.phone.trim()}`,
-      `Service: ${formData.service}`,
-      `Preferred Date: ${readableDate}`,
-      `Preferred Time: ${formData.time}`,
-      `Additional Message: ${cleanMessage}`,
-      'Please confirm the availability. Thank you!',
-    ].join('\n');
-
-    const encodedMessage = encodeURIComponent(whatsappMessage);
-    const waUrl = `https://wa.me/${fullWhatsappBusinessNumber}?text=${encodedMessage}`;
-
-    setPreparedEnquiry({
-      url: waUrl,
-      previewText: whatsappMessage,
-    });
-
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
-  };
-
-  const activeLightboxItem =
-    lightboxIndex !== null ? SALON_CONFIG.gallery.items[lightboxIndex] : null;
-
-  const currentTestimonial = SALON_CONFIG.testimonials.items[activeTestimonialIdx];
-
-  return (
-    <div className="min-h-screen bg-[#F7F4EE] text-[#292923] antialiased selection:bg-[#777B60] selection:text-white overflow-x-hidden">
-      {/* Google Fonts & Reduced-Motion Safe Editorial Styling */}
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap');
-
-        html {
-          scroll-behavior: smooth;
-          font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-          background-color: #F7F4EE;
-          color: #292923;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          html {
-            scroll-behavior: auto;
-          }
-          *, *::before, *::after {
-            animation-duration: 0.01ms !important;
-            animation-iteration-count: 1 !important;
-            transition-duration: 0.01ms !important;
-          }
-        }
-
-        .font-editorial-serif {
-          font-family: 'DM Serif Display', Georgia, serif;
-        }
-
-        .editorial-reveal-transition {
-          transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .editorial-img-hover {
-          transform: scale3d(1, 1, 1);
-          transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
-          backface-visibility: hidden;
-        }
-
-        .group:hover .editorial-img-hover,
-        .editorial-img-hover:hover {
-          transform: scale3d(1.015, 1.015, 1);
-        }
-
-        .no-scrollbar::-webkit-scrollbar {
-          display: none;
-        }
-        .no-scrollbar {
-          -ms-overflow-style: none;
-          scrollbar-width: none;
-        }
-      `}</style>
-
-      {/* =====================================================================
-          A. NAVIGATION BAR (Sticky Architectural Header + Full-Screen Mobile Drawer)
-      ===================================================================== */}
-      <header className="sticky top-0 z-40 bg-[#F7F4EE] border-b border-[#D8D1C4]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between">
-          {/* SA Monogram + SORAIA ATELIER Wordmark */}
-          <a
-            href="#home"
-            className="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#777B60]"
-            aria-label={`${SALON_CONFIG.brand.name} — Home`}
-          >
-            <span className="w-9 h-9 border border-[#D8D1C4] bg-[#EAE4D9]/50 flex items-center justify-center font-editorial-serif text-sm tracking-widest text-[#292923] rounded-[1px]">
-              {SALON_CONFIG.brand.monogram}
-            </span>
-            <span className="flex flex-col">
-              <span className="font-editorial-serif text-lg sm:text-xl tracking-[0.14em] text-[#292923] leading-none">
-                {SALON_CONFIG.brand.name}
-              </span>
-              <span className="text-[9px] tracking-[0.22em] text-[#77736B] uppercase mt-1">
-                {SALON_CONFIG.brand.subtitle}
-              </span>
-            </span>
-          </a>
-
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-9" aria-label="Primary Navigation">
-            {SALON_CONFIG.navigation.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="text-xs uppercase tracking-[0.18em] text-[#292923] hover:text-[#777B60] transition-[color] duration-200 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#777B60]"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-
-          {/* Desktop Book Appointment CTA + Mobile Hamburger Button */}
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => handleOpenBooking()}
-              className="hidden sm:inline-flex items-center justify-center min-h-[48px] px-6 bg-[#33362D] hover:bg-[#777B60] text-white text-xs uppercase tracking-[0.18em] font-medium rounded-[2px] transition-[color,background-color] duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#777B60]"
-            >
-              Book Appointment
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-expanded={mobileMenuOpen}
-              aria-controls="mobile-nav-drawer"
-              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="lg:hidden w-12 h-12 flex items-center justify-center border border-[#D8D1C4] text-[#292923] hover:bg-[#EAE4D9] rounded-[2px] transition-[color,background-color,border-color] duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#777B60]"
-            >
-              <ThinLineIcon type={mobileMenuOpen ? 'close' : 'menu'} className="w-5 h-5" />
-            </button>
+  <main>
+    <!-- ======================================================================
+         HERO SECTION
+         ====================================================================== -->
+    <section id="home" class="hero">
+      <div class="container hero-stack">
+        <div class="hero-content">
+          <span class="eyebrow">Private Beauty &amp; Hair Sanctuary</span>
+          <h1 class="hero-title">Beauty, Refined.<br /><em>Confidence, Redefined.</em></h1>
+          <p class="hero-description">
+            An unhurried sanctuary dedicated to bespoke hair artistry, restorative botanical skin rituals, and luminous bridal care—crafted around your individuality in quiet luxury.
+          </p>
+          <div class="hero-actions">
+            <a href="#booking" class="btn btn-primary btn-full-mobile">Book Appointment</a>
+            <a href="#services" class="text-link">Explore Services</a>
           </div>
         </div>
 
-        {/* Full-Screen Accessible Mobile Drawer Menu */}
-        {mobileMenuOpen && (
-          <div
-            id="mobile-nav-drawer"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Mobile Navigation"
-            className="lg:hidden fixed inset-x-0 top-16 sm:top-20 bottom-0 bg-[#F7F4EE] z-50 border-t border-[#D8D1C4] flex flex-col justify-between px-6 py-8 overflow-y-auto"
-          >
-            <nav className="flex flex-col" aria-label="Mobile Section Links">
-              {SALON_CONFIG.navigation.map((item, idx) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-between py-4 border-b border-[#D8D1C4] font-editorial-serif text-2xl text-[#292923] hover:text-[#777B60] transition-[color] duration-200"
-                >
-                  <span>{item.label}</span>
-                  <span className="text-xs tracking-[0.2em] text-[#77736B]">0{idx + 1}</span>
-                </a>
-              ))}
-            </nav>
+        <div class="hero-media">
+          <div class="hero-image-frame">
+            <img id="heroImg" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=85" alt="Serene luxury salon interior with warm natural light" />
+          </div>
+          <div class="hero-caption">
+            <span>By Prior Appointment</span>
+            <span>Bespoke Consultations</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <div className="pt-8 space-y-5">
-              <button
-                type="button"
-                onClick={() => handleOpenBooking()}
-                className="w-full min-h-[52px] bg-[#33362D] hover:bg-[#777B60] text-white text-xs uppercase tracking-[0.2em] font-medium rounded-[2px] transition-[color,background-color] duration-200"
-              >
-                Book Appointment
-              </button>
+    <!-- ======================================================================
+         ABOUT SECTION
+         ====================================================================== -->
+    <section id="about" class="surface-stone">
+      <div class="container about-stack reveal">
+        <div class="about-image-wrap">
+          <img id="aboutImg" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80" alt="Editorial beauty care and refined salon ritual" loading="lazy" />
+        </div>
 
-              <div className="text-xs text-[#77736B] space-y-1.5 pt-3 border-t border-[#D8D1C4]">
-                <p className="uppercase tracking-[0.14em] text-[#292923] font-medium">
-                  {SALON_CONFIG.contact.addressShort}
-                </p>
-                <p>
-                  {SALON_CONFIG.contact.phoneDisplay} · Tue–Sun 10:00 AM – 8:00 PM
-                </p>
-              </div>
+        <div class="about-body">
+          <span class="eyebrow">Our Philosophy</span>
+          <h2 class="section-title">A Quiet Retreat for <em>Intentional Self-Care</em></h2>
+          <p>
+            Created as an antidote to rushed, noisy salons, our space invites you to slow down. Every appointment begins with a thoughtful one-on-one consultation to understand your hair texture, skin barrier, and personal aesthetic.
+          </p>
+          <p>
+            We pair refined technique with gentle, high-performance formulations—honouring natural beauty, healthy hair integrity, and luminous skin without unnecessary excess.
+          </p>
+
+          <div class="about-principles">
+            <div class="principle-item">
+              <h3>Unhurried Attention</h3>
+              <p>Dedicated appointment windows ensure calm, focused care from arrival to finishing touches.</p>
+            </div>
+            <div class="principle-item">
+              <h3>Tailored Formulations</h3>
+              <p>Treatments and colour palettes are custom-blended to suit your undertone, lifestyle, and hair health.</p>
             </div>
           </div>
-        )}
-      </header>
+        </div>
+      </div>
+    </section>
 
-      <main>
-        {/* =====================================================================
-            B. HERO SECTION (Strict Single-Column Vertical Editorial Flow)
-        ===================================================================== */}
-        <section id="home" className="pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-[#D8D1C4]">
-          <div className="max-w-3xl mx-auto px-5 sm:px-8">
-            <div className="flex flex-col space-y-8">
-              {/* Vertical Flow Text Stack */}
-              <div className="space-y-6">
-                <div className="inline-flex items-center gap-3">
-                  <span className="w-7 h-[1px] bg-[#777B60]" aria-hidden="true" />
-                  <p className="text-[11px] uppercase tracking-[0.24em] text-[#777B60] font-medium">
-                    {SALON_CONFIG.hero.eyebrow}
-                  </p>
-                </div>
+    <!-- ======================================================================
+         SERVICES MENU
+         ====================================================================== -->
+    <section id="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Curated Menu</span>
+          <h2 class="section-title">Bespoke Hair, Skin &amp; <em>Bridal Services</em></h2>
+          <p class="section-lead">
+            Select a category below to explore our services. Tap <strong>Book Now</strong> on any ritual to pre-fill your appointment request.
+          </p>
+        </div>
 
-                <h1 className="font-editorial-serif text-[36px] sm:text-5xl lg:text-[56px] text-[#292923] leading-[1.08] tracking-[-0.01em]">
-                  {SALON_CONFIG.hero.headline}
-                </h1>
+        <!-- Category Filter Tabs -->
+        <div class="filter-bar" role="tablist" aria-label="Service Categories" id="serviceFilters">
+          <button type="button" class="filter-btn is-active" data-filter="All" role="tab" aria-selected="true">All Services</button>
+          <button type="button" class="filter-btn" data-filter="Hair" role="tab" aria-selected="false">Hair</button>
+          <button type="button" class="filter-btn" data-filter="Skin & Facials" role="tab" aria-selected="false">Skin &amp; Facials</button>
+          <button type="button" class="filter-btn" data-filter="Bridal & Makeup" role="tab" aria-selected="false">Bridal &amp; Makeup</button>
+          <button type="button" class="filter-btn" data-filter="Nails & Care" role="tab" aria-selected="false">Nails &amp; Care</button>
+        </div>
 
-                <p className="text-base sm:text-lg text-[#77736B] leading-relaxed font-light">
-                  {SALON_CONFIG.hero.description}
-                </p>
+        <!-- Vertically Stacked Service Cards on Mobile -->
+        <div class="services-list" id="servicesGrid"></div>
+      </div>
+    </section>
 
-                {/* Stacked Full-Width Editorial CTAs */}
-                <div className="flex flex-col gap-3.5 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => handleOpenBooking()}
-                    className="w-full min-h-[52px] px-8 bg-[#33362D] hover:bg-[#777B60] text-white text-xs uppercase tracking-[0.2em] font-medium rounded-[2px] transition-[color,background-color] duration-200 flex items-center justify-center gap-2.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#777B60]"
-                  >
-                    <span>{SALON_CONFIG.hero.ctaPrimary}</span>
-                    <ThinLineIcon type="arrow-up-right" className="w-4 h-4" />
-                  </button>
+    <!-- ======================================================================
+         WHY CHOOSE US
+         ====================================================================== -->
+    <section id="why-us" class="surface-stone">
+      <div class="container reveal">
+        <span class="eyebrow">The Standard</span>
+        <h2 class="section-title">Why Discerning Guests <em>Choose Us</em></h2>
 
-                  <a
-                    href="#services"
-                    className="w-full min-h-[52px] px-7 border border-[#D8D1C4] hover:border-[#292923] text-[#292923] text-xs uppercase tracking-[0.2em] font-medium rounded-[2px] transition-[color,border-color] duration-200 flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#777B60]"
-                  >
-                    {SALON_CONFIG.hero.ctaSecondary}
-                  </a>
-                </div>
-
-                <div className="pt-5 border-t border-[#D8D1C4] flex flex-col gap-1.5 text-xs text-[#77736B]">
-                  <span>{SALON_CONFIG.brand.tagline}</span>
-                  <span className="uppercase tracking-[0.16em] text-[#292923]">
-                    Tue–Sun · 10 AM – 8 PM
-                  </span>
-                </div>
-              </div>
-
-              {/* Full-Width Vertical Editorial Hero Photograph */}
-              <div>
-                <figure className="bg-[#EAE4D9] p-3.5 sm:p-5 border border-[#D8D1C4]">
-                  <div className="aspect-[4/5] w-full overflow-hidden bg-[#EAE4D9]">
-                    <img
-                      src={SALON_CONFIG.hero.image}
-                      alt={SALON_CONFIG.hero.imageAlt}
-                      className="w-full h-full object-cover object-center editorial-img-hover"
-                    />
-                  </div>
-                  <figcaption className="mt-3.5 flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-[#77736B]">
-                    <span>{SALON_CONFIG.hero.caption}</span>
-                    <span>{SALON_CONFIG.brand.monogram}</span>
-                  </figcaption>
-                </figure>
-              </div>
-            </div>
+        <div class="pillars-list">
+          <div class="pillar-row">
+            <span class="pillar-num">01</span>
+            <h3 class="pillar-title">Personalised Consultations</h3>
+            <p class="pillar-text">Every visit starts with listening—evaluating hair structure, skin sensitivity, and your desired upkeep before recommending a tailored plan.</p>
           </div>
-        </section>
 
-        {/* =====================================================================
-            C. ABOUT THE SALON (Strict Single-Column Vertical Stack)
-        ===================================================================== */}
-        <section id="about" className="py-16 sm:py-24 bg-[#EAE4D9] border-b border-[#D8D1C4]">
-          <div className="max-w-3xl mx-auto px-5 sm:px-8">
-            <EditorialReveal>
-              <div className="flex flex-col space-y-10">
-                {/* Editorial Narrative & Philosophy */}
-                <div className="space-y-6">
-                  <div className="inline-flex items-center gap-3">
-                    <span className="w-7 h-[1px] bg-[#777B60]" aria-hidden="true" />
-                    <p className="text-[11px] uppercase tracking-[0.24em] text-[#777B60] font-medium">
-                      {SALON_CONFIG.about.eyebrow}
-                    </p>
-                  </div>
-
-                  <h2 className="font-editorial-serif text-3xl sm:text-4xl lg:text-[44px] text-[#292923] leading-[1.14]">
-                    {SALON_CONFIG.about.headline}
-                  </h2>
-
-                  <div className="space-y-4 text-base text-[#77736B] leading-relaxed font-light">
-                    {SALON_CONFIG.about.paragraphs.map((text, index) => (
-                      <p key={index}>{text}</p>
-                    ))}
-                  </div>
-
-                  {/* Single-Column Vertical Commitments */}
-                  <div className="flex flex-col divide-y divide-[#D8D1C4] pt-4 border-t border-b border-[#D8D1C4]">
-                    {SALON_CONFIG.about.commitments.map((item) => (
-                      <div key={item.title} className="py-4 space-y-1">
-                        <p className="font-editorial-serif text-lg text-[#292923]">
-                          {item.title}
-                        </p>
-                        <p className="text-sm text-[#77736B] leading-relaxed">{item.detail}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Full-Width Salon Interior Photograph */}
-                <div>
-                  <figure className="bg-[#F7F4EE] p-3.5 sm:p-5 border border-[#D8D1C4]">
-                    <div className="aspect-[4/3] w-full overflow-hidden bg-[#EAE4D9]">
-                      <img
-                        src={SALON_CONFIG.about.image}
-                        alt={SALON_CONFIG.about.imageAlt}
-                        loading="lazy"
-                        className="w-full h-full object-cover object-center editorial-img-hover"
-                      />
-                    </div>
-                    <figcaption className="mt-3.5 text-[11px] uppercase tracking-[0.18em] text-[#77736B]">
-                      {SALON_CONFIG.about.caption}
-                    </figcaption>
-                  </figure>
-                </div>
-              </div>
-            </EditorialReveal>
+          <div class="pillar-row">
+            <span class="pillar-num">02</span>
+            <h3 class="pillar-title">Strict Hygiene &amp; Sanitation</h3>
+            <p class="pillar-text">Hospital-grade sterilisation protocols, single-use disposables where appropriate, and freshly laundered linens for every single guest.</p>
           </div>
-        </section>
 
-        {/* =====================================================================
-            D. SERVICES & PRICING (Single-Column Vertical Editorial Menu List)
-        ===================================================================== */}
-        <section id="services" className="py-16 sm:py-24 border-b border-[#D8D1C4]">
-          <div className="max-w-3xl mx-auto px-5 sm:px-8">
-            <EditorialReveal>
-              <div className="space-y-4 mb-10">
-                <div className="inline-flex items-center gap-3">
-                  <span className="w-7 h-[1px] bg-[#777B60]" aria-hidden="true" />
-                  <p className="text-[11px] uppercase tracking-[0.24em] text-[#777B60] font-medium">
-                    SERVICES & TARIFFS
-                  </p>
-                </div>
-
-                <h2 className="font-editorial-serif text-3xl sm:text-4xl lg:text-[44px] text-[#292923] leading-[1.14]">
-                  Bespoke Hair, Skin & Bridal Rituals
-                </h2>
-
-                <p className="text-sm sm:text-base text-[#77736B] leading-relaxed font-light">
-                  Every service begins with an individualized consultation. Select any ritual
-                  below to pre-fill your WhatsApp appointment enquiry.
-                </p>
-              </div>
-
-              {/* Horizontal Scrollable Category Filter Tabs */}
-              <div
-                className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-10 border-b border-[#D8D1C4]"
-                role="tablist"
-                aria-label="Filter services by category"
-              >
-                {SALON_CONFIG.serviceCategories.map((category) => {
-                  const isActive = activeServiceCategory === category;
-                  return (
-                    <button
-                      key={category}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => setActiveServiceCategory(category)}
-                      className={`whitespace-nowrap min-h-[48px] px-4 text-xs uppercase tracking-[0.16em] rounded-[2px] transition-[color,background-color,border-color] duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#777B60] ${
-                        isActive
-                          ? 'bg-[#777B60] text-white'
-                          : 'bg-[#EAE4D9] text-[#292923] border border-[#D8D1C4] hover:border-[#777B60]'
-                      }`}
-                    >
-                      {category}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Strict Single-Column Vertical Service Stack */}
-              <div className="flex flex-col space-y-8">
-                {filteredServices.map((service) => (
-                  <article
-                    key={service.id}
-                    className="bg-[#EAE4D9]/65 border border-[#D8D1C4] flex flex-col overflow-hidden transition-[border-color] duration-200 hover:border-[#777B60]"
-                  >
-                    {/* Full-Width Vertical Service Image */}
-                    <div className="w-full aspect-[16/10] overflow-hidden bg-[#EAE4D9] border-b border-[#D8D1C4]">
-                      <img
-                        src={service.image}
-                        alt={service.alt}
-                        loading="lazy"
-                        className="w-full h-full object-cover object-center editorial-img-hover"
-                      />
-                    </div>
-
-                    {/* Stacked Service Details, Tariff & Full-Width Book Now Button */}
-                    <div className="p-6 sm:p-8 flex flex-col space-y-4">
-                      <div className="flex items-center justify-between gap-2 text-[11px] uppercase tracking-[0.16em]">
-                        <span className="text-[#777B60] font-medium">{service.category}</span>
-                        <span className="text-[#77736B]">{service.duration}</span>
-                      </div>
-
-                      <div className="space-y-1">
-                        <h3 className="font-editorial-serif text-2xl text-[#292923] leading-snug">
-                          {service.name}
-                        </h3>
-                        <p className="text-lg font-medium text-[#292923]">{service.price}</p>
-                      </div>
-
-                      <p className="text-sm sm:text-base text-[#77736B] leading-relaxed font-light">
-                        {service.description}
-                      </p>
-
-                      <div className="pt-2">
-                        <button
-                          type="button"
-                          onClick={() => handleOpenBooking(service.name)}
-                          className="w-full min-h-[50px] px-6 bg-[#33362D] hover:bg-[#777B60] text-white text-xs uppercase tracking-[0.18em] font-medium rounded-[2px] transition-[color,background-color] duration-200 flex items-center justify-center gap-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#777B60]"
-                        >
-                          <span>Book Now</span>
-                          <ThinLineIcon type="arrow-up-right" className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </EditorialReveal>
+          <div class="pillar-row">
+            <span class="pillar-num">03</span>
+            <h3 class="pillar-title">Curated Professional Products</h3>
+            <p class="pillar-text">We work exclusively with gentle, dermatologically mindful, and colour-safe formulations chosen for long-term hair and skin vitality.</p>
           </div>
-        </section>
 
-        {/* =====================================================================
-            E. WHY CHOOSE US (Strict Single-Column Vertical List with #D8D1C4 Dividers)
-        ===================================================================== */}
-        <section className="py-16 sm:py-24 bg-[#EAE4D9]/55 border-b border-[#D8D1C4]">
-          <div className="max-w-3xl mx-auto px-5 sm:px-8">
-            <EditorialReveal>
-              <div className="space-y-4 mb-10">
-                <div className="inline-flex items-center gap-3">
-                  <span className="w-7 h-[1px] bg-[#777B60]" aria-hidden="true" />
-                  <p className="text-[11px] uppercase tracking-[0.24em] text-[#777B60] font-medium">
-                    WHY CHOOSE US
-                  </p>
-                </div>
-                <h2 className="font-editorial-serif text-3xl sm:text-4xl text-[#292923] leading-tight">
-                  Quiet Standards of Care
-                </h2>
-                <p className="text-sm sm:text-base text-[#77736B] leading-relaxed font-light">
-                  A disciplined commitment to clean formulations, clinical sanitation, and
-                  unhurried individual attention.
-                </p>
-              </div>
-
-              {/* Strict Single-Column Vertical List */}
-              <div className="flex flex-col border-t border-[#D8D1C4]">
-                {SALON_CONFIG.whyChooseUs.map((pillar) => (
-                  <div
-                    key={pillar.number}
-                    className="py-8 px-6 bg-[#F7F4EE] border-x border-b border-[#D8D1C4] flex flex-col space-y-5"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="font-editorial-serif text-lg text-[#77736B]">
-                        {pillar.number}
-                      </span>
-                      <div className="w-10 h-10 border border-[#D8D1C4] text-[#777B60] flex items-center justify-center rounded-[1px]">
-                        <ThinLineIcon type={pillar.iconType} className="w-5 h-5" />
-                      </div>
-                    </div>
-
-                    <div className="space-y-2">
-                      <h3 className="font-editorial-serif text-xl sm:text-2xl text-[#292923] leading-snug">
-                        {pillar.title}
-                      </h3>
-                      <p className="text-sm sm:text-base text-[#77736B] leading-relaxed font-light">
-                        {pillar.description}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </EditorialReveal>
+          <div class="pillar-row">
+            <span class="pillar-num">04</span>
+            <h3 class="pillar-title">Serene, Comfortable Atmosphere</h3>
+            <p class="pillar-text">Warm natural lighting, acoustic calm, and private treatment rooms designed to restore your sense of ease.</p>
           </div>
-        </section>
 
-        {/* =====================================================================
-            F. GALLERY (Strict Single-Column Vertical Editorial Lookbook + Lightbox)
-        ===================================================================== */}
-        <section id="gallery" className="py-16 sm:py-24 border-b border-[#D8D1C4]">
-          <div className="max-w-3xl mx-auto px-5 sm:px-8">
-            <EditorialReveal>
-              <div className="space-y-4 mb-10">
-                <div className="inline-flex items-center gap-3">
-                  <span className="w-7 h-[1px] bg-[#777B60]" aria-hidden="true" />
-                  <p className="text-[11px] uppercase tracking-[0.24em] text-[#777B60] font-medium">
-                    GALLERY ARCHIVE
-                  </p>
-                </div>
-                <h2 className="font-editorial-serif text-3xl sm:text-4xl text-[#292923]">
-                  Sanctuary & Artistry
-                </h2>
-                <p className="text-xs text-[#77736B] bg-[#EAE4D9] border border-[#D8D1C4] px-4 py-2.5">
-                  {SALON_CONFIG.gallery.placeholderNotice}
-                </p>
-              </div>
-
-              {/* Strict Single-Column Vertical Editorial Lookbook */}
-              <div className="flex flex-col space-y-10">
-                {SALON_CONFIG.gallery.items.map((item, idx) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setLightboxIndex(idx)}
-                    aria-label={`Open ${item.title} in full-screen viewer`}
-                    className="group w-full text-left bg-[#EAE4D9]/60 border border-[#D8D1C4] overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#777B60] cursor-pointer"
-                  >
-                    <div className="aspect-[4/5] w-full overflow-hidden bg-[#EAE4D9]">
-                      <img
-                        src={item.image}
-                        alt={item.alt}
-                        loading="lazy"
-                        className="w-full h-full object-cover object-center editorial-img-hover"
-                      />
-                    </div>
-                    <div className="p-5 sm:p-6 flex items-center justify-between gap-4">
-                      <div className="space-y-1">
-                        <p className="text-[11px] uppercase tracking-[0.18em] text-[#777B60]">
-                          {item.category}
-                        </p>
-                        <p className="font-editorial-serif text-xl sm:text-2xl text-[#292923]">
-                          {item.title}
-                        </p>
-                        <p className="text-xs sm:text-sm text-[#77736B] font-light">
-                          {item.caption}
-                        </p>
-                      </div>
-                      <ThinLineIcon
-                        type="arrow-up-right"
-                        className="w-5 h-5 text-[#77736B] group-hover:text-[#292923] transition-[color] duration-200 shrink-0"
-                      />
-                    </div>
-                  </button>
-                ))}
-              </div>
-            </EditorialReveal>
+          <div class="pillar-row">
+            <span class="pillar-num">05</span>
+            <h3 class="pillar-title">Meticulous Attention to Detail</h3>
+            <p class="pillar-text">From seamless dimensional colour blends to soft, skin-like bridal finishes, precision defines every step of our craft.</p>
           </div>
-        </section>
+        </div>
+      </div>
+    </section>
 
-        {/* =====================================================================
-            G. TESTIMONIALS (Strict Single-Column Vertical Stack of Guest Reflections)
-        ===================================================================== */}
-        <section className="py-16 sm:py-24 bg-[#EAE4D9] border-b border-[#D8D1C4]">
-          <div className="max-w-3xl mx-auto px-5 sm:px-8">
-            <EditorialReveal>
-              <div className="space-y-4 mb-10">
-                <div className="inline-flex items-center gap-3">
-                  <span className="w-7 h-[1px] bg-[#777B60]" aria-hidden="true" />
-                  <p className="text-[11px] uppercase tracking-[0.24em] text-[#777B60] font-medium">
-                    CLIENT REFLECTIONS
-                  </p>
-                </div>
-                <h2 className="font-editorial-serif text-3xl sm:text-4xl text-[#292923]">
-                  {SALON_CONFIG.testimonials.heading}
-                </h2>
-                <p className="inline-block text-[11px] uppercase tracking-[0.14em] text-[#292923] bg-[#F7F4EE] border border-[#D8D1C4] px-3.5 py-2">
-                  {SALON_CONFIG.testimonials.notice}
-                </p>
-              </div>
+    <!-- ======================================================================
+         SIGNATURE EXPERIENCE
+         ====================================================================== -->
+    <section id="experience">
+      <div class="container reveal">
+        <div class="section-header">
+          <span class="eyebrow">Inside the Atelier</span>
+          <h2 class="section-title">The Signature <em>Experience</em></h2>
+          <p class="section-lead">Thoughtfully composed spaces where modern clinical care meets restorative sensory warmth.</p>
+        </div>
 
-              {/* Strict Single-Column Vertical Stack */}
-              <div className="flex flex-col space-y-6">
-                {SALON_CONFIG.testimonials.items.map((item) => (
-                  <blockquote
-                    key={item.id}
-                    className="bg-[#F7F4EE] border border-[#D8D1C4] p-6 sm:p-8 flex flex-col space-y-6"
-                  >
-                    <div className="space-y-3">
-                      <span className="inline-block text-[10px] uppercase tracking-[0.18em] text-[#777B60]">
-                        {item.tag}
-                      </span>
-                      <p className="font-editorial-serif text-xl sm:text-2xl text-[#292923] leading-relaxed">
-                        {item.quote}
-                      </p>
-                    </div>
+        <div class="experience-stack" id="experienceGrid"></div>
+      </div>
+    </section>
 
-                    <footer className="pt-4 border-t border-[#D8D1C4]">
-                      <p className="text-xs uppercase tracking-[0.14em] text-[#77736B]">
-                        {item.guest}
-                      </p>
-                    </footer>
-                  </blockquote>
-                ))}
-              </div>
-            </EditorialReveal>
+    <!-- ======================================================================
+         PORTFOLIO GALLERY
+         ====================================================================== -->
+    <section id="gallery" class="surface-stone">
+      <div class="container reveal">
+        <div class="section-header">
+          <span class="eyebrow">Visual Journal</span>
+          <h2 class="section-title">Selected <em>Works &amp; Spaces</em></h2>
+          <p class="section-lead">A glimpse into our hair artistry, luminous bridal finishes, botanical facial rituals, and tranquil interiors.</p>
+        </div>
+
+        <!-- Single-column vertical stack on mobile -->
+        <div class="gallery-list" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TESTIMONIALS (CLIENT WORDS)
+         ====================================================================== -->
+    <section id="testimonials">
+      <div class="container reveal">
+        <div class="section-header">
+          <span class="eyebrow">Client Notes</span>
+          <h2 class="section-title">Words from <em>Our Guests</em></h2>
+          <p class="section-lead">Reflections shared by guests who trust us with their hair, skin, and milestone occasions.</p>
+        </div>
+
+        <div class="testimonials-list" id="testimonialsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         APPOINTMENT BOOKING (WHATSAPP CLICK-TO-CHAT)
+         ====================================================================== -->
+    <section id="booking" class="surface-stone">
+      <div class="container booking-wrapper reveal">
+        <div>
+          <span class="eyebrow">Reservations</span>
+          <h2 class="section-title">Request Your <em>Appointment</em></h2>
+          <p class="section-lead">
+            Complete the details below to compose your appointment request. Pressing submit will open WhatsApp with your details pre-filled so you can send them directly to our concierge.
+          </p>
+          <div class="booking-notice">
+            <strong>Please note:</strong> Submitting this form initiates a WhatsApp enquiry—it is not an instant automated booking. Our team will reply promptly on WhatsApp to confirm your preferred slot.
           </div>
-        </section>
+        </div>
 
-        {/* =====================================================================
-            H. APPOINTMENT BOOKING (Strict Single-Column Vertical Layout & Form)
-        ===================================================================== */}
-        <section
-          id="book"
-          ref={bookingSectionRef}
-          className="py-16 sm:py-24 border-b border-[#D8D1C4] scroll-mt-16"
-        >
-          <div className="max-w-3xl mx-auto px-5 sm:px-8">
-            <EditorialReveal>
-              <div className="flex flex-col space-y-10">
-                {/* Stacked Editorial Booking Guide */}
-                <div className="space-y-5">
-                  <div className="inline-flex items-center gap-3">
-                    <span className="w-7 h-[1px] bg-[#777B60]" aria-hidden="true" />
-                    <p className="text-[11px] uppercase tracking-[0.24em] text-[#777B60] font-medium">
-                      PRIVATE CONCIERGE
-                    </p>
-                  </div>
-
-                  <h2 className="font-editorial-serif text-3xl sm:text-4xl lg:text-[44px] text-[#292923] leading-[1.12]">
-                    Request an Appointment
-                  </h2>
-
-                  <p className="text-sm sm:text-base text-[#77736B] leading-relaxed font-light">
-                    Complete your preferred service, date, and time below. Pressing{' '}
-                    <strong className="text-[#292923] font-medium">Confirm Booking</strong>{' '}
-                    prepares your structured enquiry in WhatsApp so you can send it directly to
-                    our salon concierge.
-                  </p>
-
-                  <div className="bg-[#EAE4D9] border border-[#D8D1C4] p-5 space-y-2.5 text-xs text-[#77736B] leading-relaxed">
-                    <div className="flex items-center gap-2 text-[#292923] uppercase tracking-[0.16em] font-medium">
-                      <ThinLineIcon type="whatsapp" className="w-4 h-4 text-[#777B60]" />
-                      <span>WhatsApp Concierge Desk</span>
-                    </div>
-                    <p>
-                      Direct Concierge Number:{' '}
-                      <strong className="text-[#292923]">
-                        {SALON_CONFIG.contact.phoneDisplay}
-                      </strong>
-                    </p>
-                    <p className="text-[#292923] font-medium">
-                      Your appointment request will be confirmed by our team through WhatsApp.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Single-Column Vertical Form (Every Field Stacked 1 Per Row) */}
-                <div className="bg-[#EAE4D9]/65 border border-[#D8D1C4] p-6 sm:p-10">
-                  <form onSubmit={handleConfirmBooking} noValidate className="flex flex-col space-y-5">
-                    {/* 1. Customer Name (Required) */}
-                    <div>
-                      <label
-                        htmlFor="booking-name"
-                        className="block text-xs uppercase tracking-[0.16em] text-[#292923] font-medium mb-2"
-                      >
-                        Customer Name <span className="text-[#777B60]">*</span>
-                      </label>
-                      <input
-                        ref={nameInputRef}
-                        id="booking-name"
-                        type="text"
-                        required
-                        autoComplete="name"
-                        placeholder="Enter your full name"
-                        value={formData.name}
-                        onChange={(e) => handleFieldChange('name', e.target.value)}
-                        className={`w-full min-h-[50px] px-4 bg-[#F7F4EE] border text-sm text-[#292923] placeholder:text-[#77736B]/60 rounded-[2px] focus:outline-none focus:border-[#777B60] ${
-                          errors.name ? 'border-[#292923] ring-1 ring-[#292923]' : 'border-[#D8D1C4]'
-                        }`}
-                      />
-                      {errors.name && (
-                        <p role="alert" className="mt-1.5 text-xs text-[#292923] font-medium">
-                          {errors.name}
-                        </p>
-                      )}
-                    </div>
-
-                    {/* 2. Phone Number (Required) */}
-                    <div>
-                      <label
-                        htmlFor="booking-phone"
-                        className="block text-xs uppercase tracking-[0.16em] text-[#292923] font-medium mb-2"
-                      >
-                        Phone Number <span className="text-[#777B60]">*</span>
-                      </label>
-                      <input
-                        id="booking-phone"
-                        type="tel"
-                        inputMode="numeric"
-                        required
-                        autoComplete="tel"
-                        placeholder="10-digit Indian mobile number (e.g., 9849012345)"
-                        value={formData.phone}
-                        onChange={(e) => handleFieldChange('phone', e.target.value)}
-                        className={`w-full min-h-[50px] px-4 bg-[#F7F4EE] border text-sm text-[#292923] placeholder:text-[#77736B]/60 rounded-[2px] focus:outline-none focus:border-[#777B60] ${
-                          errors.phone ? 'border-[#292923] ring-1 ring-[#292923]' : 'border-[#D8D1C4]'
-                        }`}
-                      />
-                      {errors.phone && (
-                        <p role="alert" className="mt-1.5 text-xs text-[#292923] font-medium">
-                          {errors.phone}
-                        </p>
-                      )}
-                    </div>
-
-                    {/* 3. Select Service (Required Dropdown) */}
-                    <div>
-                      <label
-                        htmlFor="booking-service"
-                        className="block text-xs uppercase tracking-[0.16em] text-[#292923] font-medium mb-2"
-                      >
-                        Select Service <span className="text-[#777B60]">*</span>
-                      </label>
-                      <select
-                        id="booking-service"
-                        required
-                        value={formData.service}
-                        onChange={(e) => handleFieldChange('service', e.target.value)}
-                        className={`w-full min-h-[50px] px-4 bg-[#F7F4EE] border text-sm text-[#292923] rounded-[2px] focus:outline-none focus:border-[#777B60] ${
-                          errors.service ? 'border-[#292923] ring-1 ring-[#292923]' : 'border-[#D8D1C4]'
-                        }`}
-                      >
-                        {SALON_CONFIG.services.map((srv) => (
-                          <option key={srv.id} value={srv.name}>
-                            {srv.name} ({srv.price})
-                          </option>
-                        ))}
-                      </select>
-                      {errors.service && (
-                        <p role="alert" className="mt-1.5 text-xs text-[#292923] font-medium">
-                          {errors.service}
-                        </p>
-                      )}
-                    </div>
-
-                    {/* 4. Preferred Date (Strictly Vertical Row) */}
-                    <div>
-                      <label
-                        htmlFor="booking-date"
-                        className="block text-xs uppercase tracking-[0.16em] text-[#292923] font-medium mb-2"
-                      >
-                        Preferred Date <span className="text-[#777B60]">*</span>
-                      </label>
-                      <input
-                        id="booking-date"
-                        type="date"
-                        required
-                        min={getTodayISO()}
-                        value={formData.date}
-                        onChange={(e) => handleFieldChange('date', e.target.value)}
-                        className={`w-full min-h-[50px] px-4 bg-[#F7F4EE] border text-sm text-[#292923] rounded-[2px] focus:outline-none focus:border-[#777B60] ${
-                          errors.date ? 'border-[#292923] ring-1 ring-[#292923]' : 'border-[#D8D1C4]'
-                        }`}
-                      />
-                      {errors.date && (
-                        <p role="alert" className="mt-1.5 text-xs text-[#292923] font-medium">
-                          {errors.date}
-                        </p>
-                      )}
-                    </div>
-
-                    {/* 5. Preferred Time (Strictly Vertical Row) */}
-                    <div>
-                      <label
-                        htmlFor="booking-time"
-                        className="block text-xs uppercase tracking-[0.16em] text-[#292923] font-medium mb-2"
-                      >
-                        Preferred Time <span className="text-[#777B60]">*</span>
-                      </label>
-                      <select
-                        id="booking-time"
-                        required
-                        value={formData.time}
-                        onChange={(e) => handleFieldChange('time', e.target.value)}
-                        className={`w-full min-h-[50px] px-4 bg-[#F7F4EE] border text-sm text-[#292923] rounded-[2px] focus:outline-none focus:border-[#777B60] ${
-                          errors.time ? 'border-[#292923] ring-1 ring-[#292923]' : 'border-[#D8D1C4]'
-                        }`}
-                      >
-                        {SALON_CONFIG.timeSlots.map((slot) => (
-                          <option key={slot} value={slot}>
-                            {slot}
-                          </option>
-                        ))}
-                      </select>
-                      {errors.time && (
-                        <p role="alert" className="mt-1.5 text-xs text-[#292923] font-medium">
-                          {errors.time}
-                        </p>
-                      )}
-                    </div>
-
-                    {/* 6. Additional Message (Optional) */}
-                    <div>
-                      <label
-                        htmlFor="booking-message"
-                        className="block text-xs uppercase tracking-[0.16em] text-[#292923] font-medium mb-2"
-                      >
-                        Additional Message <span className="text-[#77736B]">(Optional)</span>
-                      </label>
-                      <textarea
-                        id="booking-message"
-                        rows={3}
-                        placeholder="Share hair length, skin sensitivity, or special occasion notes..."
-                        value={formData.message}
-                        onChange={(e) => handleFieldChange('message', e.target.value)}
-                        className="w-full p-4 bg-[#F7F4EE] border border-[#D8D1C4] text-sm text-[#292923] placeholder:text-[#77736B]/60 rounded-[2px] focus:outline-none focus:border-[#777B60]"
-                      />
-                    </div>
-
-                    {/* Confirm Booking Button + Confirmation Note */}
-                    <div className="pt-2 space-y-3">
-                      <button
-                        type="submit"
-                        className="w-full min-h-[52px] bg-[#33362D] hover:bg-[#777B60] text-white text-xs uppercase tracking-[0.2em] font-medium rounded-[2px] transition-[color,background-color] duration-200 flex items-center justify-center gap-2.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#777B60]"
-                      >
-                        <ThinLineIcon type="whatsapp" className="w-4 h-4" />
-                        <span>Confirm Booking</span>
-                      </button>
-
-                      <p className="text-xs text-[#77736B] text-center leading-relaxed">
-                        Your appointment request will be confirmed by our team through WhatsApp.
-                      </p>
-                    </div>
-
-                    {/* Inline Prepared Enquiry Preview Banner + Fallback Link */}
-                    {preparedEnquiry && (
-                      <div
-                        role="status"
-                        className="p-4 sm:p-5 bg-[#F7F4EE] border border-[#777B60] space-y-3"
-                      >
-                        <div className="flex items-start justify-between gap-3">
-                          <p className="text-xs font-medium text-[#292923] flex items-center gap-2">
-                            <ThinLineIcon type="check" className="w-4 h-4 text-[#777B60] shrink-0" />
-                            <span>
-                              WhatsApp enquiry prepared. Please press <strong>Send</strong> inside
-                              WhatsApp to complete your request.
-                            </span>
-                          </p>
-                        </div>
-
-                        <pre className="text-xs text-[#77736B] whitespace-pre-wrap font-sans bg-[#EAE4D9]/60 p-3 border border-[#D8D1C4]">
-                          {preparedEnquiry.previewText}
-                        </pre>
-
-                        <a
-                          href={preparedEnquiry.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="w-full inline-flex items-center justify-center min-h-[48px] px-5 bg-[#33362D] hover:bg-[#777B60] text-white text-xs uppercase tracking-[0.16em] font-medium rounded-[2px] transition-[color,background-color] duration-200"
-                        >
-                          Open WhatsApp Again
-                        </a>
-                      </div>
-                    )}
-                  </form>
-                </div>
-              </div>
-            </EditorialReveal>
-          </div>
-        </section>
-
-        {/* =====================================================================
-            I. CONTACT SECTION (Strict Single-Column Vertical Stack + Full-Width Map)
-        ===================================================================== */}
-        <section id="contact" className="py-16 sm:py-24 bg-[#EAE4D9]/60">
-          <div className="max-w-3xl mx-auto px-5 sm:px-8">
-            <EditorialReveal>
-              <div className="flex flex-col space-y-10">
-                {/* Stacked Contact Information */}
-                <div className="space-y-8">
-                  <div className="space-y-3">
-                    <div className="inline-flex items-center gap-3">
-                      <span className="w-7 h-[1px] bg-[#777B60]" aria-hidden="true" />
-                      <p className="text-[11px] uppercase tracking-[0.24em] text-[#777B60] font-medium">
-                        CONTACT & LOCATION
-                      </p>
-                    </div>
-                    <h2 className="font-editorial-serif text-3xl sm:text-4xl text-[#292923]">
-                      Visit {SALON_CONFIG.brand.name}
-                    </h2>
-                  </div>
-
-                  <div className="flex flex-col space-y-6 text-sm">
-                    {/* Address */}
-                    <div className="flex items-start gap-3.5">
-                      <ThinLineIcon
-                        type="pin"
-                        className="w-5 h-5 text-[#777B60] shrink-0 mt-0.5"
-                      />
-                      <div className="space-y-1.5">
-                        <p className="text-xs uppercase tracking-[0.16em] text-[#292923] font-medium">
-                          Address
-                        </p>
-                        <p className="text-[#77736B] leading-relaxed">
-                          {SALON_CONFIG.contact.address}
-                        </p>
-                        <a
-                          href={SALON_CONFIG.contact.googleMapsUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-[#292923] underline pt-1 hover:text-[#777B60]"
-                        >
-                          <span>Open in Google Maps</span>
-                          <ThinLineIcon type="arrow-up-right" className="w-3.5 h-3.5" />
-                        </a>
-                      </div>
-                    </div>
-
-                    {/* Click-to-call Phone & Direct WhatsApp Chat */}
-                    <div className="flex items-start gap-3.5">
-                      <ThinLineIcon
-                        type="phone"
-                        className="w-5 h-5 text-[#777B60] shrink-0 mt-0.5"
-                      />
-                      <div className="space-y-2">
-                        <p className="text-xs uppercase tracking-[0.16em] text-[#292923] font-medium">
-                          Phone & Direct WhatsApp
-                        </p>
-                        <p className="text-[#77736B]">
-                          Phone:{' '}
-                          <a
-                            href={SALON_CONFIG.contact.phoneHref}
-                            className="text-[#292923] hover:underline"
-                          >
-                            {SALON_CONFIG.contact.phoneDisplay}
-                          </a>
-                        </p>
-                        <p className="text-[#77736B]">
-                          WhatsApp:{' '}
-                          <a
-                            href={`https://wa.me/${fullWhatsappBusinessNumber}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-[#292923] hover:underline"
-                          >
-                            Chat with Concierge ({SALON_CONFIG.contact.phoneDisplay})
-                          </a>
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Opening Hours */}
-                    <div className="flex items-start gap-3.5">
-                      <ThinLineIcon
-                        type="consultation"
-                        className="w-5 h-5 text-[#777B60] shrink-0 mt-0.5"
-                      />
-                      <div className="w-full space-y-2">
-                        <p className="text-xs uppercase tracking-[0.16em] text-[#292923] font-medium">
-                          Opening Hours
-                        </p>
-                        <div className="divide-y divide-[#D8D1C4] border-t border-b border-[#D8D1C4]">
-                          {SALON_CONFIG.contact.openingHours.map((item) => (
-                            <div
-                              key={item.days}
-                              className="py-2.5 flex items-center justify-between gap-2 text-xs sm:text-sm"
-                            >
-                              <span className="text-[#292923]">{item.days}</span>
-                              <span className="text-[#77736B] text-right">{item.hours}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Social Media Links */}
-                    <div className="pt-2 flex flex-wrap items-center gap-5">
-                      {SALON_CONFIG.contact.socials.map((social) => (
-                        <a
-                          key={social.name}
-                          href={social.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="min-h-[48px] inline-flex items-center text-xs uppercase tracking-[0.16em] text-[#292923] hover:text-[#777B60] border-b border-[#D8D1C4] transition-[color] duration-200"
-                        >
-                          {social.name}
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Full-Width Embedded Google Maps Iframe */}
-                <div>
-                  <div className="w-full h-[340px] sm:h-[420px] bg-[#EAE4D9] border border-[#D8D1C4] overflow-hidden">
-                    <iframe
-                      title={`${SALON_CONFIG.brand.name} Location Map`}
-                      src={SALON_CONFIG.contact.googleMapsEmbedUrl}
-                      className="w-full h-full border-0 filter grayscale sepia-[0.16] contrast-[0.96]"
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                    />
-                  </div>
-                </div>
-              </div>
-            </EditorialReveal>
-          </div>
-        </section>
-      </main>
-
-      {/* =====================================================================
-          J. FOOTER (#33362D Dark Forest Charcoal, Strict Single-Column Vertical Stack)
-      ===================================================================== */}
-      <footer className="bg-[#33362D] text-white pt-16 pb-12">
-        <div className="max-w-3xl mx-auto px-5 sm:px-8">
-          <div className="flex flex-col space-y-10 pb-12 border-b border-white/15">
-            {/* Brand Wordmark & Short Description */}
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <span className="w-9 h-9 border border-white/35 flex items-center justify-center font-editorial-serif text-sm tracking-widest text-white rounded-[1px]">
-                  {SALON_CONFIG.brand.monogram}
-                </span>
-                <div>
-                  <p className="font-editorial-serif text-xl tracking-[0.14em] text-white leading-none">
-                    {SALON_CONFIG.brand.name}
-                  </p>
-                  <p className="text-[9px] tracking-[0.22em] text-white/75 uppercase mt-1">
-                    {SALON_CONFIG.brand.subtitle}
-                  </p>
-                </div>
-              </div>
-
-              <p className="text-sm text-white/80 leading-relaxed font-light">
-                {SALON_CONFIG.brand.description}
-              </p>
-
-              <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={() => handleOpenBooking()}
-                  className="w-full min-h-[50px] px-7 bg-[#777B60] hover:bg-white hover:text-[#292923] text-white text-xs uppercase tracking-[0.18em] font-medium rounded-[2px] transition-[color,background-color] duration-200 cursor-pointer"
-                >
-                  Book Appointment
-                </button>
-              </div>
+        <div class="booking-form-card" id="bookingCard">
+          <form id="bookingForm" class="form-stack" novalidate>
+            <div class="form-group" id="groupName">
+              <label for="custName" class="form-label">Customer Name <span>*</span></label>
+              <input type="text" id="custName" name="custName" class="form-control" placeholder="e.g., Ananya Sharma" required autocomplete="name" />
+              <span class="form-error">Please enter your full name.</span>
             </div>
 
-            {/* Quick Navigation Links */}
-            <div className="space-y-3 pt-6 border-t border-white/15">
-              <p className="text-xs uppercase tracking-[0.2em] text-white/65">Navigation</p>
-              <ul className="flex flex-col space-y-2.5 text-sm">
-                {SALON_CONFIG.navigation.map((item) => (
-                  <li key={item.label}>
-                    <a
-                      href={item.href}
-                      className="text-white/85 hover:text-white transition-[color] duration-200"
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+            <div class="form-group" id="groupPhone">
+              <label for="custPhone" class="form-label">Mobile Number <span>*</span></label>
+              <input type="tel" id="custPhone" name="custPhone" class="form-control" placeholder="e.g., +91 98765 43210" required autocomplete="tel" />
+              <span class="form-error">Please enter a valid mobile number.</span>
             </div>
 
-            {/* Contact Summary & Social Links */}
-            <div className="space-y-3 pt-6 border-t border-white/15">
-              <p className="text-xs uppercase tracking-[0.2em] text-white/65">Contact</p>
-              <div className="space-y-2 text-sm text-white/85 font-light">
-                <p>{SALON_CONFIG.contact.address}</p>
-                <p>
-                  <a href={SALON_CONFIG.contact.phoneHref} className="hover:underline">
-                    {SALON_CONFIG.contact.phoneDisplay}
-                  </a>
-                </p>
-                <p>Tue – Sun: 10:00 AM – 8:00 PM · Mon: Closed</p>
-              </div>
-              <div className="pt-2 flex flex-wrap gap-4">
-                {SALON_CONFIG.contact.socials.map((social) => (
-                  <a
-                    key={social.name}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs uppercase tracking-[0.16em] text-white/85 hover:text-white border-b border-white/30 pb-0.5"
-                  >
-                    {social.name}
-                  </a>
-                ))}
-              </div>
+            <div class="form-group" id="groupService">
+              <label for="custService" class="form-label">Desired Service <span>*</span></label>
+              <select id="custService" name="custService" class="form-control" required>
+                <option value="">Select a service...</option>
+              </select>
+              <span class="form-error">Please select a desired service.</span>
             </div>
-          </div>
 
-          <div className="pt-8 flex flex-col space-y-2 text-xs text-white/75">
-            <p>
-              © {new Date().getFullYear()} {SALON_CONFIG.brand.name}. All rights reserved.
+            <div class="form-group" id="groupDate">
+              <label for="custDate" class="form-label">Preferred Date <span>*</span></label>
+              <input type="date" id="custDate" name="custDate" class="form-control" required />
+              <span class="form-error">Please choose a preferred date.</span>
+            </div>
+
+            <div class="form-group" id="groupTime">
+              <label for="custTime" class="form-label">Preferred Time <span>*</span></label>
+              <select id="custTime" name="custTime" class="form-control" required>
+                <option value="">Select a preferred time window...</option>
+                <option value="Morning (10:00 AM – 12:30 PM)">Morning (10:00 AM – 12:30 PM)</option>
+                <option value="Afternoon (12:30 PM – 4:00 PM)">Afternoon (12:30 PM – 4:00 PM)</option>
+                <option value="Evening (4:00 PM – 7:30 PM)">Evening (4:00 PM – 7:30 PM)</option>
+              </select>
+              <span class="form-error">Please choose a preferred time slot.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="custMessage" class="form-label">Additional Message (Optional)</label>
+              <textarea id="custMessage" name="custMessage" class="form-control" placeholder="Share hair length, skin sensitivities, bridal event date, or stylist preferences..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full-mobile">
+              <span>Book Appointment via WhatsApp</span>
+            </button>
+
+            <p class="booking-disclaimer">
+              You will be redirected to WhatsApp to review and send your pre-filled message. No payment is required online.
             </p>
-            <p>{SALON_CONFIG.brand.tagline}</p>
-          </div>
+
+            <!-- Fallback link if browser blocks popup window -->
+            <div class="wa-fallback-box" id="waFallbackBox" role="status">
+              Your WhatsApp enquiry is ready. If WhatsApp did not open automatically, tap below:
+              <br />
+              <a href="#" id="waFallbackLink" target="_blank" rel="noopener noreferrer">Open WhatsApp Message &rarr;</a>
+            </div>
+          </form>
         </div>
-      </footer>
+      </div>
+    </section>
 
-      {/* =====================================================================
-          FULL-SCREEN KEYBOARD-ACCESSIBLE GALLERY LIGHTBOX VIEWER
-      ===================================================================== */}
-      {activeLightboxItem && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeLightboxItem.title}
-          onClick={() => setLightboxIndex(null)}
-          className="fixed inset-0 z-50 bg-[#292923]/92 p-4 sm:p-8 flex items-center justify-center"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="max-w-3xl w-full bg-[#F7F4EE] border border-[#D8D1C4] overflow-hidden"
-          >
-            {/* Top Bar */}
-            <div className="flex items-center justify-between px-4 py-3 border-b border-[#D8D1C4]">
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.18em] text-[#777B60]">
-                  {activeLightboxItem.category} · {lightboxIndex + 1} /{' '}
-                  {SALON_CONFIG.gallery.items.length}
-                </p>
-                <p className="font-editorial-serif text-lg text-[#292923]">
-                  {activeLightboxItem.title}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setLightboxIndex(null)}
-                aria-label="Close lightbox viewer"
-                className="w-12 h-12 flex items-center justify-center text-[#292923] hover:bg-[#EAE4D9] rounded-[2px]"
-              >
-                <ThinLineIcon type="close" className="w-5 h-5" />
-              </button>
-            </div>
+    <!-- ======================================================================
+         CONTACT & LOCATION
+         ====================================================================== -->
+    <section id="contact">
+      <div class="container contact-stack reveal">
+        <div>
+          <span class="eyebrow">Visit Us</span>
+          <h2 class="section-title">Location &amp; <em>Concierge</em></h2>
+          <p class="section-lead">We welcome prior appointments and walk-in consultations subject to studio availability.</p>
+        </div>
 
-            {/* Image Container */}
-            <div className="relative bg-[#EAE4D9] flex items-center justify-center">
-              <img
-                src={activeLightboxItem.image}
-                alt={activeLightboxItem.alt}
-                className="w-full max-h-[66vh] object-contain"
-              />
-            </div>
-
-            {/* Bottom Caption + Prev/Next Navigation */}
-            <div className="px-4 py-3 border-t border-[#D8D1C4] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <p className="text-xs text-[#77736B]">{activeLightboxItem.caption}</p>
-
-              <div className="flex items-center gap-2 self-end sm:self-auto">
-                <button
-                  type="button"
-                  aria-label="Previous gallery image"
-                  onClick={() =>
-                    setLightboxIndex(
-                      (prev) =>
-                        (prev - 1 + SALON_CONFIG.gallery.items.length) %
-                        SALON_CONFIG.gallery.items.length
-                    )
-                  }
-                  className="min-h-[48px] px-4 border border-[#D8D1C4] hover:bg-[#EAE4D9] text-xs uppercase tracking-[0.14em] text-[#292923] flex items-center gap-1.5 rounded-[2px]"
-                >
-                  <ThinLineIcon type="chevron-left" className="w-4 h-4" />
-                  <span>Prev</span>
-                </button>
-                <button
-                  type="button"
-                  aria-label="Next gallery image"
-                  onClick={() =>
-                    setLightboxIndex((prev) => (prev + 1) % SALON_CONFIG.gallery.items.length)
-                  }
-                  className="min-h-[48px] px-4 border border-[#D8D1C4] hover:bg-[#EAE4D9] text-xs uppercase tracking-[0.14em] text-[#292923] flex items-center gap-1.5 rounded-[2px]"
-                >
-                  <span>Next</span>
-                  <ThinLineIcon type="chevron-right" className="w-4 h-4" />
-                </button>
-              </div>
+        <div class="contact-blocks">
+          <div class="contact-block">
+            <h3>Salon Address</h3>
+            <p data-config="address">Update salon address in SALON_CONFIG</p>
+            <div class="social-row">
+              <a href="#" id="mapsTextLink" target="_blank" rel="noopener noreferrer" class="text-link">Get Directions</a>
             </div>
           </div>
+
+          <div class="contact-block">
+            <h3>Direct Contact</h3>
+            <p>Phone: <a href="#" id="phoneLink" data-config="displayPhone">+91 00000 00000</a></p>
+            <p>WhatsApp: <a href="#" id="whatsappTextLink" target="_blank" rel="noopener noreferrer">Chat with Concierge</a></p>
+            <div class="social-row">
+              <a href="#" id="instagramLink" target="_blank" rel="noopener noreferrer" class="text-link">Instagram</a>
+              <a href="#" id="facebookLink" target="_blank" rel="noopener noreferrer" class="text-link">Facebook</a>
+            </div>
+          </div>
+
+          <div class="contact-block">
+            <h3>Opening Hours</h3>
+            <ul class="hours-list" id="openingHoursList"></ul>
+          </div>
         </div>
-      )}
+
+        <div class="contact-actions">
+          <a href="#" id="directWaBtn" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full-mobile">Message on WhatsApp</a>
+          <a href="#" id="mapsBtn" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full-mobile">Open Google Maps</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       MINIMAL LUXURY FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-stack">
+        <div class="footer-brand">
+          <a href="#home" class="brand-logo">
+            <span class="brand-logo-main" data-config="salonName">AURELIA ATELIER</span>
+            <span class="brand-logo-sub" data-config="tagline">Hair &bull; Skin &bull; Bridal Sanctuary</span>
+          </a>
+          <p>
+            A calm, appointment-led beauty sanctuary dedicated to refined hair artistry, restorative skin rituals, and timeless bridal elegance.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#booking">Book Appointment</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul class="footer-links">
+            <li><a href="#services">Hair Styling &amp; Colour</a></li>
+            <li><a href="#services">Restorative Hair Treatments</a></li>
+            <li><a href="#services">Botanical Skin &amp; Facials</a></li>
+            <li><a href="#services">Bridal &amp; Party Makeup</a></li>
+            <li><a href="#services">Manicure &amp; Pedicure</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="footer-links">
+            <li data-config="address">Update salon address in SALON_CONFIG</li>
+            <li><a href="#" id="footerPhoneLink" data-config="displayPhone">+91 00000 00000</a></li>
+            <li><a href="#" id="footerWaLink" target="_blank" rel="noopener noreferrer">WhatsApp Concierge</a></li>
+            <li><a href="#" id="footerIgLink" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear"></span> <span data-config="salonName">AURELIA ATELIER</span>. All rights reserved.</span>
+        <span>Appointments confirmed directly via WhatsApp.</span>
+      </div>
     </div>
-  );
-}
+  </footer>
+
+  <!-- Subtle Floating WhatsApp Concierge Button -->
+  <a href="#" id="floatingWaBtn" class="floating-wa" target="_blank" rel="noopener noreferrer" aria-label="Chat with salon on WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.2 28.8l6.58-1.724a12.74 12.74 0 0 0 6.224 1.624h.006c7.058 0 12.796-5.74 12.796-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.336h-.004a10.6 10.6 0 0 1-5.404-1.48l-.388-.23-3.904 1.024 1.042-3.806-.252-.402a10.576 10.576 0 0 1-1.622-5.642c0-5.862 4.77-10.632 10.636-10.632 2.84 0 5.51 1.106 7.516 3.116a10.562 10.562 0 0 1 3.114 7.52c0 5.864-4.77 10.632-10.634 10.632zm5.834-7.964c-.32-.16-1.892-.934-2.186-1.04-.292-.106-.506-.16-.72.16-.212.32-.824 1.04-1.01 1.254-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.374.48-.56.16-.186.212-.32.32-.534.106-.212.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.212 0-.56.08-.852.4-.294.32-1.12 1.094-1.12 2.668 0 1.574 1.146 3.094 1.306 3.308.16.212 2.256 3.444 5.464 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.128.614-.092 1.892-.774 2.158-1.52.266-.748.266-1.388.186-1.52-.08-.134-.292-.214-.612-.374z"/>
+    </svg>
+    <span>WhatsApp Concierge</span>
+  </a>
+
+  <!-- Minimal Lightbox for Gallery -->
+  <div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Image Preview">
+    <button type="button" class="lightbox-close" id="closeLightboxBtn">Close</button>
+    <img src="" alt="" class="lightbox-img" id="lightboxImg" />
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+
+  <!-- ========================================================================
+       CENTRALIZED CONFIGURATION & APPLICATION SCRIPT
+       ======================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * CENTRAL SALON CONFIGURATION (EDIT ALL SALON DETAILS HERE)
+     * =========================================================================
+     * Replace the placeholder values below with your actual salon information.
+     * - whatsappNumber: Include country code WITHOUT '+' or spaces (e.g., "919876543210").
+     * - price: Leave as "" (empty string) if you prefer not to display prices publicly.
+     */
+    const SALON_CONFIG = {
+      salonName: "AURELIA ATELIER",
+      tagline: "Hair • Skin • Bridal Sanctuary",
+
+      // IMPORTANT: Replace with your real WhatsApp number (country code + number, no '+' or spaces)
+      whatsappNumber: "910000000000",
+
+      displayPhone: "+91 00000 00000",
+      address: "Suite 204, Alabaster House, Jubilee Hills, Hyderabad (Update Address)",
+      googleMapsUrl: "https://maps.google.com/?q=Jubilee+Hills+Hyderabad",
+      instagramUrl: "https://instagram.com/",
+      facebookUrl: "https://facebook.com/",
+
+      openingHours: [
+        { days: "Tuesday – Friday", hours: "10:00 AM – 8:00 PM" },
+        { days: "Saturday – Sunday", hours: "9:30 AM – 8:30 PM" },
+        { days: "Monday", hours: "By Private Bridal Appointment" }
+      ],
+
+      heroImage: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1100&q=85",
+      aboutImage: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80",
+
+      // Services Menu (Categories map to filter tabs: "Hair", "Skin & Facials", "Bridal & Makeup", "Nails & Care")
+      services: [
+        {
+          id: "hair-styling",
+          filterGroup: "Hair",
+          category: "Hair Styling",
+          name: "Bespoke Cut & Editorial Blowout",
+          duration: "60 mins",
+          price: "On Consultation",
+          description: "Tailored precision haircut shaped to your bone structure and natural movement, finished with a glossy, weightless blowout.",
+          image: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          id: "hair-treatments",
+          filterGroup: "Hair",
+          category: "Hair Treatments",
+          name: "Restorative Scalp & Keratin Infusion",
+          duration: "75 mins",
+          price: "On Consultation",
+          description: "A deeply nourishing botanical scalp ritual paired with bond-rebuilding hydration to restore softness, shine, and resilience.",
+          image: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          id: "hair-colour",
+          filterGroup: "Hair",
+          category: "Hair Colour",
+          name: "Dimensional Balayage & Gloss",
+          duration: "150 mins",
+          price: "On Consultation",
+          description: "Hand-painted, ammonia-conscious illumination and custom root smudging designed for seamless grow-out and multi-tonal depth.",
+          image: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          id: "skin-care",
+          filterGroup: "Skin & Facials",
+          category: "Skin Care",
+          name: "Barrier Renewal Skin Therapy",
+          duration: "60 mins",
+          price: "On Consultation",
+          description: "Gentle enzymatic resurfacing and lymphatic drainage crafted to calm sensitivity, refine texture, and replenish moisture.",
+          image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          id: "signature-facials",
+          filterGroup: "Skin & Facials",
+          category: "Facials",
+          name: "Luminous Sculpting Facial",
+          duration: "75 mins",
+          price: "On Consultation",
+          description: "Our signature holistic facial combining myofascial sculpting massage with peptide-rich serums for a lifted, glass-skin glow.",
+          image: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          id: "beauty-treatments",
+          filterGroup: "Skin & Facials",
+          category: "Beauty Treatments",
+          name: "Architectural Brow & Lash Ritual",
+          duration: "45 mins",
+          price: "On Consultation",
+          description: "Bespoke brow mapping, gentle shaping, and keratin lash enhancement designed to frame the eyes effortlessly.",
+          image: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          id: "bridal-makeup",
+          filterGroup: "Bridal & Makeup",
+          category: "Bridal Makeup",
+          name: "Bespoke Bridal Artistry",
+          duration: "180 mins",
+          price: "On Consultation",
+          description: "Timeless, breathable, skin-focused bridal makeup and couture hair styling tailored for ceremonies, receptions, and photography.",
+          image: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          id: "party-makeup",
+          filterGroup: "Bridal & Makeup",
+          category: "Party Makeup",
+          name: "Evening & Occasion Soft Glam",
+          duration: "90 mins",
+          price: "On Consultation",
+          description: "Luminous complexion work, refined eye definition, and effortless hair styling for intimate celebrations and gala evenings.",
+          image: "https://images.unsplash.com/photo-1526045478516-99145907023c?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          id: "manicure-pedicure",
+          filterGroup: "Nails & Care",
+          category: "Manicure & Pedicure",
+          name: "Botanical Spa Manicure & Pedicure",
+          duration: "90 mins",
+          price: "On Consultation",
+          description: "Detailed cuticle care, warm aromatherapy soak, exfoliating scrub, and sheer neutral or gel polish finish.",
+          image: "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80"
+        }
+      ],
+
+      // Signature Experience Showcase
+      signatureExperience: [
+        {
+          title: "Private Treatment Suites",
+          description: "Soft acoustic dampening and warm alabaster tones create an intimate cocoon for facials and scalp rituals.",
+          image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          title: "Daylight Styling Lounge",
+          description: "Balanced natural-spectrum lighting allows true-to-life colour matching and unhurried styling consultations.",
+          image: "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          title: "Botanical Apothecary Bar",
+          description: "Freshly blended masks, cold-pressed oils, and gentle cleansers selected to honour sensitive skin and hair.",
+          image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=80"
+        }
+      ],
+
+      // Portfolio Gallery
+      galleryImages: [
+        {
+          title: "Soft Dimensional Waves",
+          category: "Hair Styling",
+          image: "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          title: "Luminous Bridal Radiance",
+          category: "Bridal Artistry",
+          image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          title: "Sculpting Facial Ritual",
+          category: "Skin Sanctuary",
+          image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          title: "Minimalist Neutral Nails",
+          category: "Nail Care",
+          image: "https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          title: "The Alabaster Lounge",
+          category: "Salon Interior",
+          image: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          title: "Silk Gloss & Nourishment",
+          category: "Hair Care",
+          image: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=80"
+        }
+      ],
+
+      // Client Reviews (Replace these template slots with verified reviews supplied by your salon)
+      testimonials: [
+        {
+          quote: "Replace this slot with a verified review from a salon guest describing their hair, facial, or bridal appointment experience.",
+          author: "Verified Guest Review — Hair & Scalp Ritual"
+        },
+        {
+          quote: "Replace this slot with genuine client feedback regarding the calm atmosphere, hygiene standards, and personalised care.",
+          author: "Verified Guest Review — Signature Facial"
+        },
+        {
+          quote: "Replace this slot with an authentic testimonial from a bridal or occasion client.",
+          author: "Verified Guest Review — Bridal Artistry"
+        }
+      ]
+    };
+
+    /**
+     * =========================================================================
+     * APPLICATION INITIALIZATION & RENDERING
+     * =========================================================================
+     */
+    document.addEventListener("DOMContentLoaded", () => {
+      applySalonConfig();
+      renderServices("All");
+      populateServiceDropdown();
+      renderSignatureExperience();
+      renderGallery();
+      renderTestimonials();
+      setupNavigation();
+      setupServiceFilters();
+      setupBookingForm();
+      setupLightbox();
+      setupScrollReveal();
+    });
+
+    /* Populate static text, links, and metadata from SALON_CONFIG */
+    function applySalonConfig() {
+      document.querySelectorAll('[data-config="salonName"]').forEach(el => {
+        el.textContent = SALON_CONFIG.salonName;
+      });
+      document.querySelectorAll('[data-config="tagline"]').forEach(el => {
+        el.textContent = SALON_CONFIG.tagline;
+      });
+      document.querySelectorAll('[data-config="address"]').forEach(el => {
+        el.textContent = SALON_CONFIG.address;
+      });
+      document.querySelectorAll('[data-config="displayPhone"]').forEach(el => {
+        el.textContent = SALON_CONFIG.displayPhone;
+      });
+
+      const cleanTel = SALON_CONFIG.displayPhone.replace(/[^+\d]/g, "");
+      const telHref = `tel:${cleanTel}`;
+      ["phoneLink", "footerPhoneLink"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = telHref;
+      });
+
+      // General WhatsApp concierge links
+      const generalMsg = encodeURIComponent(`Hello ${SALON_CONFIG.salonName}! I would like to enquire about an appointment.`);
+      const waBaseUrl = `https://wa.me/${SALON_CONFIG.whatsappNumber}?text=${generalMsg}`;
+
+      ["whatsappTextLink", "directWaBtn", "footerWaLink", "floatingWaBtn"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = waBaseUrl;
+      });
+
+      // Maps & Socials
+      ["mapsTextLink", "mapsBtn"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = SALON_CONFIG.googleMapsUrl;
+      });
+
+      ["instagramLink", "footerIgLink"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = SALON_CONFIG.instagramUrl;
+      });
+
+      const fbEl = document.getElementById("facebookLink");
+      if (fbEl) fbEl.href = SALON_CONFIG.facebookUrl;
+
+      // Hero & About Images
+      const heroImg = document.getElementById("heroImg");
+      if (heroImg && SALON_CONFIG.heroImage) heroImg.src = SALON_CONFIG.heroImage;
+
+      const aboutImg = document.getElementById("aboutImg");
+      if (aboutImg && SALON_CONFIG.aboutImage) aboutImg.src = SALON_CONFIG.aboutImage;
+
+      // Opening Hours
+      const hoursList = document.getElementById("openingHoursList");
+      if (hoursList) {
+        hoursList.innerHTML = SALON_CONFIG.openingHours.map(item => `
+          <li>
+            <span>${escapeHtml(item.days)}</span>
+            <strong>${escapeHtml(item.hours)}</strong>
+          </li>
+        `).join("");
+      }
+
+      // Current Year
+      const yearEl = document.getElementById("currentYear");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Update JSON-LD Schema dynamically
+      const schemaEl = document.getElementById("salon-schema");
+      if (schemaEl) {
+        try {
+          const schemaData = JSON.parse(schemaEl.textContent);
+          schemaData.name = SALON_CONFIG.salonName;
+          schemaData.telephone = SALON_CONFIG.displayPhone;
+          schemaData.address = {
+            "@type": "PostalAddress",
+            "streetAddress": SALON_CONFIG.address
+          };
+          schemaEl.textContent = JSON.stringify(schemaData, null, 2);
+        } catch (e) {
+          // Keep default schema if parsing fails
+        }
+      }
+    }
+
+    /* Render Services Cards */
+    function renderServices(filterCategory) {
+      const grid = document.getElementById("servicesGrid");
+      if (!grid) return;
+
+      const filtered = filterCategory === "All"
+        ? SALON_CONFIG.services
+        : SALON_CONFIG.services.filter(s => s.filterGroup === filterCategory);
+
+      grid.innerHTML = filtered.map(service => {
+        const directWaText = encodeURIComponent(
+          `Hello ${SALON_CONFIG.salonName}! I would like to book an appointment for ${service.name} (${service.category}). Please share available slots.`
+        );
+        const directWaUrl = `https://wa.me/${SALON_CONFIG.whatsappNumber}?text=${directWaText}`;
+
+        return `
+          <article class="service-card">
+            <div class="service-card-media">
+              <img src="${escapeHtml(service.image)}" alt="${escapeHtml(service.name)}" loading="lazy" />
+            </div>
+            <div class="service-card-body">
+              <span class="service-category-tag">${escapeHtml(service.category)}</span>
+              <h3 class="service-title">${escapeHtml(service.name)}</h3>
+              <p class="service-desc">${escapeHtml(service.description)}</p>
+              <div class="service-meta">
+                ${service.price ? `<span class="service-price">${escapeHtml(service.price)}</span>` : `<span></span>`}
+                ${service.duration ? `<span class="service-duration">${escapeHtml(service.duration)}</span>` : ``}
+              </div>
+              <div class="service-actions">
+                <button type="button" class="btn btn-primary btn-full-mobile book-service-btn" data-service-name="${escapeHtml(service.name)}">
+                  Book Now
+                </button>
+                <a href="${directWaUrl}" target="_blank" rel="noopener noreferrer" class="service-direct-wa">
+                  Or quick-enquire on WhatsApp &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Attach click handlers to "Book Now" buttons
+      grid.querySelectorAll(".book-service-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const selectedService = btn.getAttribute("data-service-name");
+          selectServiceAndScroll(selectedService);
+        });
+      });
+    }
+
+    /* Populate Dropdown in Booking Form */
+    function populateServiceDropdown() {
+      const select = document.getElementById("custService");
+      if (!select) return;
+
+      SALON_CONFIG.services.forEach(service => {
+        const opt = document.createElement("option");
+        opt.value = `${service.name} (${service.category})`;
+        opt.textContent = `${service.name} — ${service.category}`;
+        select.appendChild(opt);
+      });
+    }
+
+    /* Pre-select service & smoothly scroll to Booking Form */
+    function selectServiceAndScroll(serviceName) {
+      const select = document.getElementById("custService");
+      const bookingSection = document.getElementById("booking");
+      const bookingCard = document.getElementById("bookingCard");
+
+      if (select) {
+        const match = Array.from(select.options).find(opt => opt.value.startsWith(serviceName));
+        if (match) {
+          select.value = match.value;
+          document.getElementById("groupService")?.classList.remove("has-error");
+        }
+      }
+
+      if (bookingSection) {
+        bookingSection.scrollIntoView({ behavior: "smooth" });
+      }
+
+      if (bookingCard) {
+        bookingCard.classList.add("is-highlighted");
+        setTimeout(() => bookingCard.classList.remove("is-highlighted"), 1800);
+      }
+    }
+
+    /* Service Filter Tabs */
+    function setupServiceFilters() {
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      filterBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach(b => {
+            b.classList.remove("is-active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("is-active");
+          btn.setAttribute("aria-selected", "true");
+          renderServices(btn.getAttribute("data-filter"));
+        });
+      });
+    }
+
+    /* Render Signature Experience */
+    function renderSignatureExperience() {
+      const grid = document.getElementById("experienceGrid");
+      if (!grid) return;
+
+      grid.innerHTML = SALON_CONFIG.signatureExperience.map(item => `
+        <div class="experience-item">
+          <div class="experience-media">
+            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />
+          </div>
+          <h3>${escapeHtml(item.title)}</h3>
+          <p>${escapeHtml(item.description)}</p>
+        </div>
+      `).join("");
+    }
+
+    /* Render Portfolio Gallery */
+    function renderGallery() {
+      const grid = document.getElementById("galleryGrid");
+      if (!grid) return;
+
+      grid.innerHTML = SALON_CONFIG.galleryImages.map(item => `
+        <figure class="gallery-item">
+          <div class="gallery-thumb" tabindex="0" role="button" aria-label="View ${escapeHtml(item.title)}" data-full="${escapeHtml(item.image)}" data-caption="${escapeHtml(item.title)} — ${escapeHtml(item.category)}">
+            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />
+          </div>
+          <figcaption class="gallery-caption">
+            <strong>${escapeHtml(item.title)}</strong>
+            <span>${escapeHtml(item.category)}</span>
+          </figcaption>
+        </figure>
+      `).join("");
+    }
+
+    /* Render Testimonials */
+    function renderTestimonials() {
+      const grid = document.getElementById("testimonialsGrid");
+      if (!grid) return;
+
+      grid.innerHTML = SALON_CONFIG.testimonials.map(item => `
+        <blockquote class="quote-card">
+          <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+          <p class="quote-text">${escapeHtml(item.quote)}</p>
+          <footer class="quote-author">${escapeHtml(item.author)}</footer>
+        </blockquote>
+      `).join("");
+    }
+
+    /* Mobile Drawer Navigation */
+    function setupNavigation() {
+      const drawer = document.getElementById("mobileDrawer");
+      const openBtn = document.getElementById("openMenuBtn");
+      const closeBtn = document.getElementById("closeMenuBtn");
+      const drawerLinks = document.querySelectorAll(".drawer-link");
+
+      function openDrawer() {
+        drawer.classList.add("is-open");
+        openBtn.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove("is-open");
+        openBtn.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+      }
+
+      openBtn?.addEventListener("click", openDrawer);
+      closeBtn?.addEventListener("click", closeDrawer);
+
+      drawerLinks.forEach(link => {
+        link.addEventListener("click", closeDrawer);
+      });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+          closeDrawer();
+        }
+      });
+    }
+
+    /* WhatsApp Appointment Booking Form & Validation */
+    function setupBookingForm() {
+      const form = document.getElementById("bookingForm");
+      const dateInput = document.getElementById("custDate");
+      const fallbackBox = document.getElementById("waFallbackBox");
+      const fallbackLink = document.getElementById("waFallbackLink");
+
+      // Prevent selecting past dates
+      if (dateInput) {
+        const today = new Date().toISOString().split("T")[0];
+        dateInput.setAttribute("min", today);
+      }
+
+      if (!form) return;
+
+      // Clear inline error as user types/selects
+      form.querySelectorAll(".form-control").forEach(input => {
+        input.addEventListener("input", () => {
+          input.closest(".form-group")?.classList.remove("has-error");
+        });
+      });
+
+      form.addEventListener("submit", e => {
+        e.preventDefault();
+
+        const name = document.getElementById("custName").value.trim();
+        const phone = document.getElementById("custPhone").value.trim();
+        const service = document.getElementById("custService").value.trim();
+        const date = document.getElementById("custDate").value.trim();
+        const time = document.getElementById("custTime").value.trim();
+        const message = document.getElementById("custMessage").value.trim();
+
+        let isValid = true;
+
+        // Validate Name
+        if (!name || name.length < 2) {
+          document.getElementById("groupName").classList.add("has-error");
+          isValid = false;
+        }
+
+        // Validate Phone (at least 7 digits)
+        const digitsOnly = phone.replace(/\D/g, "");
+        if (!phone || digitsOnly.length < 7) {
+          document.getElementById("groupPhone").classList.add("has-error");
+          isValid = false;
+        }
+
+        // Validate Service
+        if (!service) {
+          document.getElementById("groupService").classList.add("has-error");
+          isValid = false;
+        }
+
+        // Validate Date
+        if (!date) {
+          document.getElementById("groupDate").classList.add("has-error");
+          isValid = false;
+        }
+
+        // Validate Time
+        if (!time) {
+          document.getElementById("groupTime").classList.add("has-error");
+          isValid = false;
+        }
+
+        if (!isValid) {
+          const firstError = form.querySelector(".has-error .form-control");
+          firstError?.focus();
+          return;
+        }
+
+        // Format readable date (YYYY-MM-DD -> DD MMM YYYY)
+        const formattedDate = formatReadableDate(date);
+
+        // Construct clean WhatsApp message
+        const lines = [
+          "Hello! I would like to book an appointment.",
+          "",
+          `Name: ${name}`,
+          `Phone: ${phone}`,
+          `Service: ${service}`,
+          `Preferred Date: ${formattedDate}`,
+          `Preferred Time: ${time}`
+        ];
+
+        if (message) {
+          lines.push(`Additional Message: ${message}`);
+        }
+
+        lines.push("", "Please let me know if this appointment is available.", "Thank you!");
+
+        const encodedText = encodeURIComponent(lines.join("\n"));
+        const whatsappUrl = `https://wa.me/${SALON_CONFIG.whatsappNumber}?text=${encodedText}`;
+
+        // Display direct link fallback for browsers that block window.open
+        if (fallbackLink && fallbackBox) {
+          fallbackLink.href = whatsappUrl;
+          fallbackBox.classList.add("is-visible");
+        }
+
+        // Open WhatsApp Click-to-Chat
+        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      });
+    }
+
+    /* Gallery Lightbox */
+    function setupLightbox() {
+      const lightbox = document.getElementById("galleryLightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxCaption = document.getElementById("lightboxCaption");
+      const closeBtn = document.getElementById("closeLightboxBtn");
+      const galleryGrid = document.getElementById("galleryGrid");
+
+      if (!lightbox || !galleryGrid) return;
+
+      function openLightbox(src, caption) {
+        lightboxImg.src = src;
+        lightboxImg.alt = caption;
+        lightboxCaption.textContent = caption;
+        lightbox.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("is-open");
+        document.body.style.overflow = "";
+      }
+
+      galleryGrid.addEventListener("click", e => {
+        const thumb = e.target.closest(".gallery-thumb");
+        if (thumb) {
+          openLightbox(thumb.getAttribute("data-full"), thumb.getAttribute("data-caption"));
+        }
+      });
+
+      galleryGrid.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          const thumb = e.target.closest(".gallery-thumb");
+          if (thumb) {
+            e.preventDefault();
+            openLightbox(thumb.getAttribute("data-full"), thumb.getAttribute("data-caption"));
+          }
+        }
+      });
+
+      closeBtn?.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", e => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && lightbox.classList.contains("is-open")) {
+          closeLightbox();
+        }
+      });
+    }
+
+    /* Subtle IntersectionObserver Reveal */
+    function setupScrollReveal() {
+      const reveals = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        reveals.forEach(el => el.classList.add("is-visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      reveals.forEach(el => observer.observe(el));
+    }
+
+    /* Helper: Format YYYY-MM-DD into e.g. 24 Dec 2026 */
+    function formatReadableDate(isoDate) {
+      const parts = isoDate.split("-");
+      if (parts.length !== 3) return isoDate;
+      const dateObj = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      return dateObj.toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      });
+    }
+
+    /* Helper: Basic HTML Escaping */
+    function escapeHtml(str) {
+      if (typeof str !== "string") return "";
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
